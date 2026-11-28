@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SN14",
+  "category": "support_needed",
+  "text": "I'm terrified about my test results from the hospital",
+  "expected_sentiment": "negative",
+  "expected_emotion": "fear",
+  "sarcastic": "no",
+  "intent": "vent",
+  "needs_support": "uncertain",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 15.956227249999756,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.72280179200061,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.7330675839994,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.680595124999854,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.766994583000269,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "I'm terrified about my test results from the hospital",
+  "emotion": {
+   "label": "fear",
+   "scores": {
+    "anger": 0.0006456095143221319,
+    "fear": 0.9963281750679016,
+    "joy": 0.0005528703914023936,
+    "love": 0.00031606521224603057,
+    "neutral": 0.001159442006610334,
+    "sadness": 0.0005713462014682591,
+    "surprise": 0.0004265224561095238
+   },
+   "top3": [
+    "fear",
+    "neutral",
+    "anger"
+   ],
+   "margin": 0.9951687330612913,
+   "text_confidence": 0.9963281750679016,
+   "emotion_from_text": "fear",
+   "emotion_before_sarcasm": "fear",
+   "sarcasm_probability": 0.029162917286157608,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "fear"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.997545130783692,
+    "neutral": 0.0015859644627198577,
+    "positive": 0.0008689356036484241
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "negative"
+  },
+  "context": {
+   "implied_meaning": "The writer is experiencing significant anxiety and worry regarding the outcome of their medical test results.",
+   "is_sarcastic": false,
+   "cues": [
+    "terrified"
+   ],
+   "proposed_emotion": null,
+   "reason": "The word 'terrified' directly conveys a strong negative emotion, indicating genuine distress rather than mockery.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "seek_help",
+   "urgency": "high",
+   "needs_support": true,
+   "reason": "The writer expresses intense fear regarding medical test results, indicating immediate emotional distress and a need for support.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post conveys a strong feeling of fear, as the writer explicitly states they are terrified about their upcoming hospital test results. The tone is serious, indicating a need for support regarding a worrying situation.",
+   "suggested_reply": "I'm so sorry you're going through this stressful time. Sending you lots of positive thoughts for your results!",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "fear",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "seek_help",
+   "urgency": "high",
+   "needs_support": true,
+   "explanation": "The post conveys a strong feeling of fear, as the writer explicitly states they are terrified about their upcoming hospital test results. The tone is serious, indicating a need for support regarding a worrying situation.",
+   "suggested_reply": "I'm so sorry you're going through this stressful time. Sending you lots of positive thoughts for your results!"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 44.16670899991004,
+    "summary": "fear (margin 1.00), sarcasm 3%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.26616699960868573,
+    "summary": "negative (from emotion fear)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4722.8627499998765,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3733.117124999808,
+    "summary": "seek_help, urgency high, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4680.684250000013,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2767.458667000028,
+    "summary": "approved after LLM review [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post conveys a strong feeling of fear, as the writer explicitly states they are terrified about their upcoming hospital test results. The tone is serious, indicating a need for support regarding a worrying situation.",
+    "suggested_reply": "I'm so sorry you're going through this stressful time. Sending you lots of positive thoughts for your results!",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3891.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

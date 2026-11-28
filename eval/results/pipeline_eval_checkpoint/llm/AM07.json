@@ -1,0 +1,253 @@
+{
+ "row": {
+  "id": "AM07",
+  "category": "ambiguous",
+  "text": "Fine. Whatever you think is best.",
+  "expected_sentiment": "",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Passive-aggressive or sincere.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 21.124581707999823,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.371624499999598,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.2184165829994527,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.9527717500004655,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.9826372500001526,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.5492270410004494,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Fine. Whatever you think is best.",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.026770683005452156,
+    "fear": 0.0012124556815251708,
+    "joy": 0.012301446869969368,
+    "love": 0.6408794522285461,
+    "neutral": 0.3172239363193512,
+    "sadness": 0.0011687850346788764,
+    "surprise": 0.00044325896305963397
+   },
+   "top3": [
+    "love",
+    "neutral",
+    "anger"
+   ],
+   "margin": 0.32365551590919495,
+   "text_confidence": 0.6408794522285461,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.0025921526830643415,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.029151923721656203,
+    "neutral": 0.31766719528241083,
+    "positive": 0.6531808990985155
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing reluctant agreement or resignation to a decision made by someone else, suggesting they feel unheard or undervalued.",
+   "is_sarcastic": false,
+   "cues": [
+    "Fine.",
+    "Whatever you think is best."
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The use of 'Fine' followed by a passive agreement suggests forced compliance rather than genuine acceptance.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "reason": "The phrasing suggests resignation and feeling unheard, which indicates underlying distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read with the emotion of love, despite the context suggesting resignation. The overall sentiment is positive, and the writer seems to be venting while needing support.",
+   "suggested_reply": "I'm sorry you feel unheard right now. Is there anything specific I can help you with regarding the draft?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "explanation": "The post was read with the emotion of love, despite the context suggesting resignation. The overall sentiment is positive, and the writer seems to be venting while needing support.",
+   "suggested_reply": "I'm sorry you feel unheard right now. Is there anything specific I can help you with regarding the draft?"
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 40.38750000017899,
+    "summary": "love (margin 0.32), sarcasm 0%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.29216700022516306,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5371.669959000428,
+    "summary": "literal; 2 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3218.5002090000125,
+    "summary": "vent, urgency medium, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4952.885707999485,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3982.964083999832,
+    "summary": "sent back for revision: 1 issue(s) [review case: writer may need support]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3549.274417000561,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.21229200046946062,
+    "summary": "approved by rules [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing 'love,' which seems contradictory given the resigned tone. The writer's intent appears to be venting because they feel unheard or undervalued, despite the positive sentiment. The phrasing suggests reluctant agreement.",
+    "suggested_reply": "It sounds like you're feeling pretty frustrated right now. Is there anything specific you'd like to talk through?",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post was read with the emotion of love, despite the context suggesting resignation. The overall sentiment is positive, and the writer seems to be venting while needing support.",
+    "suggested_reply": "I'm sorry you feel unheard right now. Is there anything specific I can help you with regarding the draft?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by stating the post is read as expressing 'love' when the context suggests resignation."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

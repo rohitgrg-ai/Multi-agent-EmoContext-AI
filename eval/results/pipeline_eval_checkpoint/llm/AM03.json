@@ -1,0 +1,252 @@
+{
+ "row": {
+  "id": "AM03",
+  "category": "ambiguous",
+  "text": "Interesting choice of colour for the new building.",
+  "expected_sentiment": "",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 21.744597666999653,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.799024541000108,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 4.050031624999974,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.536345040999549,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.787744290999399,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.528655749999416,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Interesting choice of colour for the new building.",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.0012084424961358309,
+    "fear": 0.0005229891976341605,
+    "joy": 0.018242962658405304,
+    "love": 0.9719921350479126,
+    "neutral": 0.005597860086709261,
+    "sadness": 0.0002944784355349839,
+    "surprise": 0.0021411539055407047
+   },
+   "top3": [
+    "love",
+    "joy",
+    "neutral"
+   ],
+   "margin": 0.9537491723895073,
+   "text_confidence": 0.9719921350479126,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.001814425690099597,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.0020259101293049753,
+    "neutral": 0.007739013992249966,
+    "positive": 0.9902350977063179
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer likely thinks the color choice for the new building is bad or unattractive, but is phrasing it as a mild observation to avoid direct confrontation.",
+   "is_sarcastic": true,
+   "cues": [
+    "Interesting choice of colour"
+   ],
+   "proposed_emotion": "anger",
+   "reason": "The phrasing 'Interesting choice' is often used sarcastically when the speaker means the opposite (i.e., 'bad' or 'tacky').",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is making a veiled, sarcastic comment about an aesthetic choice, which falls under general commentary rather than a specific intent like asking or complaining.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing love, despite the context suggesting sarcasm. The classifier detected a positive sentiment, but the phrasing suggests the writer might actually be criticizing the color choice in a subtle way.",
+   "suggested_reply": "Oh really? What do you think would look better for the building's color scheme?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "anger"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "anger",
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as expressing love, despite the context suggesting sarcasm. The classifier detected a positive sentiment, but the phrasing suggests the writer might actually be criticizing the color choice in a subtle way.",
+   "suggested_reply": "Oh really? What do you think would look better for the building's color scheme?"
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.04024999943067,
+    "summary": "love (margin 0.95), sarcasm 0%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.31420899995282525,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5799.111374999484,
+    "summary": "sarcastic; 1 cue(s); disagrees with the classifier on sarcasm; suggests anger as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 4050.0975000004473,
+    "summary": "other, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4536.39983299945,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3788.065749999987,
+    "summary": "sent back for revision: 1 issue(s) [review case: context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3528.7222500001008,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.23941699964780128,
+    "summary": "approved by rules [review case: context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing love, despite the context suggesting sarcasm. The writer is making a seemingly neutral observation about the building's color, but the context indicates they likely mean the opposite. The overall sentiment is positive.",
+    "suggested_reply": "Oh really? What do you think of the color choice?",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post was read as expressing love, despite the context suggesting sarcasm. The classifier detected a positive sentiment, but the phrasing suggests the writer might actually be criticizing the color choice in a subtle way.",
+    "suggested_reply": "Oh really? What do you think would look better for the building's color scheme?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by stating the post was read as expressing love when the context suggests sarcasm."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

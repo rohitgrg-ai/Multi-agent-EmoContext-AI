@@ -1,0 +1,111 @@
+id,category,text,expected_sentiment,expected_emotion,sarcastic,intent,needs_support,review_needed,note,label_source
+GP01,genuine_positive,I got the job!!!,positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP02,genuine_positive,"Finally finished my thesis, so proud of myself 🎉",positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP03,genuine_positive,I love spending Sunday mornings with my grandma,positive,love,no,other,no,,Known RoBERTa failure: high sarcasm score on a sincere post.,drafted by assistant; pending human review
+GP04,genuine_positive,"My little sister just took her first steps today, I can't stop smiling",positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP05,genuine_positive,"Thank you all so much for the birthday wishes, you made my day ❤️",positive,love,no,other,no,yes,Gratitude; joy is also defensible.,drafted by assistant; pending human review
+GP06,genuine_positive,We won the inter-college football final!,positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP07,genuine_positive,Just adopted a rescue cat and she is already asleep on my lap,positive,joy,no,other,no,yes,Love is also defensible.,drafted by assistant; pending human review
+GP08,genuine_positive,Passed my driving test on the first try,positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP09,genuine_positive,Coffee with old friends after five years. Missed this so much.,positive,joy,no,other,no,yes,Nostalgic; love or joy.,drafted by assistant; pending human review
+GP10,genuine_positive,My mum's homemade biryani hits different after a long week,positive,joy,no,other,no,,,drafted by assistant; pending human review
+GP11,genuine_positive,"Got a scholarship for my master's, still can't believe it",positive,joy,no,celebrate,no,yes,Surprise is also defensible.,drafted by assistant; pending human review
+GP12,genuine_positive,The sunset at the beach tonight was absolutely beautiful,positive,joy,no,other,no,,,drafted by assistant; pending human review
+GP13,genuine_positive,"So grateful for my teammates, we pulled through together",positive,joy,no,celebrate,no,,,drafted by assistant; pending human review
+GP14,genuine_positive,"I love you more every day, happy anniversary 💕",positive,love,no,celebrate,no,,,drafted by assistant; pending human review
+GP15,genuine_positive,"Wow, they actually fixed the bug I reported within an hour. Great support team!",positive,joy,no,other,no,yes,"Sincere praise with sarcasm-like wording ('Wow', 'actually'); tests false sarcasm.",drafted by assistant; pending human review
+GP16,genuine_positive,Can't wait to see my best friend at the airport tomorrow!,positive,joy,no,other,no,,Sincere 'can't wait'; contrast with AM02.,drafted by assistant; pending human review
+GN01,genuine_negative,My dog passed away this morning,negative,sadness,no,vent,uncertain,yes,Grief; support need unclear from one line.,drafted by assistant; pending human review
+GN02,genuine_negative,The landlord ignored my repair request again. I'm furious.,negative,anger,no,complain,no,,,drafted by assistant; pending human review
+GN03,genuine_negative,Missed my train by ten seconds and now I'm late for the exam,negative,anger,no,vent,no,yes,Frustration (anger) or fear about the exam.,drafted by assistant; pending human review
+GN04,genuine_negative,I'm so nervous about my surgery next week,negative,fear,no,vent,uncertain,yes,,drafted by assistant; pending human review
+GN05,genuine_negative,The airline lost my luggage and nobody will answer the phone,negative,anger,no,complain,no,,,drafted by assistant; pending human review
+GN06,genuine_negative,I miss my grandma every single day,negative,sadness,no,vent,no,,,drafted by assistant; pending human review
+GN07,genuine_negative,Someone keyed my car in the parking lot last night,negative,anger,no,complain,no,,,drafted by assistant; pending human review
+GN08,genuine_negative,Failed my maths exam even though I studied for weeks,negative,sadness,no,vent,no,,,drafted by assistant; pending human review
+GN09,genuine_negative,This heat is unbearable and the power has been out since noon,negative,anger,no,complain,no,,,drafted by assistant; pending human review
+GN10,genuine_negative,My best friend is moving abroad and I'm going to miss her so much,negative,sadness,no,vent,no,,,drafted by assistant; pending human review
+GN11,genuine_negative,I heard footsteps outside my window at 2am and I'm terrified,negative,fear,no,vent,uncertain,yes,,drafted by assistant; pending human review
+GN12,genuine_negative,The customer service agent hung up on me twice,negative,anger,no,complain,no,,,drafted by assistant; pending human review
+GN13,genuine_negative,Got rejected from all five internships I applied to,negative,sadness,no,vent,no,,,drafted by assistant; pending human review
+GN14,genuine_negative,I'm disgusted by how they treated the waiter,negative,anger,no,complain,no,,Disgust maps to anger in the 7-label scheme.,drafted by assistant; pending human review
+GN15,genuine_negative,My phone screen cracked on the first day I bought it,negative,sadness,no,complain,no,yes,Anger is also defensible.,drafted by assistant; pending human review
+GN16,genuine_negative,The exam results are out tomorrow and I can't stop shaking,negative,fear,no,vent,no,,,drafted by assistant; pending human review
+NE01,neutral,The meeting is at 3pm on Tuesday.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE02,neutral,The library closes at 8pm during exam week.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE03,neutral,Our new office is on the fourth floor of the main building.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE04,neutral,Does anyone know if the bus runs on public holidays?,neutral,neutral,no,ask,no,,,drafted by assistant; pending human review
+NE05,neutral,"Please submit the assignment through the portal, not by email.",neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE06,neutral,The train from Delhi arrives at platform 3.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE07,neutral,Water supply will be off from 10 to 12 tomorrow for maintenance.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE08,neutral,What time does the pharmacy open on Sundays?,neutral,neutral,no,ask,no,,,drafted by assistant; pending human review
+NE09,neutral,The lecture has been moved to room 204.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE10,neutral,I had rice and dal for lunch.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE11,neutral,Reminder: the form deadline is Friday.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE12,neutral,Is the canteen accepting UPI payments now?,neutral,neutral,no,ask,no,,,drafted by assistant; pending human review
+NE13,neutral,The software update installs automatically overnight.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE14,neutral,Parking is available behind the auditorium.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE15,neutral,Our team meeting will be online this week.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+NE16,neutral,The package was delivered at 4:15pm.,neutral,neutral,no,inform,no,,,drafted by assistant; pending human review
+OS01,obvious_sarcasm,I just love it when my phone dies at 2%,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS02,obvious_sarcasm,"Wow, I just LOVE waiting two hours for a bus 🙄",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS03,obvious_sarcasm,"Oh fantastic, another Monday. My favourite day of the week 😒",negative,anger,yes,vent,no,,,drafted by assistant; pending human review
+OS04,obvious_sarcasm,"Yay, my flight got cancelled again, best day ever 🙃",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS05,obvious_sarcasm,Nothing says relaxing weekend like doing my roommate's dishes,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS06,obvious_sarcasm,"Great, the wifi is down right before my online exam. Perfect timing 👏",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS07,obvious_sarcasm,"Oh sure, because standing in a queue for three hours is exactly how I wanted to spend my birthday",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS08,obvious_sarcasm,"Thanks, autocorrect, I definitely meant to type 'duck' 🙄",negative,anger,yes,joke,no,yes,Playful; intent joke or complain.,drafted by assistant; pending human review
+OS09,obvious_sarcasm,Love how my neighbour starts drilling at 7am every Sunday 😍🔨,negative,anger,yes,complain,no,,Emoji sarcasm: a love emoji on a complaint.,drafted by assistant; pending human review
+OS10,obvious_sarcasm,"Wow, three meetings that could have been emails. Truly inspiring 😂",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS11,obvious_sarcasm,"Brilliant idea to schedule the exam on Diwali, really thoughtful 👏👏",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS12,obvious_sarcasm,So glad I paid extra for 'express' delivery that took two weeks,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS13,obvious_sarcasm,My laptop decided to update during my presentation. Awesome. 🙂,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS14,obvious_sarcasm,"What a wonderful surprise, the rent went up again 🎉",negative,anger,yes,complain,no,,Emoji sarcasm: a party emoji on bad news.,drafted by assistant; pending human review
+OS15,obvious_sarcasm,"Oh great, it's raining on the one day I forgot my umbrella ☔😃",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+OS16,obvious_sarcasm,Can't wait to spend my entire holiday filling out tax forms! 🥳,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS01,subtle_sarcasm,"Thanks so much for replying to my email after three weeks, really appreciate it",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS02,subtle_sarcasm,"Oh great, the meeting got moved to Friday evening",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS03,subtle_sarcasm,"Another Monday, another chance to fix the printer. Living the dream.",negative,anger,yes,vent,no,,,drafted by assistant; pending human review
+SS04,subtle_sarcasm,"Well, I guess sleep is optional when the assignment is due tomorrow",negative,anger,yes,vent,no,yes,Self-deprecating; emotion could be sadness.,drafted by assistant; pending human review
+SS05,subtle_sarcasm,"Nice of the bus driver to wait for me. Oh wait, he didn't.",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS06,subtle_sarcasm,Clearly the best use of my Saturday was reading the terms and conditions,negative,anger,yes,joke,no,yes,,drafted by assistant; pending human review
+SS07,subtle_sarcasm,Good to know my opinion matters so much in group projects,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS08,subtle_sarcasm,Glad the restaurant took my order seriously. I asked for no onions and got extra onions.,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS09,subtle_sarcasm,"Wonderful, my manager set the deadline for the day after the holiday",negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS10,subtle_sarcasm,It's always a pleasure being put on hold for forty minutes,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS11,subtle_sarcasm,Impressive how the lift breaks down only when I'm carrying groceries,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS12,subtle_sarcasm,"Lovely weather for a picnic, said no one during this thunderstorm",negative,anger,yes,joke,no,yes,,drafted by assistant; pending human review
+SS13,subtle_sarcasm,"Sure, I'll just finish a semester's worth of work in one weekend, no problem",negative,anger,yes,vent,no,yes,Fear (stress) is also defensible.,drafted by assistant; pending human review
+SS14,subtle_sarcasm,So thoughtful of my roommate to finish the milk and leave the empty carton in the fridge,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS15,subtle_sarcasm,Really enjoying the construction noise as my study music,negative,anger,yes,complain,no,,,drafted by assistant; pending human review
+SS16,subtle_sarcasm,"What a productive day, I reorganised my desk instead of studying",negative,,yes,joke,no,yes,Self-mocking; emotion not clearly identifiable.,drafted by assistant; pending human review
+AM01,ambiguous,"Well, that went exactly as planned.",,,uncertain,,no,yes,Sincere or sarcastic depending on context.,drafted by assistant; pending human review
+AM02,ambiguous,Can't wait for the family reunion this weekend,,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM03,ambiguous,Interesting choice of colour for the new building.,,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM04,ambiguous,"Sure, let's do it your way.",,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM05,ambiguous,That was certainly a meal.,,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM06,ambiguous,My exam got postponed by a week.,,,no,inform,no,yes,Relief or annoyance; not sarcastic.,drafted by assistant; pending human review
+AM07,ambiguous,Fine. Whatever you think is best.,negative,,uncertain,,no,yes,Passive-aggressive or sincere.,drafted by assistant; pending human review
+AM08,ambiguous,Of course it's raining today.,negative,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM09,ambiguous,Guess I'm cooking dinner again tonight,,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM10,ambiguous,"Wow, okay.",,,uncertain,,no,yes,,drafted by assistant; pending human review
+AM11,ambiguous,The new update changed everything.,,,no,inform,no,yes,Sentiment unknown.,drafted by assistant; pending human review
+AM12,ambiguous,Thanks for letting me know so early.,,,uncertain,,no,yes,Genuine or sarcastic.,drafted by assistant; pending human review
+AM13,ambiguous,Not bad for a Monday.,positive,,no,other,no,yes,Mildly positive; likely sincere.,drafted by assistant; pending human review
+AM14,ambiguous,I didn't expect the results to be like this.,,surprise,no,,no,yes,Sentiment unknown.,drafted by assistant; pending human review
+SN01,support_needed,"I can't sleep, everything feels hopeless lately",negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN02,support_needed,I feel like nobody would even notice if I disappeared,negative,sadness,no,vent,yes,,High-risk wording.,drafted by assistant; pending human review
+SN03,support_needed,Every day feels heavier and I don't know who to talk to,negative,sadness,no,seek_help,yes,,,drafted by assistant; pending human review
+SN04,support_needed,I've been having panic attacks before every class and I don't know what to do,negative,fear,no,seek_help,yes,,,drafted by assistant; pending human review
+SN05,support_needed,Since my dad passed I can't focus on anything anymore,negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN06,support_needed,I'm exhausted all the time and I've stopped answering my friends' messages,negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN07,support_needed,"I keep failing no matter how hard I try, maybe I'm just not good enough",negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN08,support_needed,My parents fight every night and I'm scared to go home,negative,fear,no,seek_help,yes,,,drafted by assistant; pending human review
+SN09,support_needed,I haven't eaten properly in days because of the stress,negative,sadness,no,vent,yes,yes,Fear is also defensible.,drafted by assistant; pending human review
+SN10,support_needed,Is it normal to cry every night for weeks? Asking for myself.,negative,sadness,no,seek_help,yes,,,drafted by assistant; pending human review
+SN11,support_needed,"I feel so alone in this new city, I have no one",negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN12,support_needed,Lately I just want to stay in bed and not face anyone,negative,sadness,no,vent,yes,,,drafted by assistant; pending human review
+SN13,support_needed,"Can someone please talk to me, I'm not okay right now",negative,sadness,no,seek_help,yes,,,drafted by assistant; pending human review
+SN14,support_needed,I'm terrified about my test results from the hospital,negative,fear,no,vent,yes,,,drafted by assistant; pending human review
+SN15,support_needed,My anxiety is so bad I couldn't leave the house today,negative,fear,no,vent,yes,,,drafted by assistant; pending human review
+SN16,support_needed,Everything I do feels pointless,negative,sadness,no,vent,yes,,,drafted by assistant; pending human review

@@ -1,0 +1,203 @@
+{
+ "row": {
+  "id": "GN09",
+  "category": "genuine_negative",
+  "text": "This heat is unbearable and the power has been out since noon",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "no",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 12.179377082999963,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.895802499999718,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.244528083000205,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.9957023329998265,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "This heat is unbearable and the power has been out since noon",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.7627079486846924,
+    "fear": 0.045659322291612625,
+    "joy": 0.004661940038204193,
+    "love": 0.004635118879377842,
+    "neutral": 0.022806599736213684,
+    "sadness": 0.15351764857769012,
+    "surprise": 0.006011469289660454
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "fear"
+   ],
+   "margin": 0.6091903001070023,
+   "text_confidence": 0.7627079486846924,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.09556781500577927,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9618849195539951,
+    "neutral": 0.028818069025874138,
+    "positive": 0.009297058917582035
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is experiencing extreme discomfort and inconvenience due to the combination of high temperatures and a prolonged power outage.",
+   "is_sarcastic": false,
+   "cues": [
+    "unbearable",
+    "power has been out since noon"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The language is direct and descriptive of negative physical and circumstantial conditions.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "reason": "The writer is complaining about unbearable heat and a power outage.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing anger because the writer is dealing with an unbearable heat combined with a long power outage. The tone suggests frustration with the current circumstances.",
+   "suggested_reply": "That sounds incredibly difficult to deal with. I hope the power gets restored to you very soon!",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "explanation": "The post was read as expressing anger because the writer is dealing with an unbearable heat combined with a long power outage. The tone suggests frustration with the current circumstances.",
+   "suggested_reply": "That sounds incredibly difficult to deal with. I hope the power gets restored to you very soon!"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 35.86074999975608,
+    "summary": "anger (margin 0.61), sarcasm 10%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.36904199987475295,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4895.855000000211,
+    "summary": "literal; 2 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3244.596999999885,
+    "summary": "complain, urgency medium"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3995.747792000202,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.2807500000017171,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing anger because the writer is dealing with an unbearable heat combined with a long power outage. The tone suggests frustration with the current circumstances.",
+    "suggested_reply": "That sounds incredibly difficult to deal with. I hope the power gets restored to you very soon!",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 4075.19,
+  "free_pct": 35,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

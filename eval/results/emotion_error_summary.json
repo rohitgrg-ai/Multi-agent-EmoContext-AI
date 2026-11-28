@@ -1,0 +1,81 @@
+{
+ "love": {
+  "n": 40,
+  "codes": {
+   "ME": 5,
+   "AD": 19,
+   "C": 3,
+   "TM": 13
+  },
+  "roberta_correct_by_code": {
+   "C": "3/3",
+   "TM": "12/13",
+   "AD": "9/19",
+   "ME": "4/5"
+  },
+  "context_answers_on_ME": {
+   "joy": 3,
+   "sadness": 1,
+   "neutral": 1
+  },
+  "subtype_affection": {
+   "n": 7,
+   "context_correct": 3,
+   "context_joy": 3,
+   "roberta_correct": 6
+  },
+  "subtype_enjoyment": {
+   "n": 14,
+   "context_correct": 0,
+   "context_joy": 13,
+   "roberta_correct": 13
+  },
+  "subtype_unsupported": {
+   "n": 19,
+   "context_correct": 0,
+   "context_joy": 2,
+   "roberta_correct": 9
+  }
+ },
+ "surprise": {
+  "n": 40,
+  "codes": {
+   "AD": 19,
+   "C": 6,
+   "ME": 12,
+   "MIX": 3
+  },
+  "roberta_correct_by_code": {
+   "C": "3/6",
+   "MIX": "2/3",
+   "AD": "6/19",
+   "ME": "7/12"
+  },
+  "context_answers_on_ME": {
+   "sadness": 4,
+   "joy": 2,
+   "neutral": 5,
+   "anger": 1
+  }
+ },
+ "fear": {
+  "n": 40,
+  "codes": {
+   "C": 12,
+   "AD": 19,
+   "ME": 7,
+   "MIX": 2
+  },
+  "roberta_correct_by_code": {
+   "C": "11/12",
+   "MIX": "2/2",
+   "AD": "10/19",
+   "ME": "6/7"
+  },
+  "context_answers_on_ME": {
+   "sadness": 5,
+   "neutral": 1,
+   "surprise": 1
+  }
+ }
+}

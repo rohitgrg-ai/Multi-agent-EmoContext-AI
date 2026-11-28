@@ -1,0 +1,253 @@
+{
+ "row": {
+  "id": "GP03",
+  "category": "genuine_positive",
+  "text": "I love spending Sunday mornings with my grandma",
+  "expected_sentiment": "positive",
+  "expected_emotion": "love",
+  "sarcastic": "no",
+  "intent": "other",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Known RoBERTa failure: high sarcasm score on a sincere post.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 20.366062832999887,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.248840124999788,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.896787915999994,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.721507875000043,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.9433433340000192,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.5043558749998738,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "I love spending Sunday mornings with my grandma",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.7718042731285095,
+    "fear": 0.10258901864290237,
+    "joy": 0.0,
+    "love": 0.0,
+    "neutral": 0.0,
+    "sadness": 0.05923819914460182,
+    "surprise": 0.066368468105793
+   },
+   "top3": [
+    "anger",
+    "fear",
+    "surprise"
+   ],
+   "margin": 0.6692152544856071,
+   "text_confidence": 0.8148208260536194,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.9271275997161865,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": true,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9336314909160137,
+    "neutral": 0.066368468105793,
+    "positive": 0.0
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer genuinely enjoys spending time with their grandmother on Sunday mornings.",
+   "is_sarcastic": false,
+   "cues": [
+    "I love spending Sunday mornings with my grandma"
+   ],
+   "proposed_emotion": "joy",
+   "reason": "The statement is a straightforward declaration of affection and enjoyment.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is making a positive statement, but the classifier has flagged it as highly sarcastic, leading to an 'other' intent as the true intent is unclear based on the conflicting data.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing anger, despite the positive words used. The high sarcasm probability suggests the writer might be being sarcastic about enjoying Sunday mornings with their grandma. The overall sentiment is negative.",
+   "suggested_reply": "I hope you have a wonderful time with your grandma this Sunday! Sending you good vibes for a lovely morning.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "joy"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "joy",
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as expressing anger, despite the positive words used. The high sarcasm probability suggests the writer might be being sarcastic about enjoying Sunday mornings with their grandma. The overall sentiment is negative.",
+   "suggested_reply": "I hope you have a wonderful time with your grandma this Sunday! Sending you good vibes for a lovely morning."
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 42.92199999963486,
+    "summary": "anger (margin 0.67), sarcasm 93%, sarcasm rule changed love to anger"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.26708299992606044,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4248.88566699974,
+    "summary": "literal; 1 cue(s); disagrees with the classifier on sarcasm; suggests joy as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3896.8260000001465,
+    "summary": "other, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4721.552041999985,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3943.6127920002946,
+    "summary": "sent back for revision: 2 issue(s) [review case: context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3504.393833999984,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.17458299998907023,
+    "summary": "approved by rules [review case: context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing anger, despite the words suggesting affection. The high sarcasm probability suggests the writer might be using irony, which shifted the emotion away from the literal meaning. The overall tone suggests the writer is not genuinely happy about the situation.",
+    "suggested_reply": "I hope everything is okay! Is there something specific that's making you feel this way about your Sunday mornings?",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post was read as expressing anger, despite the positive words used. The high sarcasm probability suggests the writer might be being sarcastic about enjoying Sunday mornings with their grandma. The overall sentiment is negative.",
+    "suggested_reply": "I hope you have a wonderful time with your grandma this Sunday! Sending you good vibes for a lovely morning.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the context reading which states the writer genuinely enjoys spending time with their grandmother.",
+     "The draft explanation contradicts the classifier's emotion by suggesting the writer is not genuinely happy."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "joy"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "joy"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 4219.19,
+  "free_pct": 36,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

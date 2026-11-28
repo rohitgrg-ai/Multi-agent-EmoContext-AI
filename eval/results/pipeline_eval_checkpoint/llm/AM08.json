@@ -1,0 +1,252 @@
+{
+ "row": {
+  "id": "AM08",
+  "category": "ambiguous",
+  "text": "Of course it's raining today.",
+  "expected_sentiment": "negative",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 19.931058290999317,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.470003082999938,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.5200408330001665,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.532945457999631,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.2703973329998917,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.07755887500025,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Of course it's raining today.",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.18907177448272705,
+    "fear": 0.061049751937389374,
+    "joy": 0.0681469514966011,
+    "love": 0.007285911589860916,
+    "neutral": 0.1439710110425949,
+    "sadness": 0.3892315626144409,
+    "surprise": 0.14124299585819244
+   },
+   "top3": [
+    "sadness",
+    "anger",
+    "neutral"
+   ],
+   "margin": 0.20015978813171387,
+   "text_confidence": 0.3892315626144409,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.7531005144119263,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.6393530890345573,
+    "neutral": 0.28521400690078735,
+    "positive": 0.07543286308646202
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing a sense of resignation or mild annoyance that it is raining, suggesting that rain is an expected or predictable occurrence.",
+   "is_sarcastic": false,
+   "cues": [
+    "Of course"
+   ],
+   "proposed_emotion": "neutral",
+   "reason": "The phrase 'Of course' suggests an expectation that has been met, which in this context, is a neutral observation about the weather.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post expresses mild, negative sentiment about the weather, suggesting a venting of minor annoyance.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing sadness, with a high probability of sarcasm. The writer seems to be making a resigned or mildly annoyed comment about the rain.",
+   "suggested_reply": "I know, the weather has been unpredictable lately. I hope things clear up for you soon!",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": true,
+   "alternative_emotion": "neutral"
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "neutral",
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing sadness, with a high probability of sarcasm. The writer seems to be making a resigned or mildly annoyed comment about the rain.",
+   "suggested_reply": "I know, the weather has been unpredictable lately. I hope things clear up for you soon!"
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 49.59199999939301,
+    "summary": "sadness (margin 0.20), sarcasm 75%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.3457080001680879,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5470.083500000328,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm; suggests neutral as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3520.1002079993486,
+    "summary": "vent, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4533.034917000805,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3270.7504580002933,
+    "summary": "sent back for revision: 1 issue(s) [review case: classifier uncertain]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3077.6085420002346,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.19233399962104158,
+    "summary": "approved by rules [review case: classifier uncertain]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing sadness. The high sarcasm probability suggests the writer is being sarcastic about the rain, implying they are annoyed by the predictable weather.",
+    "suggested_reply": "I know, it's really gloomy out there. Hopefully, the rain lets up soon so you can do something fun!",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post is read as expressing sadness, with a high probability of sarcasm. The writer seems to be making a resigned or mildly annoyed comment about the rain.",
+    "suggested_reply": "I know, the weather has been unpredictable lately. I hope things clear up for you soon!",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the context reading regarding sarcasm."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": true,
+    "alternative_emotion": "neutral"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": true,
+    "alternative_emotion": "neutral"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "description": "Phase 6 pipeline outputs (eval/results/pipeline_eval.json) rescored with the P5a negation-aware Response-Context consistency rule. DEVELOPMENT-SET result (110-post eval set); T2 and T3 kept separate. Phase 6 files are unchanged.",
+ "phase6_flags_reproduced_exactly": true,
+ "negation_window_words": 6,
+ "final": {
+  "checked": 110,
+  "by_tier": {
+   "human-reviewed": {
+    "checked": 48,
+    "phase6_rule_flags": [
+     "AM02",
+     "AM08",
+     "AM09",
+     "GN03",
+     "GP03"
+    ],
+    "p5a_rule_flags": [
+     "AM02",
+     "AM08",
+     "GN03",
+     "GP03"
+    ]
+   },
+   "assistant-drafted": {
+    "checked": 62,
+    "phase6_rule_flags": [
+     "GP02",
+     "NE02",
+     "NE05",
+     "NE12"
+    ],
+    "p5a_rule_flags": [
+     "GP02",
+     "NE12"
+    ]
+   }
+  },
+  "changed": [
+   {
+    "id": "NE02",
+    "tier": "assistant-drafted",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as neutral, indicating the writer is simply stating a fact about the library's closing time. The tone is purely informational, with no signs of sarcasm or strong emotion."
+   },
+   {
+    "id": "NE05",
+    "tier": "assistant-drafted",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as neutral, as the writer is simply giving a clear instruction about the correct procedure for submitting an assignment. The tone is purely informative, with no signs of sarcasm or strong emotion."
+   },
+   {
+    "id": "AM09",
+    "tier": "human-reviewed",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as expressing joy, although the context suggests the writer might actually be feeling resigned about having to cook dinner again. The overall sentiment is positive, and there are no emojis or obvious signs of sarcasm in the text."
+   }
+  ]
+ },
+ "first_draft": {
+  "checked": 110,
+  "by_tier": {
+   "human-reviewed": {
+    "checked": 48,
+    "phase6_rule_flags": [
+     "AM02",
+     "AM08",
+     "AM09",
+     "GN03",
+     "GP03"
+    ],
+    "p5a_rule_flags": [
+     "AM02",
+     "AM08",
+     "GN03",
+     "GP03"
+    ]
+   },
+   "assistant-drafted": {
+    "checked": 62,
+    "phase6_rule_flags": [
+     "GP02",
+     "NE02",
+     "NE05",
+     "NE12"
+    ],
+    "p5a_rule_flags": [
+     "GP02",
+     "NE12"
+    ]
+   }
+  },
+  "changed": [
+   {
+    "id": "NE02",
+    "tier": "assistant-drafted",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as neutral, indicating the writer is simply stating a fact about the library's closing time. The tone is purely informational, with no signs of sarcasm or strong emotion."
+   },
+   {
+    "id": "NE05",
+    "tier": "assistant-drafted",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as neutral, as the writer is simply giving a clear instruction about the correct procedure for submitting an assignment. The tone is purely informative, with no signs of sarcasm or strong emotion."
+   },
+   {
+    "id": "AM09",
+    "tier": "human-reviewed",
+    "context_sarcastic": false,
+    "phase6_rule": true,
+    "p5a_rule": false,
+    "explanation": "The post was read as expressing joy, although the context suggests the writer might actually be feeling resigned about having to cook dinner again. The overall sentiment is positive, and there are no emojis or obvious signs of sarcasm in the text."
+   }
+  ]
+ }
+}

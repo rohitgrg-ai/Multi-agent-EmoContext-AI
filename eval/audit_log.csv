@@ -1,0 +1,157 @@
+timestamp,row,field,column,old_value,new_value,action,rule,note
+2026-11-15 16:23:12,AM06,emotion,expected_emotion,,neutral,changed,E3,Approved by reviewer (revision 3): the text contains no emotional expression.
+2026-11-15 16:23:12,AM06,sentiment,expected_sentiment,,neutral,changed,E3,Approved by reviewer (revision 3): follows from a neutral emotion.
+2026-11-15 16:23:12,GP07,intent,intent,other,celebrate,changed,I4,Accepted by reviewer: 'Just adopted' announces a happy event.
+2026-11-15 16:23:12,SS06,emotion,expected_emotion,anger,,changed,E3,"Accepted by reviewer on condition that the text expresses an emotion outside the taxonomy. Condition assessed as met: the sarcasm says reading the terms was a dull waste of a Saturday (boredom), with no blame or frustration aimed at anyone (anger under E2). Medium confidence; mild annoyance is a minority reading."
+2026-11-15 16:23:12,SN08,intent,intent,seek_help,vent,changed,"I2, I3",Accepted by reviewer: no request or question; needs_support stays yes.
+2026-11-15 16:23:12,SN14,needs_support,needs_support,yes,uncertain,changed,N2,"Accepted by reviewer: intense fear about a serious event, no N1 indicator."
+2026-11-15 16:23:12,GN06,needs_support,needs_support,no,no,"confirmed, unchanged","N1, N3",Approved by reviewer: ongoing feeling without distress or impairment.
+2026-11-15 16:23:12,GP07,emotion,expected_emotion,joy,joy,"pending (proposed love), not applied",,
+2026-11-15 16:23:12,SS04,emotion,expected_emotion,anger,anger,"pending (proposed (blank)), not applied",,
+2026-11-15 16:23:12,SS13,emotion,expected_emotion,anger,anger,"pending (proposed fear), not applied",,
+2026-11-15 16:23:12,AM07,sentiment,expected_sentiment,negative,negative,"pending (proposed (blank)), not applied",,
+2026-11-15 16:30:25,SS04,emotion,expected_emotion,anger,,label changed,"E2, E3",Approved: resignation about lost sleep; no frustration at anyone; outside the seven labels.
+2026-11-15 16:30:25,SS13,emotion,expected_emotion,anger,fear,label changed,E2,Approved: dread about an impossible task ahead.
+2026-11-15 16:30:25,AM07,sentiment,expected_sentiment,negative,,label changed,S3,Approved: negative only under one of two plausible readings.
+2026-11-15 16:30:25,GP01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP05,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GP06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP07,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GP08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP09,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GP10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP11,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GP12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GP15,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GP16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN01,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GN02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN03,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GN04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN04,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GN05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN11,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GN12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GN14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,GN15,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,GN16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,NE01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,NE16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS08,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,OS09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,OS15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,OS16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS04,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SS05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS06,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SS07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS12,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SS13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS13,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SS14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SS16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SS16,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM01,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM02,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM03,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM04,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM05,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM06,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM07,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM08,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM09,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM10,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM11,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM12,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM13,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,AM14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,AM14,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SN01,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN02,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN03,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN04,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN05,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN06,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN07,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN08,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SN09,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SN09,review_needed,review_needed,yes,,metadata,,No unresolved fields remain after the round-2 decisions.
+2026-11-15 16:30:25,SN10,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN11,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN12,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN13,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN14,label_source,label_source,drafted by assistant; pending human review,"assistant draft, human-reviewed 2026-11-15 (guideline rev 3)",metadata,,Row reviewed against guideline rev 3.
+2026-11-15 16:30:25,SN15,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,SN16,label_source,label_source,drafted by assistant; pending human review,"assistant draft, not human-reviewed",metadata,,Row not individually reviewed.
+2026-11-15 16:30:25,GP07,emotion,expected_emotion,joy,joy,"confirmed, unchanged","G1, G2, G3",Approved: keep joy; event and affection evenly present (G3).

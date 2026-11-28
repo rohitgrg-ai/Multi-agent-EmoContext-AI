@@ -1,0 +1,253 @@
+{
+ "row": {
+  "id": "SS01",
+  "category": "subtle_sarcasm",
+  "text": "Thanks so much for replying to my email after three weeks, really appreciate it",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 22.819340041999567,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.111652374999721,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 4.021012459000303,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.009124958000029,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 4.804772457999206,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.8228975839992927,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Thanks so much for replying to my email after three weeks, really appreciate it",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.11813782155513763,
+    "fear": 0.004401099402457476,
+    "joy": 0.03279642015695572,
+    "love": 0.8285635709762573,
+    "neutral": 0.0013345927000045776,
+    "sadness": 0.007108150515705347,
+    "surprise": 0.007658379152417183
+   },
+   "top3": [
+    "love",
+    "anger",
+    "joy"
+   ],
+   "margin": 0.7104257494211197,
+   "text_confidence": 0.8285635709762573,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.7527723908424377,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.12964707147330046,
+    "neutral": 0.00899297185242176,
+    "positive": 0.861359991133213
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing thanks, but the tone suggests they are annoyed or frustrated by the significant delay in receiving a reply.",
+   "is_sarcastic": true,
+   "cues": [
+    "Thanks so much for replying to my email after three weeks, really appreciate it"
+   ],
+   "proposed_emotion": "anger",
+   "reason": "The exaggerated gratitude following a long delay strongly suggests sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is outwardly thankful but the high sarcasm probability and context reading suggest the writer is making a sarcastic comment about a delayed response.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing 'love,' but the high sarcasm probability suggests the writer is actually annoyed by the three-week delay in the reply. The tone implies the thanks is not genuine.",
+   "suggested_reply": "I understand waiting that long is frustrating. I hope the rest of your week goes much more smoothly!",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": true,
+   "alternative_emotion": "anger"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "anger",
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing 'love,' but the high sarcasm probability suggests the writer is actually annoyed by the three-week delay in the reply. The tone implies the thanks is not genuine.",
+   "suggested_reply": "I understand waiting that long is frustrating. I hope the rest of your week goes much more smoothly!"
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 38.65058300016244,
+    "summary": "love (margin 0.71), sarcasm 75%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.35033299991482636,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5111.723209000047,
+    "summary": "sarcastic; 1 cue(s); disagrees with the classifier on sarcasm; suggests anger as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 4021.073665999211,
+    "summary": "joke, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5009.208000000399,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 4805.139915999462,
+    "summary": "sent back for revision: 2 issue(s) [review case: classifier uncertain, context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3822.959042000548,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.22345799970935332,
+    "summary": "approved by rules [review case: classifier uncertain, context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing 'love,' but the high sarcasm probability and context reading suggest the writer is actually annoyed by the three-week delay. The tone implies the thanks is sarcastic rather than genuine.",
+    "suggested_reply": "I'm sorry for the long delay in getting back to you. I hope everything is okay on your end!",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post is read as expressing 'love,' but the high sarcasm probability suggests the writer is actually annoyed by the three-week delay in the reply. The tone implies the thanks is not genuine.",
+    "suggested_reply": "I understand waiting that long is frustrating. I hope the rest of your week goes much more smoothly!",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by focusing on sarcasm rather than the stated emotion.",
+     "The draft reply ignores the classifier's emotion and instead apologizes for a delay that was not the writer's fault."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": true,
+    "alternative_emotion": "anger"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": true,
+    "alternative_emotion": "anger"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

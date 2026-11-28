@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "AM13",
+  "category": "ambiguous",
+  "text": "Not bad for a Monday.",
+  "expected_sentiment": "positive",
+  "expected_emotion": "",
+  "sarcastic": "no",
+  "intent": "other",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Mildly positive; likely sincere.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 16.128637916000116,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.388943332999588,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.7521495839991985,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.2193484580002405,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.703604667000036,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Not bad for a Monday.",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.1762712299823761,
+    "fear": 0.0051405662670731544,
+    "joy": 0.010154998861253262,
+    "love": 0.013178904540836811,
+    "neutral": 0.29315829277038574,
+    "sadness": 0.496620774269104,
+    "surprise": 0.0054752519354224205
+   },
+   "top3": [
+    "sadness",
+    "neutral",
+    "anger"
+   ],
+   "margin": 0.20346248149871826,
+   "text_confidence": 0.496620774269104,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.006076689809560776,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.6780325705185533,
+    "neutral": 0.29863354470580816,
+    "positive": 0.023333903402090073
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "negative"
+  },
+  "context": {
+   "implied_meaning": "The writer is suggesting that the current situation or experience is acceptable or decent, but not particularly impressive, especially considering it is a Monday.",
+   "is_sarcastic": false,
+   "cues": [
+    "Not bad for a Monday."
+   ],
+   "proposed_emotion": "neutral",
+   "reason": "The phrasing is a mild understatement, suggesting a neutral or slightly positive assessment without strong emotional coloring.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is a lighthearted, slightly sarcastic comment about a mundane experience, fitting the 'joke' intent.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing sadness. The writer suggests that the current situation is only 'not bad' for a Monday, implying a feeling of disappointment or low spirits.",
+   "suggested_reply": "I hope your week gets better! Sending you some good vibes for the rest of the day.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": true,
+   "alternative_emotion": "neutral"
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "neutral",
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing sadness. The writer suggests that the current situation is only 'not bad' for a Monday, implying a feeling of disappointment or low spirits.",
+   "suggested_reply": "I hope your week gets better! Sending you some good vibes for the rest of the day."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 53.87970799984032,
+    "summary": "sadness (margin 0.20), sarcasm 1%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.39754200042807497,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5388.997791999827,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm; suggests neutral as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3752.2127080001155,
+    "summary": "joke, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4219.4388339994475,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2703.8452090000646,
+    "summary": "approved after LLM review [review case: classifier uncertain]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing sadness. The writer suggests that the current situation is only 'not bad' for a Monday, implying a feeling of disappointment or low spirits.",
+    "suggested_reply": "I hope your week gets better! Sending you some good vibes for the rest of the day.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": true,
+    "alternative_emotion": "neutral"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

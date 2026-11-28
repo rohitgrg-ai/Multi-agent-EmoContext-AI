@@ -1,0 +1,208 @@
+{
+ "row": {
+  "id": "AM04",
+  "category": "ambiguous",
+  "text": "Sure, let's do it your way.",
+  "expected_sentiment": "",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 16.75110958299956,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.410513124999852,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.546708125000805,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.050372249999782,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.7020553749998726,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Sure, let's do it your way.",
+  "emotion": {
+   "label": "neutral",
+   "scores": {
+    "anger": 0.00589350052177906,
+    "fear": 0.0011734712170436978,
+    "joy": 0.11657536774873734,
+    "love": 0.06313900649547577,
+    "neutral": 0.811874508857727,
+    "sadness": 0.0005624427576549351,
+    "surprise": 0.0007817797013558447
+   },
+   "top3": [
+    "neutral",
+    "joy",
+    "love"
+   ],
+   "margin": 0.6952991411089897,
+   "text_confidence": 0.811874508857727,
+   "emotion_from_text": "neutral",
+   "emotion_before_sarcasm": "neutral",
+   "sarcasm_probability": 0.016595669090747833,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "neutral",
+   "scores": {
+    "negative": 0.007629414496477693,
+    "neutral": 0.8126562885590829,
+    "positive": 0.1797143742442131
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is agreeing to the other person's suggestion but does so with clear reluctance, suggesting they disagree with the proposed way.",
+   "is_sarcastic": true,
+   "cues": [
+    "Sure",
+    "let's do it your way."
+   ],
+   "proposed_emotion": "anger",
+   "reason": "The overly agreeable tone combined with the phrasing suggests forced compliance rather than genuine agreement.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The phrasing suggests reluctant agreement, which is a form of passive complaint or dissatisfaction.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as neutral, despite the context suggesting sarcasm. The phrasing 'Sure, let's do it your way' implies reluctant agreement with a suggestion made by someone else. The overall tone is one of compliance without enthusiasm.",
+   "suggested_reply": "I understand you might not prefer this way, but I hope we can work together to make it work for everyone.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": "anger"
+  },
+  "final": {
+   "emotion": "neutral",
+   "sentiment": "neutral",
+   "emotion_source": "model",
+   "alternative_emotion": "anger",
+   "intent": "complain",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as neutral, despite the context suggesting sarcasm. The phrasing 'Sure, let's do it your way' implies reluctant agreement with a suggestion made by someone else. The overall tone is one of compliance without enthusiasm.",
+   "suggested_reply": "I understand you might not prefer this way, but I hope we can work together to make it work for everyone."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 32.830416999786394,
+    "summary": "neutral (margin 0.70), sarcasm 2%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.26612500005285256,
+    "summary": "neutral (from emotion neutral)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5410.587458000009,
+    "summary": "sarcastic; 2 cue(s); disagrees with the classifier on sarcasm; suggests anger as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3546.7709590002414,
+    "summary": "complain, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5050.458583999898,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2702.441791999263,
+    "summary": "approved after LLM review [review case: context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as neutral, despite the context suggesting sarcasm. The phrasing 'Sure, let's do it your way' implies reluctant agreement with a suggestion made by someone else. The overall tone is one of compliance without enthusiasm.",
+    "suggested_reply": "I understand you might not prefer this way, but I hope we can work together to make it work for everyone.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

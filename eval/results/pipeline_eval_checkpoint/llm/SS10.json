@@ -1,0 +1,202 @@
+{
+ "row": {
+  "id": "SS10",
+  "category": "subtle_sarcasm",
+  "text": "It's always a pleasure being put on hold for forty minutes",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 14.140528457999608,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.872478666999996,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.6706433749995995,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.554492375000336,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "It's always a pleasure being put on hold for forty minutes",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.899000883102417,
+    "fear": 0.016141178086400032,
+    "joy": 0.00920175202190876,
+    "love": 0.00760159594938159,
+    "neutral": 0.002180319745093584,
+    "sadness": 0.05993801727890968,
+    "surprise": 0.0059362128376960754
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "fear"
+   ],
+   "margin": 0.8390628658235073,
+   "text_confidence": 0.899000883102417,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9970769882202148,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9750800784677267,
+    "neutral": 0.00811653258278966,
+    "positive": 0.01680334797129035
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing extreme annoyance and frustration because they have been kept waiting on hold for a very long time (forty minutes).",
+   "is_sarcastic": true,
+   "cues": [
+    "It's always a pleasure being put on hold for forty minutes"
+   ],
+   "proposed_emotion": null,
+   "reason": "The statement uses positive language ('pleasure') to describe a negative, frustrating experience (long hold time), indicating sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "reason": "The writer is complaining about a long wait time, using sarcasm to convey frustration.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone. The writer is clearly frustrated about being kept waiting on hold for a long time. The use of sarcasm emphasizes their annoyance.",
+   "suggested_reply": "That sounds incredibly frustrating! I hope you get connected to someone soon.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone. The writer is clearly frustrated about being kept waiting on hold for a long time. The use of sarcasm emphasizes their annoyance.",
+   "suggested_reply": "That sounds incredibly frustrating! I hope you get connected to someone soon."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.97720799966919,
+    "summary": "anger (margin 0.84), sarcasm 100%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.2766249999694992,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5872.56887500007,
+    "summary": "sarcastic; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3670.748999999887,
+    "summary": "complain, urgency medium"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4554.581374999543,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.3268749997005216,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone. The writer is clearly frustrated about being kept waiting on hold for a long time. The use of sarcasm emphasizes their annoyance.",
+    "suggested_reply": "That sounds incredibly frustrating! I hope you get connected to someone soon.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

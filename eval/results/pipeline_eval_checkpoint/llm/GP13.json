@@ -1,0 +1,203 @@
+{
+ "row": {
+  "id": "GP13",
+  "category": "genuine_positive",
+  "text": "So grateful for my teammates, we pulled through together",
+  "expected_sentiment": "positive",
+  "expected_emotion": "joy",
+  "sarcastic": "no",
+  "intent": "celebrate",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 12.028933708000295,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.758850749999965,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.0338332499995886,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.196100583999851,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "So grateful for my teammates, we pulled through together",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.002728494117036462,
+    "fear": 0.000791876926086843,
+    "joy": 0.25479575991630554,
+    "love": 0.7340971827507019,
+    "neutral": 0.0024557069409638643,
+    "sadness": 0.004077706951647997,
+    "surprise": 0.0010532753076404333
+   },
+   "top3": [
+    "love",
+    "joy",
+    "sadness"
+   ],
+   "margin": 0.47930142283439636,
+   "text_confidence": 0.7340971827507019,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.018138421699404716,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.007598077994771302,
+    "neutral": 0.0035089822486042976,
+    "positive": 0.9888929426670074
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is genuinely thankful for their teammates because they successfully completed a difficult task or overcame a challenge as a group.",
+   "is_sarcastic": false,
+   "cues": [
+    "So grateful for my teammates",
+    "we pulled through together"
+   ],
+   "proposed_emotion": "joy",
+   "reason": "The language is straightforwardly positive and expresses sincere appreciation for teamwork.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "celebrate",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is expressing gratitude and celebrating a shared success with their teammates.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing love, indicating the writer feels deep affection and appreciation for their teammates. The tone is genuinely thankful, suggesting they successfully completed a difficult task as a group. There is no indication of sarcasm.",
+   "suggested_reply": "It sounds like you all worked really hard! Congratulations to the whole team on pulling through together.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "joy"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "joy",
+   "intent": "celebrate",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as expressing love, indicating the writer feels deep affection and appreciation for their teammates. The tone is genuinely thankful, suggesting they successfully completed a difficult task as a group. There is no indication of sarcasm.",
+   "suggested_reply": "It sounds like you all worked really hard! Congratulations to the whole team on pulling through together."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.42574999987846,
+    "summary": "love (margin 0.48), sarcasm 2%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.29058400014037034,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4758.890458000224,
+    "summary": "literal; 2 cue(s); agrees with the classifier on sarcasm; suggests joy as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3033.8794999997845,
+    "summary": "celebrate, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4196.142917000088,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.21150000020497828,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing love, indicating the writer feels deep affection and appreciation for their teammates. The tone is genuinely thankful, suggesting they successfully completed a difficult task as a group. There is no indication of sarcasm.",
+    "suggested_reply": "It sounds like you all worked really hard! Congratulations to the whole team on pulling through together.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "joy"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 4091.19,
+  "free_pct": 36,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

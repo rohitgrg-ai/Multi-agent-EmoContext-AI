@@ -1,0 +1,202 @@
+{
+ "row": {
+  "id": "SS06",
+  "category": "subtle_sarcasm",
+  "text": "Clearly the best use of my Saturday was reading the terms and conditions",
+  "expected_sentiment": "negative",
+  "expected_emotion": "",
+  "sarcastic": "yes",
+  "intent": "joke",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 15.363142457999857,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 6.297063166999578,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.783964874999583,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.239583332999246,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Clearly the best use of my Saturday was reading the terms and conditions",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.541828989982605,
+    "fear": 0.004857944790273905,
+    "joy": 0.02907506376504898,
+    "love": 0.025853503495454788,
+    "neutral": 0.023725459352135658,
+    "sadness": 0.37181898951530457,
+    "surprise": 0.002840067958459258
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "joy"
+   ],
+   "margin": 0.17001000046730042,
+   "text_confidence": 0.541828989982605,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9603741765022278,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9185059242881835,
+    "neutral": 0.026565527310594916,
+    "positive": 0.05492856726050377
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is implying that reading the terms and conditions was a tedious, boring, or unexciting way to spend their Saturday, and they are exaggerating the 'best' part for humorous effect.",
+   "is_sarcastic": true,
+   "cues": [
+    "Clearly the best use of my Saturday was reading the terms and conditions"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The juxtaposition of 'best use of my Saturday' with the mundane activity of reading 'terms and conditions' strongly suggests sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is clearly sarcastic and humorous, indicating the writer is joking about a boring activity.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger, but it is highly sarcastic. The writer is using the word 'best' sarcastically to imply that reading terms and conditions was a very boring or unpleasant way to spend their Saturday.",
+   "suggested_reply": "Oh no, that sounds like a very dull way to spend a Saturday! I hope you have something more fun planned next time.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing anger, but it is highly sarcastic. The writer is using the word 'best' sarcastically to imply that reading terms and conditions was a very boring or unpleasant way to spend their Saturday.",
+   "suggested_reply": "Oh no, that sounds like a very dull way to spend a Saturday! I hope you have something more fun planned next time."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.60870800042903,
+    "summary": "anger (margin 0.17), sarcasm 96%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.33129100029327674,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 6297.135499999968,
+    "summary": "sarcastic; 1 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3784.0258329997596,
+    "summary": "joke, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5239.661749999868,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.6340420004562475,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, but it is highly sarcastic. The writer is using the word 'best' sarcastically to imply that reading terms and conditions was a very boring or unpleasant way to spend their Saturday.",
+    "suggested_reply": "Oh no, that sounds like a very dull way to spend a Saturday! I hope you have something more fun planned next time.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 31,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

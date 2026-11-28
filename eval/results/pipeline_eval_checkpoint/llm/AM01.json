@@ -1,0 +1,252 @@
+{
+ "row": {
+  "id": "AM01",
+  "category": "ambiguous",
+  "text": "Well, that went exactly as planned.",
+  "expected_sentiment": "",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Sincere or sarcastic depending on context.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 22.049011916999916,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 6.07123595900066,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.702946333,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.811432292000063,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.689166000000114,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.7063918750000084,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Well, that went exactly as planned.",
+  "emotion": {
+   "label": "joy",
+   "scores": {
+    "anger": 0.009646407328546047,
+    "fear": 0.001488909707404673,
+    "joy": 0.5204269886016846,
+    "love": 0.147379532456398,
+    "neutral": 0.2238786816596985,
+    "sadness": 0.07074853777885437,
+    "surprise": 0.0264308862388134
+   },
+   "top3": [
+    "joy",
+    "neutral",
+    "love"
+   ],
+   "margin": 0.2965483069419861,
+   "text_confidence": 0.5204269886016846,
+   "emotion_from_text": "joy",
+   "emotion_before_sarcasm": "joy",
+   "sarcasm_probability": 0.31713634729385376,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.08188385481480509,
+    "neutral": 0.2503095678985119,
+    "positive": 0.6678065210580826
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer likely means that the event or situation did *not* go as planned, and the phrase is used to express the opposite of what the words literally state.",
+   "is_sarcastic": true,
+   "cues": [
+    "Well, that went exactly as planned."
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The phrasing 'exactly as planned' when used in this context strongly suggests that the outcome was negative or disastrous, making the statement sarcastic.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The sarcastic tone suggests the writer is venting about a negative experience by stating the opposite of the truth.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing joy, despite the context suggesting sarcasm. The writer used the phrase 'went exactly as planned' sarcastically, implying the opposite of joy. The overall sentiment is positive.",
+   "suggested_reply": "Oh no, I'm sorry to hear that! What kind of problems did the reviewer point out?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "joy",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as expressing joy, despite the context suggesting sarcasm. The writer used the phrase 'went exactly as planned' sarcastically, implying the opposite of joy. The overall sentiment is positive.",
+   "suggested_reply": "Oh no, I'm sorry to hear that! What kind of problems did the reviewer point out?"
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 57.196916999600944,
+    "summary": "joy (margin 0.30), sarcasm 32%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.27137500001117587,
+    "summary": "positive (from emotion joy)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 6071.288916999947,
+    "summary": "sarcastic; 1 cue(s); disagrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3702.9922089996035,
+    "summary": "vent, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4811.5229160002855,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3689.4903330003217,
+    "summary": "sent back for revision: 1 issue(s) [review case: context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3706.4547500003755,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.226415999350138,
+    "summary": "approved by rules [review case: context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing joy, but the context suggests the writer is being sarcastic. The phrase implies that the situation actually went poorly, despite the positive words used.",
+    "suggested_reply": "Oh no, I'm sorry to hear that things didn't go as expected. Is there anything I can do to help right now?",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post was read as expressing joy, despite the context suggesting sarcasm. The writer used the phrase 'went exactly as planned' sarcastically, implying the opposite of joy. The overall sentiment is positive.",
+    "suggested_reply": "Oh no, I'm sorry to hear that! What kind of problems did the reviewer point out?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by focusing on sarcasm rather than the stated emotion."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

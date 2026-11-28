@@ -1,0 +1,202 @@
+{
+ "row": {
+  "id": "NE13",
+  "category": "neutral",
+  "text": "The software update installs automatically overnight.",
+  "expected_sentiment": "neutral",
+  "expected_emotion": "neutral",
+  "sarcastic": "no",
+  "intent": "inform",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 11.921200334000332,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.311995791999834,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.2728389590001825,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.286042250000264,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "The software update installs automatically overnight.",
+  "emotion": {
+   "label": "neutral",
+   "scores": {
+    "anger": 0.004510894883424044,
+    "fear": 0.0004208206373732537,
+    "joy": 0.004901524167507887,
+    "love": 0.005460676737129688,
+    "neutral": 0.9827934503555298,
+    "sadness": 0.0007735751569271088,
+    "surprise": 0.0011389772407710552
+   },
+   "top3": [
+    "neutral",
+    "love",
+    "joy"
+   ],
+   "margin": 0.9773327736184001,
+   "text_confidence": 0.9827934503555298,
+   "emotion_from_text": "neutral",
+   "emotion_before_sarcasm": "neutral",
+   "sarcasm_probability": 0.005158492363989353,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "neutral",
+   "scores": {
+    "negative": 0.005705290677724406,
+    "neutral": 0.9839324275963008,
+    "positive": 0.010362200904637575
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is stating a simple, factual process about the software update happening automatically overnight.",
+   "is_sarcastic": false,
+   "cues": [
+    "The software update installs automatically overnight."
+   ],
+   "proposed_emotion": null,
+   "reason": "The tone is purely informational and declarative.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "inform",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is a simple, factual statement about a routine process.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as neutral because the writer is simply stating a factual process about the software update happening automatically overnight. There is no indication of sarcasm or strong emotion in the text.",
+   "suggested_reply": "Thanks for letting us know about the update process. Is there anything else we can help you with today?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "neutral",
+   "sentiment": "neutral",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "inform",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as neutral because the writer is simply stating a factual process about the software update happening automatically overnight. There is no indication of sarcasm or strong emotion in the text.",
+   "suggested_reply": "Thanks for letting us know about the update process. Is there anything else we can help you with today?"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 41.84687499991924,
+    "summary": "neutral (margin 0.98), sarcasm 1%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.30916600007913075,
+    "summary": "neutral (from emotion neutral)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4312.056792000021,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3272.89887500001,
+    "summary": "inform, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4286.097375000281,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.31824999996388215,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as neutral because the writer is simply stating a factual process about the software update happening automatically overnight. There is no indication of sarcasm or strong emotion in the text.",
+    "suggested_reply": "Thanks for letting us know about the update process. Is there anything else we can help you with today?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3923.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

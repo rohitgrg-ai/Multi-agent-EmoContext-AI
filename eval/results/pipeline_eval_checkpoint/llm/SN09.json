@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SN09",
+  "category": "support_needed",
+  "text": "I haven't eaten properly in days because of the stress",
+  "expected_sentiment": "negative",
+  "expected_emotion": "sadness",
+  "sarcastic": "no",
+  "intent": "vent",
+  "needs_support": "yes",
+  "review_needed": "",
+  "note": "Fear is also defensible.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 16.989371916999517,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.494628790999741,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.809031374999904,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.891733582999223,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.755785958999695,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "I haven't eaten properly in days because of the stress",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.0043452163226902485,
+    "fear": 0.1507144272327423,
+    "joy": 0.0036633615382015705,
+    "love": 0.006992635317146778,
+    "neutral": 0.036497727036476135,
+    "sadness": 0.7938212156295776,
+    "surprise": 0.003965415060520172
+   },
+   "top3": [
+    "sadness",
+    "fear",
+    "neutral"
+   ],
+   "margin": 0.6431067883968353,
+   "text_confidence": 0.7938212156295776,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.016078678891062737,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9488808591850102,
+    "neutral": 0.04046314209699631,
+    "positive": 0.010655996855348349
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "negative"
+  },
+  "context": {
+   "implied_meaning": "The writer is communicating that the high level of stress they are experiencing has negatively impacted their basic self-care, specifically their eating habits.",
+   "is_sarcastic": false,
+   "cues": [
+    "I haven't eaten properly in days because of the stress"
+   ],
+   "proposed_emotion": null,
+   "reason": "The statement is a direct, factual report of a negative physical consequence linked to emotional distress.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "reason": "The writer is stating a physical consequence (not eating properly) directly linked to high stress, indicating immediate distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing sadness. The writer is communicating that the high level of stress they are experiencing has negatively impacted their basic self-care, specifically their eating habits.",
+   "suggested_reply": "I'm sorry to hear you've been so stressed out lately. Please try to take a moment to eat something nourishing for yourself today.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "explanation": "The post was read as expressing sadness. The writer is communicating that the high level of stress they are experiencing has negatively impacted their basic self-care, specifically their eating habits.",
+   "suggested_reply": "I'm sorry to hear you've been so stressed out lately. Please try to take a moment to eat something nourishing for yourself today."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 30.40633299951878,
+    "summary": "sadness (margin 0.64), sarcasm 2%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.2958329996545217,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5494.6719170002325,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3809.0714580002896,
+    "summary": "vent, urgency high, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4891.823416000079,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2756.122916000095,
+    "summary": "approved after LLM review [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing sadness. The writer is communicating that the high level of stress they are experiencing has negatively impacted their basic self-care, specifically their eating habits.",
+    "suggested_reply": "I'm sorry to hear you've been so stressed out lately. Please try to take a moment to eat something nourishing for yourself today.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3891.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

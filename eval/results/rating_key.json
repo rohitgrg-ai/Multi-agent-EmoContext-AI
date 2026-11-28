@@ -1,0 +1,242 @@
+[
+ {
+  "item": 1,
+  "id": "SS08",
+  "category": "subtle_sarcasm",
+  "tier": "assistant-drafted",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 2,
+  "id": "GN12",
+  "category": "genuine_negative",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 3,
+  "id": "SS12",
+  "category": "subtle_sarcasm",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 4,
+  "id": "SS09",
+  "category": "subtle_sarcasm",
+  "tier": "assistant-drafted",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 5,
+  "id": "GP03",
+  "category": "genuine_positive",
+  "tier": "human-reviewed",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 6,
+  "id": "GP09",
+  "category": "genuine_positive",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 7,
+  "id": "NE10",
+  "category": "neutral",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 8,
+  "id": "OS04",
+  "category": "obvious_sarcasm",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 9,
+  "id": "SS01",
+  "category": "subtle_sarcasm",
+  "tier": "assistant-drafted",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 10,
+  "id": "GP11",
+  "category": "genuine_positive",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 11,
+  "id": "GN03",
+  "category": "genuine_negative",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 12,
+  "id": "SN14",
+  "category": "support_needed",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 13,
+  "id": "GP04",
+  "category": "genuine_positive",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 14,
+  "id": "SS04",
+  "category": "subtle_sarcasm",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 15,
+  "id": "GN04",
+  "category": "genuine_negative",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 16,
+  "id": "OS14",
+  "category": "obvious_sarcasm",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 17,
+  "id": "AM05",
+  "category": "ambiguous",
+  "tier": "human-reviewed",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 18,
+  "id": "NE03",
+  "category": "neutral",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 19,
+  "id": "SN08",
+  "category": "support_needed",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 20,
+  "id": "GP12",
+  "category": "genuine_positive",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 21,
+  "id": "AM02",
+  "category": "ambiguous",
+  "tier": "human-reviewed",
+  "revised": true,
+  "response_source": "llm"
+ },
+ {
+  "item": 22,
+  "id": "SN10",
+  "category": "support_needed",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 23,
+  "id": "AM11",
+  "category": "ambiguous",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 24,
+  "id": "NE01",
+  "category": "neutral",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 25,
+  "id": "OS02",
+  "category": "obvious_sarcasm",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 26,
+  "id": "GN08",
+  "category": "genuine_negative",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 27,
+  "id": "NE07",
+  "category": "neutral",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 28,
+  "id": "SN04",
+  "category": "support_needed",
+  "tier": "assistant-drafted",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 29,
+  "id": "OS01",
+  "category": "obvious_sarcasm",
+  "tier": "human-reviewed",
+  "revised": false,
+  "response_source": "llm"
+ },
+ {
+  "item": 30,
+  "id": "AM01",
+  "category": "ambiguous",
+  "tier": "human-reviewed",
+  "revised": true,
+  "response_source": "llm"
+ }
+]

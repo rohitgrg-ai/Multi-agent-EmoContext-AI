@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "GN08",
+  "category": "genuine_negative",
+  "text": "Failed my maths exam even though I studied for weeks",
+  "expected_sentiment": "negative",
+  "expected_emotion": "sadness",
+  "sarcastic": "no",
+  "intent": "vent",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 16.772472583000308,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.718228457999885,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.4578089169999657,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.127689540999654,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.4262062090001564,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Failed my maths exam even though I studied for weeks",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.05726061761379242,
+    "fear": 0.04212195426225662,
+    "joy": 0.003614649176597595,
+    "love": 0.0032601815182715654,
+    "neutral": 0.0077987415716052055,
+    "sadness": 0.8786283135414124,
+    "surprise": 0.00731559656560421
+   },
+   "top3": [
+    "sadness",
+    "anger",
+    "fear"
+   ],
+   "margin": 0.8213676959276199,
+   "text_confidence": 0.8786283135414124,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.5627874732017517,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9780108854174614,
+    "neutral": 0.015114338137209415,
+    "positive": 0.006874830694869161
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing disappointment and frustration because their hard work (studying for weeks) did not result in the desired outcome (passing the maths exam).",
+   "is_sarcastic": false,
+   "cues": [
+    "Failed my maths exam even though I studied for weeks"
+   ],
+   "proposed_emotion": null,
+   "reason": "The statement is a direct declaration of a negative event and the effort expended, indicating genuine disappointment rather than mockery.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "reason": "The writer is expressing disappointment and frustration over a poor exam result despite significant effort, indicating emotional distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing sadness. The writer is clearly disappointed because despite studying for several weeks, they failed their maths exam. The tone suggests a feeling of letdown over their effort not paying off.",
+   "suggested_reply": "I'm so sorry to hear that you failed your exam after studying so hard. Please don't let this one setback discourage you; you can do better next time!",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "explanation": "The post is read as expressing sadness. The writer is clearly disappointed because despite studying for several weeks, they failed their maths exam. The tone suggests a feeling of letdown over their effort not paying off.",
+   "suggested_reply": "I'm so sorry to hear that you failed your exam after studying so hard. Please don't let this one setback discourage you; you can do better next time!"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 35.03904200033503,
+    "summary": "sadness (margin 0.82), sarcasm 56%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.266208000084589,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5718.270875000144,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3457.853625000098,
+    "summary": "vent, urgency medium, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5127.745499999946,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2426.4594169999327,
+    "summary": "approved after LLM review [review case: classifier uncertain, writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing sadness. The writer is clearly disappointed because despite studying for several weeks, they failed their maths exam. The tone suggests a feeling of letdown over their effort not paying off.",
+    "suggested_reply": "I'm so sorry to hear that you failed your exam after studying so hard. Please don't let this one setback discourage you; you can do better next time!",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 4075.19,
+  "free_pct": 35,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

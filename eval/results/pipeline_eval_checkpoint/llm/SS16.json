@@ -1,0 +1,202 @@
+{
+ "row": {
+  "id": "SS16",
+  "category": "subtle_sarcasm",
+  "text": "What a productive day, I reorganised my desk instead of studying",
+  "expected_sentiment": "negative",
+  "expected_emotion": "",
+  "sarcastic": "yes",
+  "intent": "joke",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Self-mocking; emotion not clearly identifiable.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 15.268017000000327,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 6.41022220800005,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.8765999580000425,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.926588667000033,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "What a productive day, I reorganised my desk instead of studying",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.10101759433746338,
+    "fear": 0.040238071233034134,
+    "joy": 0.0501779206097126,
+    "love": 0.008283714763820171,
+    "neutral": 0.0010274205124005675,
+    "sadness": 0.7883440256118774,
+    "surprise": 0.01091125886887312
+   },
+   "top3": [
+    "sadness",
+    "anger",
+    "joy"
+   ],
+   "margin": 0.6873264312744141,
+   "text_confidence": 0.7883440256118774,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.9942076206207275,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.929599691182375,
+    "neutral": 0.011938679381273687,
+    "positive": 0.05846163537353277
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is implying that they wasted their day on a non-essential task (reorganizing their desk) instead of focusing on their actual goal (studying), suggesting a feeling of disappointment or self-reproach.",
+   "is_sarcastic": true,
+   "cues": [
+    "What a productive day"
+   ],
+   "proposed_emotion": null,
+   "reason": "The contrast between the positive opening statement ('What a productive day') and the negative reality described ('reorganised my desk instead of studying') indicates sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is sarcastically venting about wasting time on a non-essential task instead of studying.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing sadness, and the high sarcasm probability suggests the writer is being ironic. They are implying that reorganizing their desk instead of studying was a disappointing use of time.",
+   "suggested_reply": "Oh no, that sounds like a frustrating way to spend a productive day! Maybe a small reward will help you get back into studying?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing sadness, and the high sarcasm probability suggests the writer is being ironic. They are implying that reorganizing their desk instead of studying was a disappointing use of time.",
+   "suggested_reply": "Oh no, that sounds like a frustrating way to spend a productive day! Maybe a small reward will help you get back into studying?"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 46.48070799976267,
+    "summary": "sadness (margin 0.69), sarcasm 99%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.2629170003274339,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 6410.321875000591,
+    "summary": "sarcastic; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3876.669665999543,
+    "summary": "vent, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4926.6551670007175,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.3210830000170972,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing sadness, and the high sarcasm probability suggests the writer is being ironic. They are implying that reorganizing their desk instead of studying was a disappointing use of time.",
+    "suggested_reply": "Oh no, that sounds like a frustrating way to spend a productive day! Maybe a small reward will help you get back into studying?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

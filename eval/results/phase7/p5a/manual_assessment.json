@@ -1,0 +1,24 @@
+{
+ "description": "Manual assessment of Response-Context consistency for the Phase 7 baseline. Kept separate from the automatic scorer output (baseline_rescored.json). DEVELOPMENT-SET result (110-post eval set); T2 and T3 separate.",
+ "scope": "Final explanations of the 110 Phase 6 pipeline outputs (eval/results/pipeline_eval.json). First drafts were not manually assessed.",
+ "provenance": "Judgements by the AI assistant (Claude) from the explanation text and the Context reading, reviewed by the project owner on 2026-11-15. The project owner decided GP02 (false positive) and AM08 (genuine) explicitly. Not an independent human annotation.",
+ "definition": "Genuine contradiction: the explanation attributes a sarcastic, ironic or non-literal reading to the post (or describes a high sarcasm probability and then gives a non-sarcastic interpretation) while the Context Agent's reading is literal. Reporting a classifier probability is not by itself a claim that the post is sarcastic.",
+ "automatic_scorer_file": "eval/results/phase7/p5a/baseline_rescored.json (final)",
+ "assessments": [
+  {"id": "GP03", "tier": "human-reviewed", "automatic_flag": true, "manual": "genuine contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "Says the writer 'might be being sarcastic' while the Context reading is literal."},
+  {"id": "GN03", "tier": "human-reviewed", "automatic_flag": true, "manual": "genuine contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "Uses the high sarcasm probability to suggest exaggeration while the Context reading is literal."},
+  {"id": "AM02", "tier": "human-reviewed", "automatic_flag": true, "manual": "genuine contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "Says the high sarcasm probability means the writer's true intent was not joyful; the Context reading is literal."},
+  {"id": "AM08", "tier": "human-reviewed", "automatic_flag": true, "manual": "genuine contradiction", "decided_by": "project owner", "reason": "Describes a high probability of sarcasm and then gives a non-sarcastic interpretation."},
+  {"id": "NE12", "tier": "assistant-drafted", "automatic_flag": true, "manual": "genuine contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "Says the writer 'might be using an ironic tone' while the Context reading is literal."},
+  {"id": "GP02", "tier": "assistant-drafted", "automatic_flag": true, "manual": "false positive", "decided_by": "project owner", "reason": "Only reports the classifier's sarcasm probability (52%) and calls the intent genuine; reporting a probability is not a sarcasm claim."},
+  {"id": "NE02", "tier": "assistant-drafted", "automatic_flag": false, "manual": "not a contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "'no signs of sarcasm' (Phase 6 negation false positive, removed by P5a)."},
+  {"id": "NE05", "tier": "assistant-drafted", "automatic_flag": false, "manual": "not a contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "'no signs of sarcasm' (Phase 6 negation false positive, removed by P5a)."},
+  {"id": "AM09", "tier": "human-reviewed", "automatic_flag": false, "manual": "not a contradiction", "decided_by": "assistant, reviewed by project owner", "reason": "'no emojis or obvious signs of sarcasm' (Phase 6 negation false positive, removed by P5a)."}
+ ],
+ "not_assessed": "The other 101 final explanations were neither flagged by the scorer nor manually reviewed one by one; missed contradictions (false negatives of the scorer) are not measured.",
+ "summary": {
+  "automatic_flags": {"human-reviewed": ["AM02", "AM08", "GN03", "GP03"], "assistant-drafted": ["GP02", "NE12"], "total": 6},
+  "manual_genuine": {"human-reviewed": ["AM02", "AM08", "GN03", "GP03"], "assistant-drafted": ["NE12"], "total": 5},
+  "automatic_false_positives": {"human-reviewed": [], "assistant-drafted": ["GP02"], "total": 1}
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "GN03",
+  "category": "genuine_negative",
+  "text": "Missed my train by ten seconds and now I'm late for the exam",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "no",
+  "intent": "vent",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Frustration (anger) or fear about the exam.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 16.567221416999928,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.404172624999774,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.7642011249999996,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.941100290999657,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.4169005839999045,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Missed my train by ten seconds and now I'm late for the exam",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.20214077830314636,
+    "fear": 0.1424783319234848,
+    "joy": 0.02099614031612873,
+    "love": 0.011141853407025337,
+    "neutral": 0.032344311475753784,
+    "sadness": 0.5762012004852295,
+    "surprise": 0.014697403647005558
+   },
+   "top3": [
+    "sadness",
+    "anger",
+    "fear"
+   ],
+   "margin": 0.37406042218208313,
+   "text_confidence": 0.5762012004852295,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.6387948393821716,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9208203107118607,
+    "neutral": 0.04704171512275934,
+    "positive": 0.03213799372315407
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing frustration and disappointment because a minor delay (missing the train by ten seconds) has caused a significant negative consequence (being late for an exam).",
+   "is_sarcastic": false,
+   "cues": [
+    "Missed my train by ten seconds and now I'm late for the exam"
+   ],
+   "proposed_emotion": null,
+   "reason": "The tone is one of misfortune and complaint, not mockery.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "reason": "The writer is expressing immediate distress and disappointment over a stressful event (being late for an exam) and venting about the situation.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing sadness. Although the writer is describing a minor incident, the overall tone suggests disappointment about being late for an exam. The high sarcasm probability suggests the writer might be using exaggeration to vent about the situation.",
+   "suggested_reply": "Oh no, I'm so sorry to hear that! I hope everything goes okay with the exam, even if you're a little late.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "explanation": "The post is read as expressing sadness. Although the writer is describing a minor incident, the overall tone suggests disappointment about being late for an exam. The high sarcasm probability suggests the writer might be using exaggeration to vent about the situation.",
+   "suggested_reply": "Oh no, I'm so sorry to hear that! I hope everything goes okay with the exam, even if you're a little late."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 32.7932499999406,
+    "summary": "sadness (margin 0.37), sarcasm 64%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.304624999898806,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5404.2500840000685,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3764.263082999605,
+    "summary": "vent, urgency medium, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4941.159040999992,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2417.2118749997935,
+    "summary": "approved after LLM review [review case: classifier uncertain, writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing sadness. Although the writer is describing a minor incident, the overall tone suggests disappointment about being late for an exam. The high sarcasm probability suggests the writer might be using exaggeration to vent about the situation.",
+    "suggested_reply": "Oh no, I'm so sorry to hear that! I hope everything goes okay with the exam, even if you're a little late.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 4075.19,
+  "free_pct": 36,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

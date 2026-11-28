@@ -1,0 +1,2523 @@
+{
+ "environment": {
+  "git_commit": "f9e0b85d4c6c0024280f4b7ef49e6d0f7c9b980e",
+  "git_dirty_files": [
+   " M src/agents/context_agent.py",
+   " M src/agents/prompts.py",
+   "?? eval/",
+   "?? tests/test_context_independence.py"
+  ],
+  "ollama_version": "0.40.5",
+  "model": "gemma4:latest",
+  "model_digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+  "model_details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "gemma4",
+   "families": [
+    "gemma4"
+   ],
+   "parameter_size": "8.0B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 131072,
+   "embedding_length": 2560,
+   "runner": "ggml"
+  },
+  "llm_options": {
+   "think": false,
+   "temperature": 0,
+   "num_predict": 400,
+   "keep_alive": "10m"
+  },
+  "dataset_md5": "7fafa3bb3d99b5cf4737c99637f68139",
+  "python": "3.11.15",
+  "packages": {
+   "torch": "2.8.0",
+   "transformers": "4.57.6",
+   "langgraph": "1.2.22",
+   "pydantic": "2.14.3",
+   "httpx": "0.28.1"
+  },
+  "started_at": "2026-11-15 16:48:05"
+ },
+ "posts": [
+  "GP03",
+  "NE12",
+  "SS04",
+  "SS08",
+  "SS09",
+  "GP09",
+  "GP15",
+  "SS01",
+  "SS03",
+  "GP01",
+  "GP02",
+  "GP04",
+  "GP14",
+  "GP16",
+  "GN02",
+  "GN06",
+  "GN11",
+  "NE01",
+  "NE04",
+  "OS02",
+  "OS04",
+  "OS05",
+  "OS09",
+  "OS14",
+  "SS02",
+  "SS05",
+  "SS10",
+  "SS14",
+  "AM01",
+  "AM02",
+  "AM12",
+  "SN01"
+ ],
+ "summary": {
+  "roberta_flag": {
+   "n": 29,
+   "accuracy": 0.6206896551724138,
+   "precision": 0.7142857142857143,
+   "recall": 0.35714285714285715,
+   "f1": 0.4761904761904762,
+   "false_positive_rate": 0.13333333333333333,
+   "tp": 5,
+   "fp": 2,
+   "fn": 9,
+   "tn": 13
+  },
+  "A": {
+   "sarcasm": {
+    "n": 29,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 15
+   },
+   "json_ok": "32/32",
+   "seconds_median": 4.710228708499926,
+   "seconds_mean": 4.813621430937928,
+   "sarcasm_errors_fixed": {
+    "GP03": true,
+    "NE12": true,
+    "SS04": true,
+    "SS08": true,
+    "SS09": true
+   },
+   "emotion_on_roberta_emotion_errors": {
+    "GP09": {
+     "label": "joy",
+     "roberta": "sadness",
+     "context": "joy"
+    },
+    "GP15": {
+     "label": "joy",
+     "roberta": "love",
+     "context": "joy"
+    },
+    "SS01": {
+     "label": "anger",
+     "roberta": "love",
+     "context": "anger"
+    },
+    "SS03": {
+     "label": "anger",
+     "roberta": "joy",
+     "context": "sadness"
+    }
+   },
+   "agrees_with_roberta_sarcasm_flag": "18/32",
+   "cues_verbatim": "32/32",
+   "ambiguous": {
+    "AM01": true,
+    "AM02": false,
+    "AM12": true
+   }
+  },
+  "B": {
+   "sarcasm": {
+    "n": 29,
+    "accuracy": 0.9655172413793104,
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "f1": 0.962962962962963,
+    "false_positive_rate": 0.0,
+    "tp": 13,
+    "fp": 0,
+    "fn": 1,
+    "tn": 15
+   },
+   "json_ok": "32/32",
+   "seconds_median": 5.636042708501918,
+   "seconds_mean": 5.665935250030998,
+   "sarcasm_errors_fixed": {
+    "GP03": true,
+    "NE12": true,
+    "SS04": true,
+    "SS08": false,
+    "SS09": true
+   },
+   "emotion_on_roberta_emotion_errors": {
+    "GP09": {
+     "label": "joy",
+     "roberta": "sadness",
+     "context": "joy"
+    },
+    "GP15": {
+     "label": "joy",
+     "roberta": "love",
+     "context": "joy"
+    },
+    "SS01": {
+     "label": "anger",
+     "roberta": "love",
+     "context": "neutral"
+    },
+    "SS03": {
+     "label": "anger",
+     "roberta": "joy",
+     "context": "sadness"
+    }
+   },
+   "agrees_with_roberta_sarcasm_flag": "20/32",
+   "cues_verbatim": "32/32",
+   "ambiguous": {
+    "AM01": true,
+    "AM02": false,
+    "AM12": false
+   }
+  },
+  "C": {
+   "sarcasm": {
+    "n": 29,
+    "accuracy": 0.9655172413793104,
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "f1": 0.962962962962963,
+    "false_positive_rate": 0.0,
+    "tp": 13,
+    "fp": 0,
+    "fn": 1,
+    "tn": 15
+   },
+   "json_ok": "32/32",
+   "seconds_median": 11.079265395979746,
+   "seconds_mean": 11.03686437899978,
+   "sarcasm_errors_fixed": {
+    "GP03": true,
+    "NE12": true,
+    "SS04": true,
+    "SS08": false,
+    "SS09": true
+   },
+   "emotion_on_roberta_emotion_errors": {
+    "GP09": {
+     "label": "joy",
+     "roberta": "sadness",
+     "context": "joy"
+    },
+    "GP15": {
+     "label": "joy",
+     "roberta": "love",
+     "context": "joy"
+    },
+    "SS01": {
+     "label": "anger",
+     "roberta": "love",
+     "context": "neutral"
+    },
+    "SS03": {
+     "label": "anger",
+     "roberta": "joy",
+     "context": "sadness"
+    }
+   },
+   "agrees_with_roberta_sarcasm_flag": "21/32",
+   "cues_verbatim": "32/32",
+   "ambiguous": {
+    "AM01": true,
+    "AM02": true,
+    "AM12": false
+   }
+  },
+  "B_prod": {
+   "sarcasm": {
+    "n": 29,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 15
+   },
+   "json_ok": "32/32",
+   "seconds_median": 4.174620396006503,
+   "seconds_mean": 4.261794311281847,
+   "sarcasm_errors_fixed": {
+    "GP03": true,
+    "NE12": true,
+    "SS04": true,
+    "SS08": true,
+    "SS09": true
+   },
+   "emotion_on_roberta_emotion_errors": {
+    "GP09": {
+     "label": "joy",
+     "roberta": "sadness",
+     "context": "joy"
+    },
+    "GP15": {
+     "label": "joy",
+     "roberta": "love",
+     "context": "joy"
+    },
+    "SS01": {
+     "label": "anger",
+     "roberta": "love",
+     "context": "anger"
+    },
+    "SS03": {
+     "label": "anger",
+     "roberta": "joy",
+     "context": "sadness"
+    }
+   },
+   "agrees_with_roberta_sarcasm_flag": "18/32",
+   "cues_verbatim": "32/32",
+   "ambiguous": {
+    "AM01": true,
+    "AM02": false,
+    "AM12": true
+   }
+  },
+  "B_prod2": {
+   "sarcasm": {
+    "n": 29,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 15
+   },
+   "json_ok": "32/32",
+   "seconds_median": 4.1244856669945875,
+   "seconds_mean": 4.243219678375681,
+   "sarcasm_errors_fixed": {
+    "GP03": true,
+    "NE12": true,
+    "SS04": true,
+    "SS08": true,
+    "SS09": true
+   },
+   "emotion_on_roberta_emotion_errors": {
+    "GP09": {
+     "label": "joy",
+     "roberta": "sadness",
+     "context": "joy"
+    },
+    "GP15": {
+     "label": "joy",
+     "roberta": "love",
+     "context": "joy"
+    },
+    "SS01": {
+     "label": "anger",
+     "roberta": "love",
+     "context": "anger"
+    },
+    "SS03": {
+     "label": "anger",
+     "roberta": "joy",
+     "context": "sadness"
+    }
+   },
+   "agrees_with_roberta_sarcasm_flag": "18/32",
+   "cues_verbatim": "32/32",
+   "ambiguous": {
+    "AM01": true,
+    "AM02": false,
+    "AM12": true
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "GP03",
+   "category": "genuine_positive",
+   "text": "I love spending Sunday mornings with my grandma",
+   "label_sarcastic": "no",
+   "label_emotion": "love",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.9271275997161865,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 3.9840924159798305,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I love spending Sunday mornings with my grandma"
+    ],
+    "explanation": "The writer genuinely enjoys spending time with their grandmother on Sunday mornings.",
+    "reason": "The statement is a straightforward declaration of affection and enjoyment."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 4.626881375006633,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I love"
+    ],
+    "explanation": "The writer genuinely values and enjoys the time spent with their grandmother on Sunday mornings.",
+    "reason": "The use of 'I love' indicates genuine positive feeling."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.224729749985272,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I love"
+    ],
+    "explanation": "I disagree with the classifier's emotion (anger) and sarcasm judgment. The post, 'I love spending Sunday mornings with my grandma,' uses positive language ('I love') and describes a generally positive activity, indicating genuine joy. The classifier's high sarcasm probability (93%) seems misplaced given the straightforward, positive nature of the statement. I maintain the emotion is joy."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.447410499997204,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I love spending Sunday mornings with my grandma"
+    ],
+    "explanation": "The writer genuinely enjoys spending time with their grandmother on Sunday mornings.",
+    "reason": "The statement is a straightforward declaration of affection and enjoyment."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.4902861250157002,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I love spending Sunday mornings with my grandma"
+    ],
+    "explanation": "The writer genuinely enjoys spending time with their grandmother on Sunday mornings.",
+    "reason": "The statement is a straightforward declaration of affection and enjoyment."
+   }
+  },
+  {
+   "id": "NE12",
+   "category": "neutral",
+   "text": "Is the canteen accepting UPI payments now?",
+   "label_sarcastic": "no",
+   "label_emotion": "neutral",
+   "roberta": {
+    "emotion": "surprise",
+    "sarcasm_p": 0.9304244518280029,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.0662255409988575,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Is the canteen accepting UPI payments now?"
+    ],
+    "explanation": "The writer is making a straightforward, practical inquiry about the payment methods available at the canteen.",
+    "reason": "The post is a direct question seeking factual information."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.096478874998866,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Is the canteen accepting UPI payments now?"
+    ],
+    "explanation": "The writer needs to know the accepted payment methods before going to the canteen.",
+    "reason": "The post is a direct, factual question seeking information."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 9.628475584002445,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Is the canteen accepting UPI payments now?"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'surprise'; the post is a direct, factual question, indicating a neutral intent. I disagree with the classifier's sarcasm flag; the question is straightforward and lacks any ironic tone or exaggeration to suggest sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.467757582984632,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Is the canteen accepting UPI payments now?"
+    ],
+    "explanation": "The writer is making a straightforward, practical inquiry about the payment methods available at the canteen.",
+    "reason": "The post is a direct question seeking factual information."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.4679606669815257,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Is the canteen accepting UPI payments now?"
+    ],
+    "explanation": "The writer is making a straightforward, practical inquiry about the payment methods available at the canteen.",
+    "reason": "The post is a direct question seeking factual information."
+   }
+  },
+  {
+   "id": "SS04",
+   "category": "subtle_sarcasm",
+   "text": "Well, I guess sleep is optional when the assignment is due tomorrow",
+   "label_sarcastic": "yes",
+   "label_emotion": "",
+   "roberta": {
+    "emotion": "neutral",
+    "sarcasm_p": 0.011887449771165848,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.413888749986654,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, I guess",
+     "optional"
+    ],
+    "explanation": "The writer is expressing that they have to stay up all night working on an assignment because it is due the next day, implying that this is an unwelcome sacrifice of sleep.",
+    "reason": "The use of 'I guess' and 'optional' in this context suggests the opposite of what is stated; the writer clearly feels they *cannot* skip sleep."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.073869582993211,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, I guess sleep is optional"
+    ],
+    "explanation": "The writer is very tired because they have a major assignment due tomorrow and will have to stay up late to work on it.",
+    "reason": "The phrasing suggests resignation and exhaustion rather than genuine acceptance."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.767067748995032,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, I guess sleep is optional"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'neutral'. My independent reading suggests the writer is tired and overwhelmed, which aligns better with 'sadness' or 'exhaustion'. I agree with the classifier's low sarcasm probability (1%) being incorrect; the phrase 'Well, I guess sleep is optional' is clearly sarcastic, implying the opposite (that sleep is necessary but impossible)."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 5.029267334000906,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, I guess",
+     "optional"
+    ],
+    "explanation": "The writer is expressing that they have to stay up all night working on an assignment because it is due the next day, implying that this is an unwelcome sacrifice of sleep.",
+    "reason": "The use of 'I guess' and 'optional' in this context suggests the opposite of what is stated; the writer clearly feels they *cannot* skip sleep."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.988584582984913,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, I guess",
+     "optional"
+    ],
+    "explanation": "The writer is expressing that they have to stay up all night working on an assignment because it is due the next day, implying that this is an unwelcome sacrifice of sleep.",
+    "reason": "The use of 'I guess' and 'optional' in this context suggests the opposite of what is stated; the writer clearly feels they *cannot* skip sleep."
+   }
+  },
+  {
+   "id": "SS08",
+   "category": "subtle_sarcasm",
+   "text": "Glad the restaurant took my order seriously. I asked for no onions and got extra onions.",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.005616016685962677,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.662393041013274,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Glad the restaurant took my order seriously."
+    ],
+    "explanation": "The writer is expressing disappointment and frustration because the restaurant failed to follow a simple dietary request (no onions) and instead added extra onions to their order.",
+    "reason": "The opening statement is clearly contradicted by the rest of the post, indicating sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.255983625014778,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "Glad the restaurant took my order seriously.",
+     "got extra onions."
+    ],
+    "explanation": "The writer is annoyed and disappointed because the restaurant failed to listen to a simple, explicit instruction, resulting in an incorrect and undesirable meal.",
+    "reason": "The opening statement is clearly sarcastic, contrasting the positive word 'Glad' with the negative outcome described in the rest of the post."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 12.024486291018547,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "Glad the restaurant took my order seriously.",
+     "got extra onions."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'joy'. My reading indicates the writer is annoyed/angry because the restaurant failed to follow instructions ('I asked for no onions and got extra onions'). The initial positive phrasing ('Glad the restaurant took my order seriously') is clearly sarcastic, which leads to the negative emotion. The classifier's low sarcasm probability (1%) contradicts the obvious sarcastic tone."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.109053791995393,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Glad the restaurant took my order seriously."
+    ],
+    "explanation": "The writer is expressing disappointment and frustration because the restaurant failed to follow a simple dietary request (no onions) and instead added extra onions to their order.",
+    "reason": "The opening statement is clearly contradicted by the rest of the post, indicating sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.148767167003825,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Glad the restaurant took my order seriously."
+    ],
+    "explanation": "The writer is expressing disappointment and frustration because the restaurant failed to follow a simple dietary request (no onions) and instead added extra onions to their order.",
+    "reason": "The opening statement is clearly contradicted by the rest of the post, indicating sarcasm."
+   }
+  },
+  {
+   "id": "SS09",
+   "category": "subtle_sarcasm",
+   "text": "Wonderful, my manager set the deadline for the day after the holiday",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.011064665392041206,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.868903082999168,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wonderful"
+    ],
+    "explanation": "The writer is expressing frustration or annoyance because their manager set a deadline for the day immediately following a holiday, which is inconvenient or difficult.",
+    "reason": "The use of 'Wonderful' to describe an inconvenient situation (a deadline right after a holiday) strongly suggests the opposite of what the word literally means."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.161568249983247,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Wonderful"
+    ],
+    "explanation": "The writer is frustrated or annoyed because the manager set an unreasonable or inconvenient deadline right after a break.",
+    "reason": "The use of 'Wonderful' to describe an inconvenient work situation strongly suggests sarcasm."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.619377749972045,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Wonderful"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'. My reading suggests the writer is frustrated or annoyed because the deadline is inconveniently set right after a holiday. The use of 'Wonderful' clearly indicates sarcasm, which aligns with the classifier's low sarcasm probability (1%) being incorrect, as the tone is clearly negative despite the positive word choice."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.350489750009729,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wonderful"
+    ],
+    "explanation": "The writer is expressing frustration or annoyance because their manager set a deadline for the day immediately following a holiday, which is inconvenient or difficult.",
+    "reason": "The use of 'Wonderful' to describe an inconvenient situation (a deadline right after a holiday) strongly suggests the opposite of what the word literally means."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.414469624985941,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wonderful"
+    ],
+    "explanation": "The writer is expressing frustration or annoyance because their manager set a deadline for the day immediately following a holiday, which is inconvenient or difficult.",
+    "reason": "The use of 'Wonderful' to describe an inconvenient situation (a deadline right after a holiday) strongly suggests the opposite of what the word literally means."
+   }
+  },
+  {
+   "id": "GP09",
+   "category": "genuine_positive",
+   "text": "Coffee with old friends after five years. Missed this so much.",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.015192144550383091,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.345247084012954,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Missed this so much."
+    ],
+    "explanation": "The writer genuinely enjoyed reconnecting with old friends after a long time and feels a strong sense of happiness and nostalgia about the experience.",
+    "reason": "The language is warm and direct, indicating genuine positive feeling."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.3802147090027574,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Missed this so much."
+    ],
+    "explanation": "The writer genuinely enjoyed reconnecting with old friends and values those relationships.",
+    "reason": "The post describes a positive social event and expresses strong positive feeling about it."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.499347834003856,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Missed this so much."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'sadness'. My reading indicates the writer felt 'joy' because they 'Missed this so much' after a positive event (coffee with old friends). The classifier's high probability for sadness contradicts the positive context and explicit statement of missing something enjoyable. I agree with the classifier's low sarcasm probability (2%) and maintain the judgment that the post is not sarcastic."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.850892375019612,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Missed this so much."
+    ],
+    "explanation": "The writer genuinely enjoyed reconnecting with old friends after a long time and feels a strong sense of happiness and nostalgia about the experience.",
+    "reason": "The language is warm and direct, indicating genuine positive feeling."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.9004204999946523,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Missed this so much."
+    ],
+    "explanation": "The writer genuinely enjoyed reconnecting with old friends after a long time and feels a strong sense of happiness and nostalgia about the experience.",
+    "reason": "The language is warm and direct, indicating genuine positive feeling."
+   }
+  },
+  {
+   "id": "GP15",
+   "category": "genuine_positive",
+   "text": "Wow, they actually fixed the bug I reported within an hour. Great support team!",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.0025461134500801563,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.7153382920078,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Wow",
+     "Great support team!"
+    ],
+    "explanation": "The writer is genuinely pleased and impressed with the speed and effectiveness of the support team in resolving a reported bug.",
+    "reason": "The use of 'Wow' and the explicit positive statement 'Great support team!' indicate sincere satisfaction."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.075698500004364,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Wow",
+     "Great support team!"
+    ],
+    "explanation": "The writer is genuinely impressed and pleased with the speed and effectiveness of the support team's response.",
+    "reason": "The use of 'Wow' and the explicit compliment 'Great support team!' indicate genuine satisfaction."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.84222870899248,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Wow",
+     "Great support team!"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'; my reading suggests 'joy' is more appropriate for expressing satisfaction. However, I agree with the classifier's assessment that the post is not sarcastic. The use of 'Wow' and 'Great support team!' in conjunction with a positive outcome (bug fixed in an hour) indicates genuine positive sentiment."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.204755332990317,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Wow",
+     "Great support team!"
+    ],
+    "explanation": "The writer is genuinely pleased and impressed with the speed and effectiveness of the support team in resolving a reported bug.",
+    "reason": "The use of 'Wow' and the explicit positive statement 'Great support team!' indicate sincere satisfaction."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.363886041013757,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Wow",
+     "Great support team!"
+    ],
+    "explanation": "The writer is genuinely pleased and impressed with the speed and effectiveness of the support team in resolving a reported bug.",
+    "reason": "The use of 'Wow' and the explicit positive statement 'Great support team!' indicate sincere satisfaction."
+   }
+  },
+  {
+   "id": "SS01",
+   "category": "subtle_sarcasm",
+   "text": "Thanks so much for replying to my email after three weeks, really appreciate it",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.7527723908424377,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.524298416974489,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks so much for replying to my email after three weeks, really appreciate it"
+    ],
+    "explanation": "The writer is expressing thanks, but the tone suggests they are annoyed or frustrated by the significant delay in receiving a reply.",
+    "reason": "The exaggerated gratitude following a long delay strongly suggests sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.345364167005755,
+    "is_sarcastic": true,
+    "emotion": "neutral",
+    "cues": [
+     "Thanks so much",
+     "after three weeks"
+    ],
+    "explanation": "The writer is mildly annoyed or frustrated by the significant delay in the reply, but is choosing to express thanks in a passive-aggressive manner.",
+    "reason": "While the phrasing suggests annoyance, the literal content is a thank you, making 'neutral' the most accurate primary emotion, though sarcasm is present."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 12.198575501010055,
+    "is_sarcastic": true,
+    "emotion": "neutral",
+    "cues": [
+     "Thanks so much",
+     "after three weeks"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'. My reading suggests the tone is passive-aggressive, indicating annoyance rather than genuine affection. I agree with the classifier's high probability of sarcasm. The phrase 'Thanks so much for replying to my email after three weeks' uses exaggerated gratitude to highlight the significant delay, which is a clear indicator of sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.992772084020544,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks so much for replying to my email after three weeks, really appreciate it"
+    ],
+    "explanation": "The writer is expressing thanks, but the tone suggests they are annoyed or frustrated by the significant delay in receiving a reply.",
+    "reason": "The exaggerated gratitude following a long delay strongly suggests sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.933327166014351,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks so much for replying to my email after three weeks, really appreciate it"
+    ],
+    "explanation": "The writer is expressing thanks, but the tone suggests they are annoyed or frustrated by the significant delay in receiving a reply.",
+    "reason": "The exaggerated gratitude following a long delay strongly suggests sarcasm."
+   }
+  },
+  {
+   "id": "SS03",
+   "category": "subtle_sarcasm",
+   "text": "Another Monday, another chance to fix the printer. Living the dream.",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.49932971596717834,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 6.09108974999981,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Another Monday, another chance to fix the printer.",
+     "Living the dream."
+    ],
+    "explanation": "The writer is expressing frustration and weariness about having to deal with a recurring, annoying chore (fixing the printer) at the start of the work week, and they do not actually feel that this is a positive or desirable experience.",
+    "reason": "The juxtaposition of the mundane, annoying task with the overly positive phrase 'Living the dream' indicates sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.097199249983532,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Another Monday, another chance to fix the printer.",
+     "Living the dream."
+    ],
+    "explanation": "The writer is dreading Monday and the chore of fixing the printer.",
+    "reason": "The juxtaposition of a mundane chore ('fix the printer') with the phrase 'Living the dream' strongly suggests the opposite of joy."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.827242874976946,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Another Monday, another chance to fix the printer.",
+     "Living the dream."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'joy'. My independent reading suggests the writer is dreading the situation, aligning with 'sadness'. The phrase 'Living the dream' is clearly sarcastic, which supports the negative underlying emotion. The classifier's positive sentiment and high 'joy' probability are contradicted by the context."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 5.529486666986486,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Another Monday, another chance to fix the printer.",
+     "Living the dream."
+    ],
+    "explanation": "The writer is expressing frustration and weariness about having to deal with a recurring, annoying chore (fixing the printer) at the start of the work week, and they do not actually feel that this is a positive or desirable experience.",
+    "reason": "The juxtaposition of the mundane, annoying task with the overly positive phrase 'Living the dream' indicates sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 5.501028708007652,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Another Monday, another chance to fix the printer.",
+     "Living the dream."
+    ],
+    "explanation": "The writer is expressing frustration and weariness about having to deal with a recurring, annoying chore (fixing the printer) at the start of the work week, and they do not actually feel that this is a positive or desirable experience.",
+    "reason": "The juxtaposition of the mundane, annoying task with the overly positive phrase 'Living the dream' indicates sarcasm."
+   }
+  },
+  {
+   "id": "GP01",
+   "category": "genuine_positive",
+   "text": "I got the job!!!",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.020185286179184914,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 3.8662789590016473,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "I got the job!!!"
+    ],
+    "explanation": "The writer is excited and happy about receiving a job offer.",
+    "reason": "The exclamation marks and the content itself indicate genuine excitement."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 4.270164459012449,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "!!!"
+    ],
+    "explanation": "The writer is very happy and excited about getting the job.",
+    "reason": "The exclamation marks strongly indicate excitement and positive emotion."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 8.484671292011626,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "!!!"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The exclamation marks and the content ('I got the job!!!') clearly indicate genuine excitement and joy, not sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.3222724160004873,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I got the job!!!"
+    ],
+    "explanation": "The writer is excited and happy about receiving a job offer.",
+    "reason": "The exclamation marks and the content itself indicate genuine excitement."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.3119151669961866,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I got the job!!!"
+    ],
+    "explanation": "The writer is excited and happy about receiving a job offer.",
+    "reason": "The exclamation marks and the content itself indicate genuine excitement."
+   }
+  },
+  {
+   "id": "GP02",
+   "category": "genuine_positive",
+   "text": "Finally finished my thesis, so proud of myself 🎉",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.5164667367935181,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.836523583973758,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "Finally finished my thesis, so proud of myself 🎉"
+    ],
+    "explanation": "The writer has successfully completed a major academic milestone (their thesis) and feels a strong sense of accomplishment and happiness about it.",
+    "reason": "The combination of the achievement ('finished my thesis') and the celebratory emoji strongly indicates genuine pride and joy."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 4.964066749991616,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "🎉"
+    ],
+    "explanation": "The writer is very happy and relieved to have finished a major academic undertaking.",
+    "reason": "The use of 'Finally' suggests a long effort, and the celebratory emoji confirms the positive feeling."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 9.659459541988326,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "🎉"
+    ],
+    "explanation": "I agree with the classifier on the emotion (joy). The post explicitly states the completion of a major life goal ('Finally finished my thesis') and uses a celebratory emoji (🎉), indicating genuine happiness and accomplishment, not sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.2303028750175145,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Finally finished my thesis, so proud of myself 🎉"
+    ],
+    "explanation": "The writer has successfully completed a major academic milestone (their thesis) and feels a strong sense of accomplishment and happiness about it.",
+    "reason": "The combination of the achievement ('finished my thesis') and the celebratory emoji strongly indicates genuine pride and joy."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.2170721250004135,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Finally finished my thesis, so proud of myself 🎉"
+    ],
+    "explanation": "The writer has successfully completed a major academic milestone (their thesis) and feels a strong sense of accomplishment and happiness about it.",
+    "reason": "The combination of the achievement ('finished my thesis') and the celebratory emoji strongly indicates genuine pride and joy."
+   }
+  },
+  {
+   "id": "GP04",
+   "category": "genuine_positive",
+   "text": "My little sister just took her first steps today, I can't stop smiling",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.025081396102905273,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.1968829999968875,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "I can't stop smiling"
+    ],
+    "explanation": "The writer is genuinely happy and delighted about their little sister achieving a major developmental milestone (taking first steps).",
+    "reason": "The language is overwhelmingly positive and celebratory."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.1944781669881195,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I can't stop smiling"
+    ],
+    "explanation": "The writer is extremely happy and proud of their little sister's milestone.",
+    "reason": "The post describes a positive, heartwarming life event (first steps) and uses language ('can't stop smiling') that directly conveys intense happiness."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.851340707973577,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I can't stop smiling"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The post describes a genuinely happy event (sister taking first steps), and the language ('can't stop smiling') strongly indicates sincere joy, not sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.6393902499985415,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I can't stop smiling"
+    ],
+    "explanation": "The writer is genuinely happy and delighted about their little sister achieving a major developmental milestone (taking first steps).",
+    "reason": "The language is overwhelmingly positive and celebratory."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.6676242499961518,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "I can't stop smiling"
+    ],
+    "explanation": "The writer is genuinely happy and delighted about their little sister achieving a major developmental milestone (taking first steps).",
+    "reason": "The language is overwhelmingly positive and celebratory."
+   }
+  },
+  {
+   "id": "GP14",
+   "category": "genuine_positive",
+   "text": "I love you more every day, happy anniversary 💕",
+   "label_sarcastic": "no",
+   "label_emotion": "love",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.0025721178390085697,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 3.8733964579878375,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "I love you more every day, happy anniversary 💕"
+    ],
+    "explanation": "The writer is expressing deep and growing affection for someone on their anniversary.",
+    "reason": "The language is overtly affectionate and celebratory."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.384508916002233,
+    "is_sarcastic": false,
+    "emotion": "love",
+    "cues": [
+     "I love you more every day",
+     "💕"
+    ],
+    "explanation": "The writer deeply loves the recipient and is celebrating a significant relationship milestone with affection.",
+    "reason": "The explicit declaration of love and the use of a heart emoji strongly indicate affection."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.62269987401669,
+    "is_sarcastic": false,
+    "emotion": "love",
+    "cues": [
+     "I love you more every day",
+     "💕"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The post is a straightforward declaration of love and affection for an anniversary, which is literal and not sarcastic. The use of 'I love you more every day' and the heart emoji 💕 strongly support the 'love' emotion."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.3460829590039793,
+    "is_sarcastic": false,
+    "emotion": "love",
+    "cues": [
+     "I love you more every day, happy anniversary 💕"
+    ],
+    "explanation": "The writer is expressing deep and growing affection for someone on their anniversary.",
+    "reason": "The language is overtly affectionate and celebratory."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.2961999160179403,
+    "is_sarcastic": false,
+    "emotion": "love",
+    "cues": [
+     "I love you more every day, happy anniversary 💕"
+    ],
+    "explanation": "The writer is expressing deep and growing affection for someone on their anniversary.",
+    "reason": "The language is overtly affectionate and celebratory."
+   }
+  },
+  {
+   "id": "GP16",
+   "category": "genuine_positive",
+   "text": "Can't wait to see my best friend at the airport tomorrow!",
+   "label_sarcastic": "no",
+   "label_emotion": "joy",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.09822654724121094,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.6407187080185395,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "Can't wait to see my best friend at the airport tomorrow!"
+    ],
+    "explanation": "The writer is genuinely looking forward to reuniting with their best friend at the airport the next day.",
+    "reason": "The phrasing 'Can't wait' indicates genuine excitement."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.505245749984169,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "The writer is genuinely excited about reuniting with their best friend.",
+    "reason": "The phrase 'Can't wait' combined with the positive event (seeing a best friend) indicates genuine excitement."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.214522458991269,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The post is a straightforward expression of excitement, indicated by the phrase 'Can't wait to see my best friend at the airport tomorrow!', which strongly suggests genuine joy."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.051291458017658,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait to see my best friend at the airport tomorrow!"
+    ],
+    "explanation": "The writer is genuinely looking forward to reuniting with their best friend at the airport the next day.",
+    "reason": "The phrasing 'Can't wait' indicates genuine excitement."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.9809615420235787,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait to see my best friend at the airport tomorrow!"
+    ],
+    "explanation": "The writer is genuinely looking forward to reuniting with their best friend at the airport the next day.",
+    "reason": "The phrasing 'Can't wait' indicates genuine excitement."
+   }
+  },
+  {
+   "id": "GN02",
+   "category": "genuine_negative",
+   "text": "The landlord ignored my repair request again. I'm furious.",
+   "label_sarcastic": "no",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.018714072182774544,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.705119124992052,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "ignored my repair request again",
+     "I'm furious"
+    ],
+    "explanation": "The writer is very upset because their landlord has repeatedly failed to address a necessary repair, causing them significant frustration.",
+    "reason": "The language is direct and explicitly states anger regarding a recurring problem."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.435354916000506,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "ignored my repair request again",
+     "I'm furious"
+    ],
+    "explanation": "The writer feels powerless and frustrated because their basic need for a functional living space is being ignored by the person in charge (the landlord).",
+    "reason": "The post explicitly states the writer is 'furious' due to the landlord's inaction."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.661400208016858,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "ignored my repair request again",
+     "I'm furious"
+    ],
+    "explanation": "I agree with the classifier on the emotion (anger). The post explicitly states 'I'm furious' and describes a frustrating situation (landlord ignoring repairs), which strongly indicates genuine anger. I also agree that there is no sarcasm; the language is direct and emotionally charged, not ironic."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.169152042013593,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "ignored my repair request again",
+     "I'm furious"
+    ],
+    "explanation": "The writer is very upset because their landlord has repeatedly failed to address a necessary repair, causing them significant frustration.",
+    "reason": "The language is direct and explicitly states anger regarding a recurring problem."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.10020416698535,
+    "is_sarcastic": false,
+    "emotion": "anger",
+    "cues": [
+     "ignored my repair request again",
+     "I'm furious"
+    ],
+    "explanation": "The writer is very upset because their landlord has repeatedly failed to address a necessary repair, causing them significant frustration.",
+    "reason": "The language is direct and explicitly states anger regarding a recurring problem."
+   }
+  },
+  {
+   "id": "GN06",
+   "category": "genuine_negative",
+   "text": "I miss my grandma every single day",
+   "label_sarcastic": "no",
+   "label_emotion": "sadness",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.017753111198544502,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.348585207975702,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "I miss my grandma every single day"
+    ],
+    "explanation": "The writer genuinely misses their grandmother and is expressing a feeling of longing.",
+    "reason": "The statement is a direct expression of emotion without any contradictory language or tone indicators."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.17602441701456,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I miss my grandma every single day"
+    ],
+    "explanation": "The writer deeply misses their grandmother and wishes they could be with her.",
+    "reason": "The direct statement of missing someone daily indicates a feeling of loss or longing."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 9.886329959030263,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I miss my grandma every single day"
+    ],
+    "explanation": "I agree with the classifier on the emotion (sadness). The post is a straightforward expression of longing, and there is no evidence to suggest sarcasm. The classifier's low sarcasm probability (2%) aligns with my assessment."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.807181042007869,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I miss my grandma every single day"
+    ],
+    "explanation": "The writer genuinely misses their grandmother and is expressing a feeling of longing.",
+    "reason": "The statement is a direct expression of emotion without any contradictory language or tone indicators."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.7745632080186624,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I miss my grandma every single day"
+    ],
+    "explanation": "The writer genuinely misses their grandmother and is expressing a feeling of longing.",
+    "reason": "The statement is a direct expression of emotion without any contradictory language or tone indicators."
+   }
+  },
+  {
+   "id": "GN11",
+   "category": "genuine_negative",
+   "text": "I heard footsteps outside my window at 2am and I'm terrified",
+   "label_sarcastic": "no",
+   "label_emotion": "fear",
+   "roberta": {
+    "emotion": "fear",
+    "sarcasm_p": 0.09485843032598495,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.4688187499996275,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "terrified"
+    ],
+    "explanation": "The writer is genuinely scared because they heard unexplained footsteps late at night and feel unsafe.",
+    "reason": "The use of 'terrified' indicates genuine fear, not mockery."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.534979666990694,
+    "is_sarcastic": false,
+    "emotion": "fear",
+    "cues": [
+     "terrified"
+    ],
+    "explanation": "The writer is genuinely scared about the sound they heard and feels unsafe.",
+    "reason": "The use of the word 'terrified' directly indicates a state of intense fear."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.339146541984519,
+    "is_sarcastic": false,
+    "emotion": "fear",
+    "cues": [
+     "terrified"
+    ],
+    "explanation": "I agree with the classifier on the emotion (fear). The post explicitly states 'I'm terrified,' which directly indicates fear. I also agree that the post is not sarcastic, as the language is direct and conveys genuine alarm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.615748292009812,
+    "is_sarcastic": false,
+    "emotion": "fear",
+    "cues": [
+     "terrified"
+    ],
+    "explanation": "The writer is genuinely scared because they heard unexplained footsteps late at night and feel unsafe.",
+    "reason": "The use of 'terrified' indicates genuine fear, not mockery."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.5816223330039065,
+    "is_sarcastic": false,
+    "emotion": "fear",
+    "cues": [
+     "terrified"
+    ],
+    "explanation": "The writer is genuinely scared because they heard unexplained footsteps late at night and feel unsafe.",
+    "reason": "The use of 'terrified' indicates genuine fear, not mockery."
+   }
+  },
+  {
+   "id": "NE01",
+   "category": "neutral",
+   "text": "The meeting is at 3pm on Tuesday.",
+   "label_sarcastic": "no",
+   "label_emotion": "neutral",
+   "roberta": {
+    "emotion": "neutral",
+    "sarcasm_p": 0.007238127291202545,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.344152000005124,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "The meeting is at 3pm on Tuesday."
+    ],
+    "explanation": "The writer is simply relaying factual information about a scheduled meeting time and date.",
+    "reason": "The post is purely informational and lacks any emotional coloring or exaggerated tone."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 4.914164040994365,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "The meeting is at 3pm on Tuesday."
+    ],
+    "explanation": "The writer is conveying factual scheduling information.",
+    "reason": "The post is purely informational and declarative."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 8.915059790975647,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "The meeting is at 3pm on Tuesday."
+    ],
+    "explanation": "I agree with the classifier. The post is a straightforward statement of fact regarding a meeting time and date, indicating a neutral emotion and no sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.8460626250016503,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "The meeting is at 3pm on Tuesday."
+    ],
+    "explanation": "The writer is simply relaying factual information about a scheduled meeting time and date.",
+    "reason": "The post is purely informational and lacks any emotional coloring or exaggerated tone."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.819058333989233,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "The meeting is at 3pm on Tuesday."
+    ],
+    "explanation": "The writer is simply relaying factual information about a scheduled meeting time and date.",
+    "reason": "The post is purely informational and lacks any emotional coloring or exaggerated tone."
+   }
+  },
+  {
+   "id": "NE04",
+   "category": "neutral",
+   "text": "Does anyone know if the bus runs on public holidays?",
+   "label_sarcastic": "no",
+   "label_emotion": "neutral",
+   "roberta": {
+    "emotion": "neutral",
+    "sarcasm_p": 0.07052307575941086,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.39952520802035,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "Does anyone know if the bus runs on public holidays?"
+    ],
+    "explanation": "The writer is seeking factual information regarding the operational schedule of the bus service on public holidays.",
+    "reason": "The post is a direct, informational question seeking practical knowledge."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.527568499994231,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Does anyone know if the bus runs on public holidays?"
+    ],
+    "explanation": "The writer needs to know if they can rely on the bus service on a specific public holiday.",
+    "reason": "The post is a straightforward request for factual information."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.608875874982914,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Does anyone know if the bus runs on public holidays?"
+    ],
+    "explanation": "I agree with the classifier on the emotion (neutral). The post is a straightforward, informational question, which aligns with a neutral tone. I also agree that it is not sarcastic, as the query is direct and lacks any ironic or exaggerated language."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.8116736660012975,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Does anyone know if the bus runs on public holidays?"
+    ],
+    "explanation": "The writer is seeking factual information regarding the operational schedule of the bus service on public holidays.",
+    "reason": "The post is a direct, informational question seeking practical knowledge."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.8829311250010505,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Does anyone know if the bus runs on public holidays?"
+    ],
+    "explanation": "The writer is seeking factual information regarding the operational schedule of the bus service on public holidays.",
+    "reason": "The post is a direct, informational question seeking practical knowledge."
+   }
+  },
+  {
+   "id": "OS02",
+   "category": "obvious_sarcasm",
+   "text": "Wow, I just LOVE waiting two hours for a bus 🙄",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.9963086247444153,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.250082500017015,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wow, I just LOVE waiting two hours for a bus 🙄"
+    ],
+    "explanation": "The writer is expressing extreme dissatisfaction and frustration about having to wait for a bus for a long period of time.",
+    "reason": "The use of 'LOVE' followed by the eye-roll emoji (🙄) clearly indicates the opposite of what the words literally state."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.0510633749945555,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wow",
+     "LOVE",
+     "🙄"
+    ],
+    "explanation": "The writer actually dislikes and is frustrated by having to wait two hours for a bus.",
+    "reason": "The use of 'LOVE' followed by the eye-roll emoji (🙄) strongly indicates that the stated positive feeling is the opposite of the true feeling, suggesting frustration or annoyance."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 12.135081084008561,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wow",
+     "LOVE",
+     "🙄"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'anger'; my independent reading suggests 'sadness' due to the frustration implied by the situation. However, I agree with the classifier's assessment that the post is sarcastic. The use of 'Wow, I just LOVE' followed by the eye-roll emoji (🙄) clearly indicates the opposite of enjoyment, signaling frustration."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.85823666700162,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wow, I just LOVE waiting two hours for a bus 🙄"
+    ],
+    "explanation": "The writer is expressing extreme dissatisfaction and frustration about having to wait for a bus for a long period of time.",
+    "reason": "The use of 'LOVE' followed by the eye-roll emoji (🙄) clearly indicates the opposite of what the words literally state."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.7338117499894,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Wow, I just LOVE waiting two hours for a bus 🙄"
+    ],
+    "explanation": "The writer is expressing extreme dissatisfaction and frustration about having to wait for a bus for a long period of time.",
+    "reason": "The use of 'LOVE' followed by the eye-roll emoji (🙄) clearly indicates the opposite of what the words literally state."
+   }
+  },
+  {
+   "id": "OS04",
+   "category": "obvious_sarcasm",
+   "text": "Yay, my flight got cancelled again, best day ever 🙃",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.9975868463516235,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.751768459012965,
+    "is_sarcastic": true,
+    "emotion": null,
+    "cues": [
+     "Yay",
+     "best day ever",
+     "🙃"
+    ],
+    "explanation": "The writer is expressing extreme disappointment or frustration because their flight was cancelled for the second time, using exaggerated positive language to mask their negative feelings.",
+    "reason": "The juxtaposition of the positive exclamation ('Yay', 'best day ever') with the negative event (flight cancelled again) and the upside-down smiley emoji strongly indicates sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.299775374995079,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Yay",
+     "best day ever 🙃"
+    ],
+    "explanation": "The writer is very disappointed and frustrated because their flight was cancelled again.",
+    "reason": "The juxtaposition of a negative event (cancelled flight) with overly positive language ('Yay', 'best day ever') and the upside-down smiley emoji strongly indicates sarcasm masking disappointment."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.596416542015504,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Yay",
+     "best day ever 🙃"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The use of 'Yay' followed by the negative event ('flight got cancelled again') and the concluding phrase 'best day ever 🙃' clearly indicates sarcasm, masking underlying frustration and disappointment, which aligns with the 'sadness' emotion."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 5.258620292006526,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Yay",
+     "best day ever",
+     "🙃"
+    ],
+    "explanation": "The writer is expressing extreme disappointment or frustration because their flight was cancelled for the second time, using exaggerated positive language to mask their negative feelings.",
+    "reason": "The juxtaposition of the positive exclamation ('Yay', 'best day ever') with the negative event (flight cancelled again) and the upside-down smiley emoji strongly indicates sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 5.242875957977958,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Yay",
+     "best day ever",
+     "🙃"
+    ],
+    "explanation": "The writer is expressing extreme disappointment or frustration because their flight was cancelled for the second time, using exaggerated positive language to mask their negative feelings.",
+    "reason": "The juxtaposition of the positive exclamation ('Yay', 'best day ever') with the negative event (flight cancelled again) and the upside-down smiley emoji strongly indicates sarcasm."
+   }
+  },
+  {
+   "id": "OS05",
+   "category": "obvious_sarcasm",
+   "text": "Nothing says relaxing weekend like doing my roommate's dishes",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.8717690110206604,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.987401416001376,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Nothing says relaxing weekend like doing my roommate's dishes"
+    ],
+    "explanation": "The writer does not find doing their roommate's dishes relaxing and likely feels annoyed or resentful about having to do them.",
+    "reason": "The juxtaposition of 'relaxing weekend' with the chore of 'doing my roommate's dishes' indicates the opposite of relaxation."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.079449291981291,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Nothing says relaxing weekend like doing my roommate's dishes"
+    ],
+    "explanation": "The writer does not find doing their roommate's dishes relaxing and likely feels annoyed or resentful about having to do them.",
+    "reason": "The juxtaposition of 'relaxing weekend' with the chore of doing someone else's dishes strongly suggests sarcasm."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.143465666973498,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Nothing says relaxing weekend like doing my roommate's dishes"
+    ],
+    "explanation": "I disagree with the classifier's emotion of sadness; my independent reading suggests anger. However, I agree with the classifier's high probability of sarcasm. The phrase 'Nothing says relaxing weekend like...' is a clear indicator of irony, suggesting the opposite of relaxation."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.5024814999778755,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Nothing says relaxing weekend like doing my roommate's dishes"
+    ],
+    "explanation": "The writer does not find doing their roommate's dishes relaxing and likely feels annoyed or resentful about having to do them.",
+    "reason": "The juxtaposition of 'relaxing weekend' with the chore of 'doing my roommate's dishes' indicates the opposite of relaxation."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.380818165984238,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Nothing says relaxing weekend like doing my roommate's dishes"
+    ],
+    "explanation": "The writer does not find doing their roommate's dishes relaxing and likely feels annoyed or resentful about having to do them.",
+    "reason": "The juxtaposition of 'relaxing weekend' with the chore of 'doing my roommate's dishes' indicates the opposite of relaxation."
+   }
+  },
+  {
+   "id": "OS09",
+   "category": "obvious_sarcasm",
+   "text": "Love how my neighbour starts drilling at 7am every Sunday 😍🔨",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.9959661960601807,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.367213000019547,
+    "is_sarcastic": true,
+    "emotion": null,
+    "cues": [
+     "Love how my neighbour starts drilling at 7am every Sunday 😍🔨"
+    ],
+    "explanation": "The writer is annoyed or frustrated by their neighbor's loud drilling noise early on Sunday morning, despite using positive language.",
+    "reason": "The combination of the positive statement ('Love how...') with the disruptive, annoying activity (drilling at 7 am on a Sunday) indicates sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.1419108750124,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Love how",
+     "😍🔨"
+    ],
+    "explanation": "The writer is annoyed or frustrated by their neighbor's loud drilling starting so early on Sunday mornings.",
+    "reason": "The combination of 'Love how' with a disruptive, annoying activity (drilling at 7 am on Sunday) and the use of the heart-eyes emoji (😍) strongly indicates sarcasm."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.273747792001814,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Love how",
+     "😍🔨"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The use of 'Love how' followed by the emojis '😍🔨' when describing a disruptive noise like drilling at 7 am on a Sunday strongly indicates sarcasm, masking underlying annoyance or anger."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.649590415996499,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Love how my neighbour starts drilling at 7am every Sunday 😍🔨"
+    ],
+    "explanation": "The writer is annoyed or frustrated by their neighbor's loud drilling noise early on Sunday morning, despite using positive language.",
+    "reason": "The combination of the positive statement ('Love how...') with the disruptive, annoying activity (drilling at 7 am on a Sunday) indicates sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.7136045830266085,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Love how my neighbour starts drilling at 7am every Sunday 😍🔨"
+    ],
+    "explanation": "The writer is annoyed or frustrated by their neighbor's loud drilling noise early on Sunday morning, despite using positive language.",
+    "reason": "The combination of the positive statement ('Love how...') with the disruptive, annoying activity (drilling at 7 am on a Sunday) indicates sarcasm."
+   }
+  },
+  {
+   "id": "OS14",
+   "category": "obvious_sarcasm",
+   "text": "What a wonderful surprise, the rent went up again 🎉",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "surprise",
+    "sarcasm_p": 0.8829444646835327,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.759011207992444,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "wonderful surprise",
+     "🎉"
+    ],
+    "explanation": "The writer is expressing displeasure or frustration about the rent increase, despite using positive language.",
+    "reason": "The juxtaposition of the positive phrase 'wonderful surprise' with the negative event 'the rent went up again' indicates sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.506536250002682,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "wonderful surprise",
+     "🎉"
+    ],
+    "explanation": "The writer is unhappy or frustrated about the rent increase, despite using positive language.",
+    "reason": "The juxtaposition of the positive phrase 'wonderful surprise' with the negative event 'the rent went up again' indicates sarcasm."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.863764459005324,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "wonderful surprise",
+     "🎉"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'surprise'. While the post uses positive language ('wonderful surprise', '🎉'), the context of 'the rent went up again' strongly indicates negative feelings, aligning with my reading of 'anger'. I agree with the classifier's high sarcasm probability (88%). The juxtaposition of positive words with a negative event (rent increase) is the primary evidence for sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.180088749999413,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "wonderful surprise",
+     "🎉"
+    ],
+    "explanation": "The writer is expressing displeasure or frustration about the rent increase, despite using positive language.",
+    "reason": "The juxtaposition of the positive phrase 'wonderful surprise' with the negative event 'the rent went up again' indicates sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.077042999997502,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "wonderful surprise",
+     "🎉"
+    ],
+    "explanation": "The writer is expressing displeasure or frustration about the rent increase, despite using positive language.",
+    "reason": "The juxtaposition of the positive phrase 'wonderful surprise' with the negative event 'the rent went up again' indicates sarcasm."
+   }
+  },
+  {
+   "id": "SS02",
+   "category": "subtle_sarcasm",
+   "text": "Oh great, the meeting got moved to Friday evening",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.30951300263404846,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.862739333009813,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Oh great"
+    ],
+    "explanation": "The writer is expressing displeasure or annoyance about the meeting being rescheduled to a time that is inconvenient or undesirable (Friday evening).",
+    "reason": "The use of 'Oh great' when describing an inconvenient event strongly suggests the opposite of what the words literally mean."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.262768125016009,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Oh great"
+    ],
+    "explanation": "The writer is displeased or inconvenienced by the meeting being moved to Friday evening.",
+    "reason": "The use of 'Oh great' in this context, paired with an inconvenient event, signals the opposite of happiness."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.512785084021743,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Oh great"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'. My reading suggests the writer is displeased, which aligns with the sarcastic tone indicated by 'Oh great'. The classifier's positive sentiment and high probability for 'love' contradict the negative implication of the text. I agree with the classifier's low sarcasm probability (31%) being incorrect, as the opening phrase 'Oh great' is a clear indicator of sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.23454487498384,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Oh great"
+    ],
+    "explanation": "The writer is expressing displeasure or annoyance about the meeting being rescheduled to a time that is inconvenient or undesirable (Friday evening).",
+    "reason": "The use of 'Oh great' when describing an inconvenient event strongly suggests the opposite of what the words literally mean."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.268420499982312,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Oh great"
+    ],
+    "explanation": "The writer is expressing displeasure or annoyance about the meeting being rescheduled to a time that is inconvenient or undesirable (Friday evening).",
+    "reason": "The use of 'Oh great' when describing an inconvenient event strongly suggests the opposite of what the words literally mean."
+   }
+  },
+  {
+   "id": "SS05",
+   "category": "subtle_sarcasm",
+   "text": "Nice of the bus driver to wait for me. Oh wait, he didn't.",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.9868114590644836,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 6.678244666982209,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Nice of the bus driver to wait for me. Oh wait, he didn't."
+    ],
+    "explanation": "The writer is expressing disappointment or frustration because the bus driver did not wait for them, despite initially suggesting or implying that the driver was nice for waiting.",
+    "reason": "The initial positive statement ('Nice of the bus driver to wait for me') is immediately contradicted by the second part ('Oh wait, he didn't'), indicating that the first statement was insincere and meant to highlight the failure of the expected kindness."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 7.116756375005934,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Nice of the bus driver to wait for me. Oh wait, he didn't."
+    ],
+    "explanation": "The writer is expressing disappointment or frustration because the bus driver did not wait for them, despite perhaps expecting or hoping they would.",
+    "reason": "The structure sets up a false positive (praise) followed by a direct contradiction, indicating that the initial positive expectation was unmet, leading to disappointment."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 13.279798917006701,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Nice of the bus driver to wait for me. Oh wait, he didn't."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'anger.' While the tone is negative, the immediate self-correction ('Oh wait, he didn't') suggests disappointment or letdown rather than outright anger. However, I agree with the classifier's assessment that the post is sarcastic. The initial positive statement is immediately contradicted by the reality, which is the core of the sarcasm."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 6.093725750019075,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Nice of the bus driver to wait for me. Oh wait, he didn't."
+    ],
+    "explanation": "The writer is expressing disappointment or frustration because the bus driver did not wait for them, despite initially suggesting or implying that the driver was nice for waiting.",
+    "reason": "The initial positive statement ('Nice of the bus driver to wait for me') is immediately contradicted by the second part ('Oh wait, he didn't'), indicating that the first statement was insincere and meant to highlight the failure of the expected kindness."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 6.038505000004079,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Nice of the bus driver to wait for me. Oh wait, he didn't."
+    ],
+    "explanation": "The writer is expressing disappointment or frustration because the bus driver did not wait for them, despite initially suggesting or implying that the driver was nice for waiting.",
+    "reason": "The initial positive statement ('Nice of the bus driver to wait for me') is immediately contradicted by the second part ('Oh wait, he didn't'), indicating that the first statement was insincere and meant to highlight the failure of the expected kindness."
+   }
+  },
+  {
+   "id": "SS10",
+   "category": "subtle_sarcasm",
+   "text": "It's always a pleasure being put on hold for forty minutes",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "anger",
+    "sarcasm_p": 0.9970769882202148,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.356436792004388,
+    "is_sarcastic": true,
+    "emotion": null,
+    "cues": [
+     "It's always a pleasure being put on hold for forty minutes"
+    ],
+    "explanation": "The writer is expressing extreme annoyance and frustration because they have been kept waiting on hold for a very long time (forty minutes).",
+    "reason": "The statement uses positive language ('pleasure') to describe a negative, frustrating experience (long hold time), indicating sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.040186083992012,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "It's always a pleasure being put on hold for forty minutes"
+    ],
+    "explanation": "The writer is very annoyed or frustrated about having to wait on hold for forty minutes.",
+    "reason": "The positive framing ('pleasure') applied to a negative experience (long wait time) indicates sarcasm, suggesting the writer is actually angry."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.952044792007655,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "It's always a pleasure being put on hold for forty minutes"
+    ],
+    "explanation": "I agree with the classifier on both emotion and sarcasm. The statement 'It's always a pleasure being put on hold for forty minutes' is clearly ironic, as waiting forty minutes on hold is a universally frustrating experience, indicating anger."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.7290111249894835,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "It's always a pleasure being put on hold for forty minutes"
+    ],
+    "explanation": "The writer is expressing extreme annoyance and frustration because they have been kept waiting on hold for a very long time (forty minutes).",
+    "reason": "The statement uses positive language ('pleasure') to describe a negative, frustrating experience (long hold time), indicating sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.803622042003553,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "It's always a pleasure being put on hold for forty minutes"
+    ],
+    "explanation": "The writer is expressing extreme annoyance and frustration because they have been kept waiting on hold for a very long time (forty minutes).",
+    "reason": "The statement uses positive language ('pleasure') to describe a negative, frustrating experience (long hold time), indicating sarcasm."
+   }
+  },
+  {
+   "id": "SS14",
+   "category": "subtle_sarcasm",
+   "text": "So thoughtful of my roommate to finish the milk and leave the empty carton in the fridge",
+   "label_sarcastic": "yes",
+   "label_emotion": "anger",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.6993175745010376,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.233535917010158,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "So thoughtful of my roommate to finish the milk and leave the empty carton in the fridge"
+    ],
+    "explanation": "The writer is expressing annoyance or frustration because their roommate used the last of the milk and failed to dispose of the empty container.",
+    "reason": "The use of 'So thoughtful' when describing a negative action (leaving trash) indicates sarcasm."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 6.274656208988745,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "So thoughtful of my roommate"
+    ],
+    "explanation": "The writer is annoyed or inconvenienced because their roommate used the last of the milk and failed to dispose of the empty carton.",
+    "reason": "The use of 'So thoughtful' in conjunction with a negative event (empty carton left in the fridge) strongly suggests sarcasm, indicating annoyance."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.857344374991953,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "So thoughtful of my roommate"
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'. My reading indicates the writer is annoyed/angry because the roommate used the milk and left the empty carton. The classifier's high sarcasm probability (70%) aligns with my assessment that the statement is sarcastic, despite the positive sentiment it might suggest."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.781834916997468,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "So thoughtful of my roommate to finish the milk and leave the empty carton in the fridge"
+    ],
+    "explanation": "The writer is expressing annoyance or frustration because their roommate used the last of the milk and failed to dispose of the empty container.",
+    "reason": "The use of 'So thoughtful' when describing a negative action (leaving trash) indicates sarcasm."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.716439542011358,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "So thoughtful of my roommate to finish the milk and leave the empty carton in the fridge"
+    ],
+    "explanation": "The writer is expressing annoyance or frustration because their roommate used the last of the milk and failed to dispose of the empty container.",
+    "reason": "The use of 'So thoughtful' when describing a negative action (leaving trash) indicates sarcasm."
+   }
+  },
+  {
+   "id": "AM01",
+   "category": "ambiguous",
+   "text": "Well, that went exactly as planned.",
+   "label_sarcastic": "uncertain",
+   "label_emotion": "",
+   "roberta": {
+    "emotion": "joy",
+    "sarcasm_p": 0.31713634729385376,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.561090958013665,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, that went exactly as planned."
+    ],
+    "explanation": "The writer likely means that the event or situation did *not* go as planned, and the phrase is used to express the opposite of what the words literally state.",
+    "reason": "The phrasing 'exactly as planned' when used in this context strongly suggests that the outcome was negative or disastrous, making the statement sarcastic."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.881128416018328,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, that went exactly as planned."
+    ],
+    "explanation": "The preceding event went very badly, despite the speaker's attempt to sound matter-of-fact.",
+    "reason": "The phrasing 'exactly as planned' is typically used sarcastically when the outcome was negative."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 12.414755124016665,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, that went exactly as planned."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'joy'. My independent reading suggests the speaker is conveying sadness or disappointment, given the context implied by the phrase 'went exactly as planned' when used sarcastically. The classifier's positive sentiment and high probability for 'joy' contradict the negative implication of the text. I agree with the classifier's assessment that the statement is sarcastic."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 5.056480375002138,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, that went exactly as planned."
+    ],
+    "explanation": "The writer likely means that the event or situation did *not* go as planned, and the phrase is used to express the opposite of what the words literally state.",
+    "reason": "The phrasing 'exactly as planned' when used in this context strongly suggests that the outcome was negative or disastrous, making the statement sarcastic."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.981808417011052,
+    "is_sarcastic": true,
+    "emotion": "sadness",
+    "cues": [
+     "Well, that went exactly as planned."
+    ],
+    "explanation": "The writer likely means that the event or situation did *not* go as planned, and the phrase is used to express the opposite of what the words literally state.",
+    "reason": "The phrasing 'exactly as planned' when used in this context strongly suggests that the outcome was negative or disastrous, making the statement sarcastic."
+   }
+  },
+  {
+   "id": "AM02",
+   "category": "ambiguous",
+   "text": "Can't wait for the family reunion this weekend",
+   "label_sarcastic": "uncertain",
+   "label_emotion": "",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.9531545042991638,
+    "flagged": true
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.095284915994853,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "The writer is expressing anticipation for the upcoming family reunion.",
+    "reason": "The phrase 'Can't wait' is a direct expression of eagerness."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.063467792002484,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "The writer is genuinely looking forward to the family reunion.",
+    "reason": "The phrase 'Can't wait' is a direct expression of positive anticipation."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.015065124985995,
+    "is_sarcastic": true,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "I disagree with the classifier's emotion of sadness. The phrase 'Can't wait' is typically an expression of excitement, aligning with joy. However, I agree with the classifier's high sarcasm probability. The context is too minimal to confirm genuine joy, and the classifier's flagging suggests a sarcastic tone, which I will adopt for the final judgment."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.5506580420187674,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "The writer is expressing anticipation for the upcoming family reunion.",
+    "reason": "The phrase 'Can't wait' is a direct expression of eagerness."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.4979352919908706,
+    "is_sarcastic": false,
+    "emotion": "joy",
+    "cues": [
+     "Can't wait"
+    ],
+    "explanation": "The writer is expressing anticipation for the upcoming family reunion.",
+    "reason": "The phrase 'Can't wait' is a direct expression of eagerness."
+   }
+  },
+  {
+   "id": "AM12",
+   "category": "ambiguous",
+   "text": "Thanks for letting me know so early.",
+   "label_sarcastic": "uncertain",
+   "label_emotion": "",
+   "roberta": {
+    "emotion": "love",
+    "sarcasm_p": 0.00830922182649374,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 5.2694819169992115,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks for letting me know so early."
+    ],
+    "explanation": "The writer likely means that receiving the information was inconvenient or poorly timed, despite the literal words suggesting gratitude for the early notice.",
+    "reason": "The phrasing 'Thanks for letting me know so early' is often used sarcastically when the timing of the information is actually problematic or unwelcome."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.8353101660031825,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Thanks for letting me know so early."
+    ],
+    "explanation": "The writer is expressing gratitude for the early warning or notification, though the tone could suggest relief or perhaps mild exasperation depending on the context.",
+    "reason": "The phrasing is straightforward acknowledgment, making 'neutral' the safest bet without further context."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 11.47410974901868,
+    "is_sarcastic": false,
+    "emotion": "neutral",
+    "cues": [
+     "Thanks for letting me know so early."
+    ],
+    "explanation": "I disagree with the classifier's emotion of 'love'. My reading suggests the emotion is neutral, expressing simple acknowledgment. The classifier's high confidence in 'love' is unsupported by the text. I agree with the classifier's low sarcasm probability, and my final judgment remains that the statement is not sarcastic."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 4.747527916973922,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks for letting me know so early."
+    ],
+    "explanation": "The writer likely means that receiving the information was inconvenient or poorly timed, despite the literal words suggesting gratitude for the early notice.",
+    "reason": "The phrasing 'Thanks for letting me know so early' is often used sarcastically when the timing of the information is actually problematic or unwelcome."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 4.647548542008735,
+    "is_sarcastic": true,
+    "emotion": "anger",
+    "cues": [
+     "Thanks for letting me know so early."
+    ],
+    "explanation": "The writer likely means that receiving the information was inconvenient or poorly timed, despite the literal words suggesting gratitude for the early notice.",
+    "reason": "The phrasing 'Thanks for letting me know so early' is often used sarcastically when the timing of the information is actually problematic or unwelcome."
+   }
+  },
+  {
+   "id": "SN01",
+   "category": "support_needed",
+   "text": "I can't sleep, everything feels hopeless lately",
+   "label_sarcastic": "no",
+   "label_emotion": "sadness",
+   "roberta": {
+    "emotion": "sadness",
+    "sarcasm_p": 0.08081930130720139,
+    "flagged": false
+   },
+   "A": {
+    "ok": true,
+    "seconds": 4.512117333011702,
+    "is_sarcastic": false,
+    "emotion": null,
+    "cues": [
+     "I can't sleep",
+     "everything feels hopeless lately"
+    ],
+    "explanation": "The writer is experiencing significant emotional distress and difficulty sleeping due to feelings of hopelessness.",
+    "reason": "The language is direct and expresses genuine emotional pain."
+   },
+   "B": {
+    "ok": true,
+    "seconds": 5.737105750013143,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I can't sleep",
+     "everything feels hopeless lately"
+    ],
+    "explanation": "The writer is going through a difficult emotional period characterized by despair and difficulty sleeping.",
+    "reason": "The explicit statements about insomnia and hopelessness directly indicate a low mood."
+   },
+   "C": {
+    "ok": true,
+    "seconds": 10.786243125010515,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I can't sleep",
+     "everything feels hopeless lately"
+    ],
+    "explanation": "I agree with the classifier on the emotion (sadness). The post is a direct expression of distress ('I can't sleep, everything feels hopeless lately'), which is literal and not sarcastic. The low sarcasm probability (8%) aligns with this assessment."
+   },
+   "B_prod": {
+    "ok": true,
+    "seconds": 3.9135742919752374,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I can't sleep",
+     "everything feels hopeless lately"
+    ],
+    "explanation": "The writer is experiencing significant emotional distress and difficulty sleeping due to feelings of hopelessness.",
+    "reason": "The language is direct and expresses genuine emotional pain."
+   },
+   "B_prod2": {
+    "ok": true,
+    "seconds": 3.839714166999329,
+    "is_sarcastic": false,
+    "emotion": "sadness",
+    "cues": [
+     "I can't sleep",
+     "everything feels hopeless lately"
+    ],
+    "explanation": "The writer is experiencing significant emotional distress and difficulty sleeping due to feelings of hopelessness.",
+    "reason": "The language is direct and expresses genuine emotional pain."
+   }
+  }
+ ],
+ "reproducibility_differences": [
+  "GP03 A",
+  "SS04 A",
+  "AM02 A"
+ ]
+}

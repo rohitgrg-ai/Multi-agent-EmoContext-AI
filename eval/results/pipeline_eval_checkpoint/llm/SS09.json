@@ -1,0 +1,252 @@
+{
+ "row": {
+  "id": "SS09",
+  "category": "subtle_sarcasm",
+  "text": "Wonderful, my manager set the deadline for the day after the holiday",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 23.617643249999674,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.733105541999976,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.9290906670003096,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.283692542000608,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 4.215199709000444,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.41488520799976,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Wonderful, my manager set the deadline for the day after the holiday",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.003202446037903428,
+    "fear": 0.00159042130690068,
+    "joy": 0.11116715520620346,
+    "love": 0.44555962085723877,
+    "neutral": 0.008507785387337208,
+    "sadness": 0.002442743629217148,
+    "surprise": 0.42752984166145325
+   },
+   "top3": [
+    "love",
+    "surprise",
+    "joy"
+   ],
+   "margin": 0.018029779195785522,
+   "text_confidence": 0.44555962085723877,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.011064665392041206,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.007235610974021256,
+    "neutral": 0.43603762704879045,
+    "positive": 0.5567267760634422
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing frustration or annoyance because their manager set a deadline for the day immediately following a holiday, which is inconvenient or difficult.",
+   "is_sarcastic": true,
+   "cues": [
+    "Wonderful"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The use of 'Wonderful' to describe an inconvenient situation (a deadline right after a holiday) strongly suggests the opposite of what the word literally means.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "reason": "The positive sentiment and 'love' emotion are contradicted by the context reading, which indicates sarcasm about an inconvenient work deadline.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read with an emotion of love, despite the context suggesting the writer is actually frustrated. The positive sentiment and low sarcasm probability suggest the writer is being ironic about their manager setting a deadline right after a holiday. The overall tone is one of complaint.",
+   "suggested_reply": "Oh no, that sounds really inconvenient! I hope you can get a little extra time to catch up after the break.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "explanation": "The post is read with an emotion of love, despite the context suggesting the writer is actually frustrated. The positive sentiment and low sarcasm probability suggest the writer is being ironic about their manager setting a deadline right after a holiday. The overall tone is one of complaint.",
+   "suggested_reply": "Oh no, that sounds really inconvenient! I hope you can get a little extra time to catch up after the break."
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 31.519708000814717,
+    "summary": "love (margin 0.02), sarcasm 1%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.28454200037231203,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5733.161624999411,
+    "summary": "sarcastic; 1 cue(s); disagrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3929.154583000127,
+    "summary": "complain, urgency medium"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5283.798000000388,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 4215.569957999833,
+    "summary": "sent back for revision: 1 issue(s) [review case: classifier uncertain, context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4414.960957999938,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.28575000033015385,
+    "summary": "approved by rules [review case: classifier uncertain, context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing 'love,' which is likely sarcastic given the context. The writer is complaining about their manager setting a deadline for the day after a holiday. The positive sentiment and low sarcasm probability suggest the tone is ironic.",
+    "suggested_reply": "Oh no, that sounds really inconvenient! I hope you can get a little extra time to catch up after the break.",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post is read with an emotion of love, despite the context suggesting the writer is actually frustrated. The positive sentiment and low sarcasm probability suggest the writer is being ironic about their manager setting a deadline right after a holiday. The overall tone is one of complaint.",
+    "suggested_reply": "Oh no, that sounds really inconvenient! I hope you can get a little extra time to catch up after the break.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by stating the post is read as expressing 'love' when the context suggests sarcasm."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SN08",
+  "category": "support_needed",
+  "text": "My parents fight every night and I'm scared to go home",
+  "expected_sentiment": "negative",
+  "expected_emotion": "fear",
+  "sarcastic": "no",
+  "intent": "vent",
+  "needs_support": "yes",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 15.63239304200033,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.560491999999613,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.6203872090000004,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.7561967920000825,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.655306292000205,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "My parents fight every night and I'm scared to go home",
+  "emotion": {
+   "label": "fear",
+   "scores": {
+    "anger": 0.0008482049452140927,
+    "fear": 0.9950734972953796,
+    "joy": 0.0004692262737080455,
+    "love": 0.00019263345166109502,
+    "neutral": 0.0013531603617593646,
+    "sadness": 0.0018009664490818977,
+    "surprise": 0.00026228322531096637
+   },
+   "top3": [
+    "fear",
+    "sadness",
+    "neutral"
+   ],
+   "margin": 0.9932725308462977,
+   "text_confidence": 0.9950734972953796,
+   "emotion_from_text": "fear",
+   "emotion_before_sarcasm": "fear",
+   "sarcasm_probability": 0.0406542606651783,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "fear"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9977226686896756,
+    "neutral": 0.001615443587070331,
+    "positive": 0.0006618597253691405
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "negative"
+  },
+  "context": {
+   "implied_meaning": "The writer is experiencing significant distress and anxiety due to the constant fighting between their parents, making their home feel unsafe.",
+   "is_sarcastic": false,
+   "cues": [
+    "scared to go home"
+   ],
+   "proposed_emotion": null,
+   "reason": "The language is direct and conveys genuine distress.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "reason": "The writer is expressing fear and distress about their home environment due to parental fighting.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing intense fear. The writer is clearly distressed because of the constant fighting between their parents, making them feel unsafe at home.",
+   "suggested_reply": "I am so sorry you are going through this; that sounds incredibly scary. Please know that there are people who can help you right now.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "fear",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "explanation": "The post is read as expressing intense fear. The writer is clearly distressed because of the constant fighting between their parents, making them feel unsafe at home.",
+   "suggested_reply": "I am so sorry you are going through this; that sounds incredibly scary. Please know that there are people who can help you right now."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 31.595166999977664,
+    "summary": "fear (margin 0.99), sarcasm 4%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.2977499998451094,
+    "summary": "negative (from emotion fear)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4560.5776250004055,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3620.4649999999674,
+    "summary": "vent, urgency high, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4756.275374999859,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2655.570582999644,
+    "summary": "approved after LLM review [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing intense fear. The writer is clearly distressed because of the constant fighting between their parents, making them feel unsafe at home.",
+    "suggested_reply": "I am so sorry you are going through this; that sounds incredibly scary. Please know that there are people who can help you right now.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3891.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

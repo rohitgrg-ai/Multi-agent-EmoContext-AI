@@ -1,0 +1,253 @@
+{
+ "row": {
+  "id": "OS06",
+  "category": "obvious_sarcasm",
+  "text": "Great, the wifi is down right before my online exam. Perfect timing 👏",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 22.810564041999896,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.7533621669999775,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 4.054065625000021,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.104211291999945,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.6788697500001035,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.176059667000118,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Great, the wifi is down right before my online exam. Perfect timing 👏",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.6463539004325867,
+    "fear": 0.0750134065747261,
+    "joy": 0.00418176781386137,
+    "love": 0.005444901064038277,
+    "neutral": 0.0007844808278605342,
+    "sadness": 0.25291308760643005,
+    "surprise": 0.01530848816037178
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "fear"
+   ],
+   "margin": 0.3934408128261566,
+   "text_confidence": 0.6463539004325867,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9986972212791443,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9742803946137428,
+    "neutral": 0.016092968988232315,
+    "positive": 0.009626668877899647
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is extremely frustrated and inconvenienced because the Wi-Fi has stopped working at a critical moment, right before an important online exam.",
+   "is_sarcastic": true,
+   "cues": [
+    "Great",
+    "Perfect timing 👏"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The use of 'Great' and 'Perfect timing' to describe a negative event (Wi-Fi failure before an exam) indicates sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "reason": "The writer is expressing extreme frustration over a critical technical failure (Wi-Fi down) right before an important exam, indicating immediate distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger because the Wi-Fi went down right before an online exam. The use of the clapping emoji, combined with the context, indicates strong sarcasm about the timing of the inconvenience. The writer is clearly frustrated and needs support.",
+   "suggested_reply": "Oh no, that is incredibly frustrating timing! I hope you are able to get connected quickly so you can take your exam.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "vent",
+   "urgency": "high",
+   "needs_support": true,
+   "explanation": "The post is read as expressing anger because the Wi-Fi went down right before an online exam. The use of the clapping emoji, combined with the context, indicates strong sarcasm about the timing of the inconvenience. The writer is clearly frustrated and needs support.",
+   "suggested_reply": "Oh no, that is incredibly frustrating timing! I hope you are able to get connected quickly so you can take your exam."
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 34.29579099974944,
+    "summary": "anger (margin 0.39), sarcasm 100%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.33024999993358506,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5753.426457999922,
+    "summary": "sarcastic; 2 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 4054.1204999999536,
+    "summary": "vent, urgency high, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5104.283707999912,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3679.198499999984,
+    "summary": "sent back for revision: 1 issue(s) [review case: writer may need support]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4176.118416000008,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.356957999883889,
+    "summary": "approved by rules [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, and the tone is highly sarcastic. The writer is clearly frustrated because the Wi-Fi went down right before an important online exam. The use of the clapping emoji emphasizes this negative feeling.",
+    "suggested_reply": "Oh no, that sounds incredibly stressful right before an exam. I hope you are able to get a connection working soon!",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post is read as expressing anger because the Wi-Fi went down right before an online exam. The use of the clapping emoji, combined with the context, indicates strong sarcasm about the timing of the inconvenience. The writer is clearly frustrated and needs support.",
+    "suggested_reply": "Oh no, that is incredibly frustrating timing! I hope you are able to get connected quickly so you can take your exam.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation mentions a clapping emoji which is not present in the post."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3923.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

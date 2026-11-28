@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SS15",
+  "category": "subtle_sarcasm",
+  "text": "Really enjoying the construction noise as my study music",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 17.742344416999913,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.425877417000265,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.9431764169994494,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.40711199999987,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.919597540999348,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Really enjoying the construction noise as my study music",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.45293128490448,
+    "fear": 0.031967274844646454,
+    "joy": 0.152019664645195,
+    "love": 0.012354811653494835,
+    "neutral": 0.0010416916338726878,
+    "sadness": 0.33977317810058594,
+    "surprise": 0.0099120968952775
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "joy"
+   ],
+   "margin": 0.11315810680389404,
+   "text_confidence": 0.45293128490448,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9954853057861328,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "sadness"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.8246717378497124,
+    "neutral": 0.010953788529150188,
+    "positive": 0.16437447629868984
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer likely does not enjoy the construction noise and is using this statement to express their annoyance or frustration in a lighthearted way.",
+   "is_sarcastic": true,
+   "cues": [
+    "Really enjoying the construction noise"
+   ],
+   "proposed_emotion": null,
+   "reason": "The juxtaposition of 'enjoying' with a typically irritating sound like 'construction noise' strongly suggests sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is clearly sarcastic, indicating the writer is making a humorous, albeit negative, observation about construction noise.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger, which is heavily suggested by the 100% sarcasm probability. The writer is likely annoyed by the construction noise and is using a lighthearted tone to communicate this frustration. The negative sentiment confirms this underlying annoyance.",
+   "suggested_reply": "Oh no, that sounds incredibly loud! I hope the construction finishes up soon so you can get some peace and quiet.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "joke",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing anger, which is heavily suggested by the 100% sarcasm probability. The writer is likely annoyed by the construction noise and is using a lighthearted tone to communicate this frustration. The negative sentiment confirms this underlying annoyance.",
+   "suggested_reply": "Oh no, that sounds incredibly loud! I hope the construction finishes up soon so you can get some peace and quiet."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 37.594459000501956,
+    "summary": "anger (margin 0.11), sarcasm 100%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.2702089996091672,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5425.935333999405,
+    "summary": "sarcastic; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3943.264540999735,
+    "summary": "joke, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5407.210792000114,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2920.0455419995706,
+    "summary": "approved after LLM review [review case: classifier uncertain]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, which is heavily suggested by the 100% sarcasm probability. The writer is likely annoyed by the construction noise and is using a lighthearted tone to communicate this frustration. The negative sentiment confirms this underlying annoyance.",
+    "suggested_reply": "Oh no, that sounds incredibly loud! I hope the construction finishes up soon so you can get some peace and quiet.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

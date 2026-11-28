@@ -1,0 +1,213 @@
+{
+ "row": {
+  "id": "OS14",
+  "category": "obvious_sarcasm",
+  "text": "What a wonderful surprise, the rent went up again 🎉",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Emoji sarcasm: a party emoji on bad news.",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 16.30509545799987,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.31252345799976,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.478916042000037,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.786169540999708,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.6838097080003536,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "What a wonderful surprise, the rent went up again 🎉",
+  "emotion": {
+   "label": "surprise",
+   "scores": {
+    "anger": 0.0023828770499676466,
+    "fear": 0.0011988179758191109,
+    "joy": 0.2632875107228756,
+    "love": 0.0018176930025219917,
+    "neutral": 0.0006197461043484509,
+    "sadness": 0.004649124573916197,
+    "surprise": 0.7260441780090332
+   },
+   "top3": [
+    "surprise",
+    "joy",
+    "sadness"
+   ],
+   "margin": 0.4627566672861576,
+   "text_confidence": 0.9680588841438293,
+   "emotion_from_text": "surprise",
+   "emotion_before_sarcasm": "surprise",
+   "sarcasm_probability": 0.8829444646835327,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [
+    {
+     "char": "🎉",
+     "emotion": "joy"
+    }
+   ],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "neutral",
+   "scores": {
+    "negative": 0.008230819599702954,
+    "neutral": 0.7266639241133817,
+    "positive": 0.2651052037253976
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer is expressing displeasure or frustration about the rent increase, despite using positive language.",
+   "is_sarcastic": true,
+   "cues": [
+    "wonderful surprise",
+    "🎉"
+   ],
+   "proposed_emotion": "anger",
+   "reason": "The juxtaposition of the positive phrase 'wonderful surprise' with the negative event 'the rent went up again' indicates sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is complaining about a rent increase using sarcasm, indicating underlying frustration.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing surprise, but the high sarcasm probability and the context suggest the writer is actually frustrated about the rent increase. The use of the 🎉 emoji contrasts with the negative topic, indicating sarcasm.",
+   "suggested_reply": "Oh no, that's really tough news to hear. I hope you can find some good resources to help with the increase.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": "anger"
+  },
+  "final": {
+   "emotion": "surprise",
+   "sentiment": "neutral",
+   "emotion_source": "model",
+   "alternative_emotion": "anger",
+   "intent": "complain",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing surprise, but the high sarcasm probability and the context suggest the writer is actually frustrated about the rent increase. The use of the 🎉 emoji contrasts with the negative topic, indicating sarcasm.",
+   "suggested_reply": "Oh no, that's really tough news to hear. I hope you can find some good resources to help with the increase."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 35.38799999978437,
+    "summary": "surprise (margin 0.46), sarcasm 88%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.28904100008730893,
+    "summary": "neutral (from emotion surprise)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5312.591667000106,
+    "summary": "sarcastic; 2 cue(s); disagrees with the classifier on sarcasm; suggests anger as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3478.9966670000467,
+    "summary": "complain, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4786.229292000371,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2684.1166249996604,
+    "summary": "approved after LLM review [review case: classifier uncertain, context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing surprise, but the high sarcasm probability and the context suggest the writer is actually frustrated about the rent increase. The use of the 🎉 emoji contrasts with the negative topic, indicating sarcasm.",
+    "suggested_reply": "Oh no, that's really tough news to hear. I hope you can find some good resources to help with the increase.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3915.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

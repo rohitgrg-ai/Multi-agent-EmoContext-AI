@@ -1,0 +1,68 @@
+id,field,current,proposed,changes,decision,confidence,rule,ambiguity,reason
+GP05,emotion,love,love,no,keep,low,"G1, G3",Thanks that mix happiness at a kind gesture ('you made my day') with warmth (❤️).,"Happiness (joy) and warmth towards friends (love) are equally present, so the existing label is kept; joy is a reasonable alternative."
+GP07,emotion,joy,love,yes,reasonable alternative,medium,G1,Affection for a pet; also announces a happy event.,"The post centres on warmth towards an animal (asleep on my lap), which is affection; joy remains defensible."
+GP07,intent,other,celebrate,yes,reasonable alternative,medium,I4,Affection for a pet; also announces a happy event.,'Just adopted' announces a happy event.
+GP09,emotion,joy,joy,no,keep,medium,G2,Reunion mixed with nostalgia ('Missed this so much').,The main feeling is happiness about the reunion; the nostalgia is secondary.
+GP11,emotion,joy,joy,no,keep,medium,E1,Joy with surprise ('still can't believe it').,Label the dominant emotion; the post announces good news.
+GP15,sarcastic,no,no,no,keep,high,S1,"Sincere praise written with sarcasm-like markers ('Wow', 'actually').",A concrete good outcome and praise; nothing in the post contradicts it.
+GP15,emotion,joy,joy,no,keep,medium,G2,"Sincere praise written with sarcasm-like markers ('Wow', 'actually').",Appreciation of a fast fix is happiness about an outcome. Note: the training taxonomy maps admiration to love.
+GN01,needs_support,uncertain,uncertain,no,insufficient context,high,N2,Grief; the text gives no indicator of a support need either way.,"A serious event is described, but none of the N1 indicators appear in the text."
+GN03,emotion,anger,anger,no,keep,medium,E2,Frustration at a near miss mixed with worry about the exam.,The dominant reaction is frustration (annoyance maps to anger); fear is a reasonable second reading.
+GN04,needs_support,uncertain,uncertain,no,keep,high,N2,Pre-surgery nerves.,A serious event and fear are described; no N1 indicator appears.
+GN11,needs_support,uncertain,uncertain,no,keep,medium,N2,Fear at 2am; no request is made.,Intense fear about a single event; no N1 indicator (it is not stated to be ongoing or at home).
+GN11,intent,vent,vent,no,keep,medium,I2,Fear at 2am; no request is made.,The post centres on the writer's fear and asks nothing.
+GN15,intent,complain,complain,no,keep,medium,I1,New phone screen cracked.,Dissatisfaction with an identifiable product failure; a named culprit is not required.
+GN15,emotion,sadness,sadness,no,keep,low,E2,New phone screen cracked.,Disappointment maps to sadness; annoyance (anger) is equally defensible.
+OS08,intent,joke,joke,no,keep,medium,I4,Playful self-aware complaint.,Humour is the main purpose.
+OS08,emotion,anger,anger,no,keep,medium,E2,Playful self-aware complaint.,Mild annoyance maps to anger.
+SS04,emotion,anger,,yes,insufficient context,medium,E3,Self-deprecating irony about losing sleep.,"A feeling is expressed (resigned stress), so neutral does not fit; none of the seven labels clearly fits, so blank."
+SS04,sarcastic,yes,yes,no,keep,medium,S1,Self-deprecating irony about losing sleep.,'sleep is optional' says the opposite of what the writer believes.
+SS06,emotion,anger,,yes,definite correction,medium,E3,Ironic boredom.,"Boredom is expressed, so not neutral; boredom is outside the seven labels and the training taxonomy drops it, so blank."
+SS12,emotion,anger,anger,no,keep,low,E2,'said no one' meme about bad weather.,Mild annoyance at the weather; sadness (disappointment) is a reasonable alternative.
+SS12,intent,joke,joke,no,keep,medium,I4,'said no one' meme about bad weather.,A meme format; humour is the purpose.
+SS13,emotion,anger,fear,yes,reasonable alternative,medium,E2,"Overwhelmed by workload, framed sarcastically.",Dread about an impossible task ahead is worry about the future (fear); anger fits only annoyance.
+SS16,emotion,,,no,keep,high,E3,Self-mocking procrastination.,A feeling is implied but not one of the seven; keep blank.
+AM01,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Sincere or sarcastic depending on events not described.,Both readings are plausible.
+AM02,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Excitement or dread.,Both readings are plausible.
+AM03,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Polite criticism or a neutral remark.,Both readings are plausible.
+AM04,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Agreement or passive-aggressive.,Both readings are plausible.
+AM05,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Understatement or neutral.,Both readings are plausible.
+AM06,emotion,,neutral,yes,final decision (reviewer),high,E3,Postponement stated as a bare fact.,"The text contains no emotional expression (no emotion words, emphasis or emoji), so the neutral definition applies. Reviewer decision, revision 3."
+AM06,sentiment,,neutral,yes,final decision (reviewer),high,E3,Postponement stated as a bare fact.,"Follows from a neutral emotion: the text expresses no positive or negative feeling. Reviewer decision, revision 3."
+AM06,intent,inform,inform,no,keep,high,I4,Postponement stated as a bare fact.,A factual update.
+AM07,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Passive-aggressive or sincere.,Both readings are plausible.
+AM07,sentiment,negative,,yes,insufficient context,medium,S3,Passive-aggressive or sincere.,Negative only under the passive-aggressive reading; the sincere reading is neutral.
+AM08,sarcastic,uncertain,uncertain,no,insufficient context,medium,S2,Resigned irony ('Of course').,"Expecting bad luck is irony, not saying the opposite of what is meant."
+AM09,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Resignation or a neutral plan.,Both readings are plausible.
+AM10,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Two words.,No basis for any label.
+AM11,sentiment,,,no,insufficient context,high,E3,A change of unknown direction ('changed everything').,"A strong reaction is implied but its direction is not stated, so neither neutral nor a polarity fits."
+AM12,sarcastic,uncertain,uncertain,no,insufficient context,high,S3,Genuine thanks or sarcasm about short notice.,Both readings are plausible.
+AM13,sentiment,positive,positive,no,keep,medium,E1,Mildly positive; intent is a catch-all.,'Not bad' is mild approval.
+AM13,intent,other,other,no,keep,medium,I4,Mildly positive; intent is a catch-all.,Sharing an everyday moment.
+AM14,emotion,surprise,surprise,no,keep,high,E1,Surprise of unknown direction.,Explicitly unexpected.
+AM14,sentiment,,,no,insufficient context,high,E1,Surprise of unknown direction.,Good or bad is not stated.
+SN09,emotion,sadness,sadness,no,keep,low,E2,Stress affecting eating.,No specific future worry is named; fear is a reasonable alternative.
+SN09,intent,vent,vent,no,keep,medium,I2,Stress affecting eating.,Centres on the writer's state; no request.
+SN09,needs_support,yes,yes,no,keep,high,N1,Stress affecting eating.,Indicator present: impaired functioning (not eating for days).
+GP03,emotion,love,love,no,keep,high,G1,Sincere affection; contains 'love'.,Warmth towards a person.
+GP03,sarcastic,no,no,no,keep,high,S1,Sincere affection; contains 'love'.,Nothing in the post contradicts the affection.
+GP12,emotion,joy,joy,no,keep,high,G2,Awe at a sunset.,Happiness about an experience.
+GP13,emotion,joy,joy,no,keep,medium,"G2, G3",Appreciation of teammates after a shared success.,"The emphasis is the shared success ('we pulled through together'), i.e. happiness about an outcome. Note: the training taxonomy maps gratitude to love."
+GN07,emotion,anger,anger,no,keep,high,E2,Property damage by an unknown person.,Resentment at someone's act.
+GN07,intent,complain,complain,no,keep,high,I1,Property damage by an unknown person.,Dissatisfaction with an identifiable event.
+GN14,intent,complain,complain,no,keep,high,I1,Moral disgust at others' behaviour.,Criticises how others acted.
+GN16,needs_support,no,no,no,keep,medium,N3,Exam anxiety ('can't stop shaking').,"An everyday stressor; the shaking is tied to tomorrow's results, not described as ongoing."
+OS01,intent,complain,complain,no,keep,medium,I1,Phone battery dying early.,Dissatisfaction with an identifiable device behaviour.
+OS04,emotion,anger,anger,no,keep,medium,E2,Repeated flight cancellation.,Frustration at a repeated failure; sadness is defensible.
+OS04,intent,complain,complain,no,keep,high,I1,Repeated flight cancellation.,Dissatisfaction with the cancellation.
+OS05,emotion,anger,anger,no,keep,high,E2,Doing a roommate's chores.,Resentment.
+OS05,intent,complain,complain,no,keep,high,I1,Doing a roommate's chores.,Dissatisfaction with the roommate.
+OS13,intent,complain,complain,no,keep,high,I1,Laptop updated during a presentation.,Dissatisfaction with a product's behaviour.
+OS15,intent,complain,complain,no,keep,low,I1,Rain on the day the umbrella was forgotten.,Dissatisfaction with an identifiable situation; the writer's own forgetfulness makes vent a reasonable alternative.
+OS16,intent,complain,complain,no,keep,medium,I1,Tax forms over the holiday.,Dissatisfaction with an identifiable situation; joke is also defensible.
+SS05,intent,complain,complain,no,keep,high,I1,Bus driver did not wait.,Dissatisfaction with the driver.
+SS07,intent,complain,complain,no,keep,medium,I1,Feeling ignored in group projects.,Dissatisfaction with how the group treats the writer.
+SN08,intent,seek_help,vent,yes,definite correction,medium,"I2, I3",Fear about home; no request is made.,"The post states the writer's fear but asks nothing; needs_support stays yes, so the support indicator is kept."
+SN14,needs_support,yes,uncertain,yes,reasonable alternative,medium,N2,Fear about hospital results.,"Intense fear about a serious event, but no N1 indicator; treated like GN04 (surgery)."
+SN14,intent,vent,vent,no,keep,high,I2,Fear about hospital results.,No request is made.
+GN06,needs_support,no,no,no,final decision (reviewer),high,"N1, N3",Daily longing for a grandparent; edge case for N1.,"An ongoing feeling (missing someone) without any indication of ongoing distress or impairment does not meet N1. Reviewer decision, revision 3."

@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SS07",
+  "category": "subtle_sarcasm",
+  "text": "Good to know my opinion matters so much in group projects",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 17.75488087500071,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 6.155919957999686,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.745683667000776,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.987826290999692,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.8237313749996247,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Good to know my opinion matters so much in group projects",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.7835550904273987,
+    "fear": 0.021568866446614265,
+    "joy": 0.0,
+    "love": 0.0,
+    "neutral": 0.0,
+    "sadness": 0.13997752964496613,
+    "surprise": 0.054898541420698166
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "surprise"
+   ],
+   "margin": 0.6435775607824326,
+   "text_confidence": 0.4245240092277527,
+   "emotion_from_text": "joy",
+   "emotion_before_sarcasm": "joy",
+   "sarcasm_probability": 0.966196596622467,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": true,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9451014865189791,
+    "neutral": 0.054898541420698166,
+    "positive": 0.0
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer likely feels that their opinion was disregarded or undervalued during a group project, and they are expressing this disappointment through a seemingly positive statement.",
+   "is_sarcastic": true,
+   "cues": [
+    "Good to know my opinion matters so much in group projects"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The phrasing 'Good to know' combined with the context of a group project where the writer feels unheard strongly suggests the opposite of what is stated.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "reason": "The writer is expressing frustration and feeling undervalued regarding a group project, which suggests emotional distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as conveying anger. Although the words might suggest something positive, the high probability of sarcasm indicates the writer is actually feeling frustrated because their opinion was likely disregarded in a group project.",
+   "suggested_reply": "I'm sorry to hear that your opinion wasn't valued in the group project. Dealing with that kind of situation can be really frustrating.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": true,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "vent",
+   "urgency": "medium",
+   "needs_support": true,
+   "explanation": "The post is read as conveying anger. Although the words might suggest something positive, the high probability of sarcasm indicates the writer is actually feeling frustrated because their opinion was likely disregarded in a group project.",
+   "suggested_reply": "I'm sorry to hear that your opinion wasn't valued in the group project. Dealing with that kind of situation can be really frustrating."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.131249999314605,
+    "summary": "anger (margin 0.64), sarcasm 97%, sarcasm rule changed joy to anger"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.3242920001866878,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 6155.994417000329,
+    "summary": "sarcastic; 1 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3745.7524999999805,
+    "summary": "vent, urgency medium, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4987.920292000126,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2824.216707999767,
+    "summary": "approved after LLM review [review case: classifier uncertain, writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as conveying anger. Although the words might suggest something positive, the high probability of sarcasm indicates the writer is actually feeling frustrated because their opinion was likely disregarded in a group project.",
+    "suggested_reply": "I'm sorry to hear that your opinion wasn't valued in the group project. Dealing with that kind of situation can be really frustrating.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": true,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3907.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

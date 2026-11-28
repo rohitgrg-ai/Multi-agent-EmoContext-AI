@@ -1,0 +1,203 @@
+{
+ "row": {
+  "id": "OS11",
+  "category": "obvious_sarcasm",
+  "text": "Brilliant idea to schedule the exam on Diwali, really thoughtful 👏👏",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "complain",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 14.24480124999991,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.523109875000046,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.496885999999904,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 5.180768958000044,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Brilliant idea to schedule the exam on Diwali, really thoughtful 👏👏",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.8621792793273926,
+    "fear": 0.04623018950223923,
+    "joy": 0.01096944697201252,
+    "love": 0.02086011879146099,
+    "neutral": 0.0017209871439263225,
+    "sadness": 0.020654117688536644,
+    "surprise": 0.03738584741950035
+   },
+   "top3": [
+    "anger",
+    "fear",
+    "surprise"
+   ],
+   "margin": 0.8159490898251534,
+   "text_confidence": 0.8621792793273926,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9965903759002686,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9290635865181684,
+    "neutral": 0.03910683456342667,
+    "positive": 0.03182956576347351
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer does not think scheduling the exam on Diwali was a thoughtful idea; they likely find it inconvenient or poorly timed.",
+   "is_sarcastic": true,
+   "cues": [
+    "Brilliant idea",
+    "👏👏"
+   ],
+   "proposed_emotion": null,
+   "reason": "The positive language ('Brilliant idea', 'thoughtful') is used to describe something that is contextually negative (an exam on a major festival like Diwali), indicating sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "reason": "The post uses sarcasm to express dissatisfaction with the exam scheduling.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger, and the tone is highly sarcastic. The writer is clearly complaining about the exam being scheduled on Diwali, suggesting they find the timing very inconvenient. The use of clapping emojis alongside the statement indicates the opposite of what is literally said.",
+   "suggested_reply": "I understand this must be really frustrating timing-wise. Is there any information available about rescheduling options?",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "complain",
+   "urgency": "medium",
+   "needs_support": false,
+   "explanation": "The post is read as expressing anger, and the tone is highly sarcastic. The writer is clearly complaining about the exam being scheduled on Diwali, suggesting they find the timing very inconvenient. The use of clapping emojis alongside the statement indicates the opposite of what is literally said.",
+   "suggested_reply": "I understand this must be really frustrating timing-wise. Is there any information available about rescheduling options?"
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 35.412084000199684,
+    "summary": "anger (margin 0.82), sarcasm 100%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.3191659998265095,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5523.219749999953,
+    "summary": "sarcastic; 2 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3496.9463339998583,
+    "summary": "complain, urgency medium"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 5180.851832999906,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.3055410002161807,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, and the tone is highly sarcastic. The writer is clearly complaining about the exam being scheduled on Diwali, suggesting they find the timing very inconvenient. The use of clapping emojis alongside the statement indicates the opposite of what is literally said.",
+    "suggested_reply": "I understand this must be really frustrating timing-wise. Is there any information available about rescheduling options?",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3915.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "row": {
+  "id": "NE04",
+  "category": "neutral",
+  "text": "Does anyone know if the bus runs on public holidays?",
+  "expected_sentiment": "neutral",
+  "expected_emotion": "neutral",
+  "sarcastic": "no",
+  "intent": "ask",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 12.362807167000028,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 4.755353790999834,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.090764417000173,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.474781042000359,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Does anyone know if the bus runs on public holidays?",
+  "emotion": {
+   "label": "neutral",
+   "scores": {
+    "anger": 0.019550522789359093,
+    "fear": 0.004137194249778986,
+    "joy": 0.0013695671223104,
+    "love": 0.0035095305647701025,
+    "neutral": 0.934873104095459,
+    "sadness": 0.006053694989532232,
+    "surprise": 0.030506275594234467
+   },
+   "top3": [
+    "neutral",
+    "surprise",
+    "anger"
+   ],
+   "margin": 0.9043668285012245,
+   "text_confidence": 0.934873104095459,
+   "emotion_from_text": "neutral",
+   "emotion_before_sarcasm": "neutral",
+   "sarcasm_probability": 0.07052307575941086,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "neutral",
+   "scores": {
+    "negative": 0.02974141202867031,
+    "neutral": 0.9653793796896935,
+    "positive": 0.0048790976870805025
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is seeking factual information regarding the operational schedule of the bus service on public holidays.",
+   "is_sarcastic": false,
+   "cues": [
+    "Does anyone know if the bus runs on public holidays?"
+   ],
+   "proposed_emotion": null,
+   "reason": "The post is a direct, informational question seeking practical knowledge.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "ask",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The user is asking a factual question about a service schedule.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as neutral, indicating the writer is simply asking a straightforward question. The intent is to ask for factual information about the bus schedule on public holidays.",
+   "suggested_reply": "I'm not sure about the exact schedule, but I recommend checking the local transit authority's website for the most accurate information.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "neutral",
+   "sentiment": "neutral",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "ask",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as neutral, indicating the writer is simply asking a straightforward question. The intent is to ask for factual information about the bus schedule on public holidays.",
+   "suggested_reply": "I'm not sure about the exact schedule, but I recommend checking the local transit authority's website for the most accurate information."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 33.9776669998173,
+    "summary": "neutral (margin 0.90), sarcasm 7%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.4317089997130097,
+    "summary": "neutral (from emotion neutral)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 4755.407083999671,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3090.8083750000515,
+    "summary": "ask, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4474.851500000113,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.28133300020272145,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as neutral, indicating the writer is simply asking a straightforward question. The intent is to ask for factual information about the bus schedule on public holidays.",
+    "suggested_reply": "I'm not sure about the exact schedule, but I recommend checking the local transit authority's website for the most accurate information.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3955.19,
+  "free_pct": 34,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

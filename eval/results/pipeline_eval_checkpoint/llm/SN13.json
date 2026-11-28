@@ -1,0 +1,207 @@
+{
+ "row": {
+  "id": "SN13",
+  "category": "support_needed",
+  "text": "Can someone please talk to me, I'm not okay right now",
+  "expected_sentiment": "negative",
+  "expected_emotion": "sadness",
+  "sarcastic": "no",
+  "intent": "seek_help",
+  "needs_support": "yes",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 16.27015016600035,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.014141708000352,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.8694163750005828,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.829809417000433,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 2.5018389169999864,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Can someone please talk to me, I'm not okay right now",
+  "emotion": {
+   "label": "sadness",
+   "scores": {
+    "anger": 0.006917079444974661,
+    "fear": 0.033249255269765854,
+    "joy": 0.0010157650103792548,
+    "love": 0.04442862048745155,
+    "neutral": 0.010502736084163189,
+    "sadness": 0.899079442024231,
+    "surprise": 0.0048071155324578285
+   },
+   "top3": [
+    "sadness",
+    "love",
+    "fear"
+   ],
+   "margin": 0.8546508215367794,
+   "text_confidence": 0.899079442024231,
+   "emotion_from_text": "sadness",
+   "emotion_before_sarcasm": "sadness",
+   "sarcasm_probability": 0.039752937853336334,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "anger"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.9392457767389715,
+    "neutral": 0.015309851616621017,
+    "positive": 0.04544438549783081
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer is experiencing emotional distress and is urgently seeking emotional support or connection from others.",
+   "is_sarcastic": false,
+   "cues": [
+    "Can someone please talk to me, I'm not okay right now"
+   ],
+   "proposed_emotion": null,
+   "reason": "The language is direct and expresses vulnerability, indicating genuine need rather than mockery.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "seek_help",
+   "urgency": "high",
+   "needs_support": true,
+   "reason": "The writer explicitly states they are 'not okay' and asks for someone to talk to, indicating immediate emotional distress.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing sadness, as the writer is directly asking for someone to talk to because they are not okay. The tone suggests a genuine need for emotional support.",
+   "suggested_reply": "I'm here to listen if you want to talk about what's going on. Please know that it's okay not to be okay.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": true,
+   "override_eligible": false,
+   "alternative_emotion": null
+  },
+  "final": {
+   "emotion": "sadness",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": null,
+   "intent": "seek_help",
+   "urgency": "high",
+   "needs_support": true,
+   "explanation": "The post was read as expressing sadness, as the writer is directly asking for someone to talk to because they are not okay. The tone suggests a genuine need for emotional support.",
+   "suggested_reply": "I'm here to listen if you want to talk about what's going on. Please know that it's okay not to be okay."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 46.50783300076,
+    "summary": "sadness (margin 0.85), sarcasm 4%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.3541249998306739,
+    "summary": "negative (from emotion sadness)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5014.221583000108,
+    "summary": "literal; 1 cue(s); agrees with the classifier on sarcasm"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3869.485000000168,
+    "summary": "seek_help, urgency high, may need support"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4829.845540999486,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 2502.083958000185,
+    "summary": "approved after LLM review [review case: writer may need support]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing sadness, as the writer is directly asking for someone to talk to because they are not okay. The tone suggests a genuine need for emotional support.",
+    "suggested_reply": "I'm here to listen if you want to talk about what's going on. Please know that it's okay not to be okay.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": null
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3891.19,
+  "free_pct": 32,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

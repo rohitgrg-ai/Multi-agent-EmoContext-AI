@@ -1,0 +1,252 @@
+{
+ "row": {
+  "id": "AM12",
+  "category": "ambiguous",
+  "text": "Thanks for letting me know so early.",
+  "expected_sentiment": "",
+  "expected_emotion": "",
+  "sarcastic": "uncertain",
+  "intent": "",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "Genuine or sarcastic.",
+  "label_source": "assistant draft, human-reviewed 2026-11-15 (guideline rev 3)"
+ },
+ "tier": "human-reviewed",
+ "seconds": 22.02456095799971,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.800054958999681,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.9729260829999475,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.753609000000324,
+   "ok": true
+  },
+  {
+   "schema": "CriticReview",
+   "seconds": 3.66601216700019,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 3.7815198329999475,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Thanks for letting me know so early.",
+  "emotion": {
+   "label": "love",
+   "scores": {
+    "anger": 0.000349029985954985,
+    "fear": 0.0001815484865801409,
+    "joy": 0.0007141976966522634,
+    "love": 0.9976968169212341,
+    "neutral": 0.0006752588669769466,
+    "sadness": 0.00025362049927935004,
+    "surprise": 0.00012953754048794508
+   },
+   "top3": [
+    "love",
+    "joy",
+    "neutral"
+   ],
+   "margin": 0.9969826192245819,
+   "text_confidence": 0.9976968169212341,
+   "emotion_from_text": "love",
+   "emotion_before_sarcasm": "love",
+   "sarcasm_probability": 0.00830922182649374,
+   "sarcasm_flagged": false,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "positive",
+   "scores": {
+    "negative": 0.000784198971814476,
+    "neutral": 0.0008047964074648917,
+    "positive": 0.9984110146178864
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "neutral"
+  },
+  "context": {
+   "implied_meaning": "The writer likely means that receiving the information was inconvenient or poorly timed, despite the literal words suggesting gratitude for the early notice.",
+   "is_sarcastic": true,
+   "cues": [
+    "Thanks for letting me know so early."
+   ],
+   "proposed_emotion": "anger",
+   "reason": "The phrasing 'Thanks for letting me know so early' is often used sarcastically when the timing of the information is actually problematic or unwelcome.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The post is superficially positive but the context reading suggests sarcasm, indicating the writer is communicating dissatisfaction or annoyance rather than genuine gratitude.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post was read as expressing love, despite the context suggesting the writer might be frustrated. The classifier detected a strong positive emotion, indicating the writer feels affection or warmth regarding the early notice.",
+   "suggested_reply": "I'm glad I could let you know in advance! I hope the rest of your day goes smoothly.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "anger"
+  },
+  "final": {
+   "emotion": "love",
+   "sentiment": "positive",
+   "emotion_source": "model",
+   "alternative_emotion": "anger",
+   "intent": "other",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post was read as expressing love, despite the context suggesting the writer might be frustrated. The classifier detected a strong positive emotion, indicating the writer feels affection or warmth regarding the early notice.",
+   "suggested_reply": "I'm glad I could let you know in advance! I hope the rest of your day goes smoothly."
+  },
+  "revision_count": 1,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 40.15420899941091,
+    "summary": "love (margin 1.00), sarcasm 1%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.5455000000438304,
+    "summary": "positive (from emotion love)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5800.113166000301,
+    "summary": "sarcastic; 1 cue(s); disagrees with the classifier on sarcasm; suggests anger as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3972.979958999531,
+    "summary": "other, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4753.700833000039,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": true,
+    "duration_ms": 3666.3772500005507,
+    "summary": "sent back for revision: 1 issue(s) [review case: context and classifier disagree on sarcasm]"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 3781.5858329995535,
+    "summary": "revised draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.21879199994145893,
+    "summary": "approved by rules [review case: context and classifier disagree on sarcasm]"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post was read as expressing love, but the context suggests the writer might be using sarcasm. Despite the positive sentiment, the implication is that receiving the information early was actually inconvenient or poorly timed.",
+    "suggested_reply": "I hope the timing wasn't too difficult for you! Let me know if there's anything I can help with regarding this information.",
+    "source": "llm"
+   },
+   {
+    "explanation": "The post was read as expressing love, despite the context suggesting the writer might be frustrated. The classifier detected a strong positive emotion, indicating the writer feels affection or warmth regarding the early notice.",
+    "suggested_reply": "I'm glad I could let you know in advance! I hope the rest of your day goes smoothly.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": false,
+    "issues": [
+     "The draft explanation contradicts the classifier's emotion by focusing on sarcasm when the classifier assigned 100% love."
+    ],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": true,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   },
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "anger"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3899.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}

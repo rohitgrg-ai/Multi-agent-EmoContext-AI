@@ -1,0 +1,208 @@
+{
+ "row": {
+  "id": "OS03",
+  "category": "obvious_sarcasm",
+  "text": "Oh fantastic, another Monday. My favourite day of the week 😒",
+  "expected_sentiment": "negative",
+  "expected_emotion": "anger",
+  "sarcastic": "yes",
+  "intent": "vent",
+  "needs_support": "no",
+  "review_needed": "",
+  "note": "",
+  "label_source": "assistant draft, not human-reviewed"
+ },
+ "tier": "assistant-drafted",
+ "seconds": 13.606778416999987,
+ "calls": [
+  {
+   "schema": "ContextReading",
+   "seconds": 5.010497249999844,
+   "ok": true
+  },
+  {
+   "schema": "IntentReading",
+   "seconds": 3.735721416999695,
+   "ok": true
+  },
+  {
+   "schema": "ResponseText",
+   "seconds": 4.8151937499997075,
+   "ok": true
+  }
+ ],
+ "state": {
+  "text": "Oh fantastic, another Monday. My favourite day of the week 😒",
+  "emotion": {
+   "label": "anger",
+   "scores": {
+    "anger": 0.7107385098934174,
+    "fear": 0.05650666356086731,
+    "joy": 0.03228797763586044,
+    "love": 0.008672882802784443,
+    "neutral": 0.00046832195948809385,
+    "sadness": 0.1795007288455963,
+    "surprise": 0.011824874207377434
+   },
+   "top3": [
+    "anger",
+    "sadness",
+    "fear"
+   ],
+   "margin": 0.531237781047821,
+   "text_confidence": 0.6143180131912231,
+   "emotion_from_text": "anger",
+   "emotion_before_sarcasm": "anger",
+   "sarcasm_probability": 0.9982319474220276,
+   "sarcasm_flagged": true,
+   "sarcasm_rule_applied": false,
+   "emojis_used": [
+    {
+     "char": "😒",
+     "emotion": "anger"
+    }
+   ],
+   "baseline_label": "joy"
+  },
+  "sentiment": {
+   "label": "negative",
+   "scores": {
+    "negative": 0.946745902299881,
+    "neutral": 0.012293196166865528,
+    "positive": 0.040960860438644886
+   },
+   "consistent_with_scores": true,
+   "baseline_label": "positive"
+  },
+  "context": {
+   "implied_meaning": "The writer does not actually enjoy Mondays and feels negative anticipation or dread about the start of the work/school week.",
+   "is_sarcastic": true,
+   "cues": [
+    "Oh fantastic",
+    "😒"
+   ],
+   "proposed_emotion": "sadness",
+   "reason": "The use of 'Oh fantastic' followed by a negative emoji and the context of Mondays strongly indicates sarcasm.",
+   "source": "llm"
+  },
+  "intent": {
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "reason": "The writer is expressing negative feelings about Mondays in a sarcastic manner, indicating a desire to vent rather than an immediate crisis.",
+   "source": "llm"
+  },
+  "response": {
+   "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone and the use of the angry emoji. The writer is clearly venting about starting the week, suggesting they do not actually enjoy Mondays.",
+   "suggested_reply": "I hear you; Mondays can be tough! Hope you have a manageable week ahead.",
+   "source": "llm"
+  },
+  "critic": {
+   "approved": true,
+   "issues": [],
+   "rule_checks": {
+    "sentiment_matches_emotion": true,
+    "context_cues_in_post": true,
+    "explanation_present": true,
+    "reply_present": true,
+    "explanation_length_ok": true,
+    "reply_length_ok": true,
+    "explanation_names_emotion": true,
+    "explanation_percentages_match": true,
+    "explanation_sarcasm_level_matches": true,
+    "explanation_emotion_matches": true,
+    "explanation_sentiment_matches": true,
+    "explanation_quotes_in_post": true
+   },
+   "llm_reviewed": false,
+   "override_eligible": false,
+   "alternative_emotion": "sadness"
+  },
+  "final": {
+   "emotion": "anger",
+   "sentiment": "negative",
+   "emotion_source": "model",
+   "alternative_emotion": "sadness",
+   "intent": "vent",
+   "urgency": "low",
+   "needs_support": false,
+   "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone and the use of the angry emoji. The writer is clearly venting about starting the week, suggesting they do not actually enjoy Mondays.",
+   "suggested_reply": "I hear you; Mondays can be tough! Hope you have a manageable week ahead."
+  },
+  "revision_count": 0,
+  "trace": [
+   {
+    "agent": "emotion",
+    "used_llm": false,
+    "duration_ms": 35.10016700010965,
+    "summary": "anger (margin 0.53), sarcasm 100%"
+   },
+   {
+    "agent": "sentiment",
+    "used_llm": false,
+    "duration_ms": 0.3329999999550637,
+    "summary": "negative (from emotion anger)"
+   },
+   {
+    "agent": "context",
+    "used_llm": true,
+    "duration_ms": 5010.570875000212,
+    "summary": "sarcastic; 2 cue(s); agrees with the classifier on sarcasm; suggests sadness as an alternative"
+   },
+   {
+    "agent": "intent",
+    "used_llm": true,
+    "duration_ms": 3735.7798749999347,
+    "summary": "vent, urgency low"
+   },
+   {
+    "agent": "response",
+    "used_llm": true,
+    "duration_ms": 4815.279915999781,
+    "summary": "draft written (llm)"
+   },
+   {
+    "agent": "critic",
+    "used_llm": false,
+    "duration_ms": 0.35570899990489124,
+    "summary": "approved by rules"
+   }
+  ],
+  "errors": [],
+  "response_history": [
+   {
+    "explanation": "The post is read as expressing anger, which is heavily indicated by the sarcastic tone and the use of the angry emoji. The writer is clearly venting about starting the week, suggesting they do not actually enjoy Mondays.",
+    "suggested_reply": "I hear you; Mondays can be tough! Hope you have a manageable week ahead.",
+    "source": "llm"
+   }
+  ],
+  "critic_history": [
+   {
+    "approved": true,
+    "issues": [],
+    "rule_checks": {
+     "sentiment_matches_emotion": true,
+     "context_cues_in_post": true,
+     "explanation_present": true,
+     "reply_present": true,
+     "explanation_length_ok": true,
+     "reply_length_ok": true,
+     "explanation_names_emotion": true,
+     "explanation_percentages_match": true,
+     "explanation_sarcasm_level_matches": true,
+     "explanation_emotion_matches": true,
+     "explanation_sentiment_matches": true,
+     "explanation_quotes_in_post": true
+    },
+    "llm_reviewed": false,
+    "override_eligible": false,
+    "alternative_emotion": "sadness"
+   }
+  ]
+ },
+ "memory": {
+  "swap_used_mb": 3923.19,
+  "free_pct": 33,
+  "ollama_ps": "gemma4:latest    c6eb396dbd59    3.2 GB    100% GPU     4096       llamacpp    9 minutes from now"
+ }
+}
