@@ -16,7 +16,6 @@ from dashboard_client import (AGENT_TITLES, MAX_TEXT_CHARS, START_API_COMMAND, a
                               analyse_post, describe_status, fallback_agents, fetch_health, revision_passes,
                               source_label, top_scores, validate_text)
 
-# Same emotion colours as the original app (each pair meets WCAG AA contrast).
 EMOTION_COLOURS = {
     "anger": ("#d62828", "#ffffff"), "fear": ("#6a2cb8", "#ffffff"), "joy": ("#ffc233", "#15213b"),
     "love": ("#ff7aa8", "#15213b"), "neutral": ("#c3c9d8", "#15213b"), "sadness": ("#2563d9", "#ffffff"),
@@ -31,9 +30,25 @@ EXAMPLES = [
     ("May need support", "I can't sleep, everything feels hopeless lately"),
 ]
 STATUS_TONE = {"Online": "ok", "LLM unavailable": "warn", "Degraded": "warn", "Offline": "bad"}
+SARCASM_FLAG_THRESHOLD = 0.90
+MODE_TONE = {"LLM": "ok", "Rules + LLM review": "ok", "Rule-based fallback": "warn"}
 
 
-# ---------- small HTML helpers (all API text is escaped) ----------
+def mode_tone(mode):
+    return MODE_TONE.get(mode, "neutral")
+
+
+def trace_modes(result):
+    sources = {name: (result.get(name) or {}).get("source") for name in ("context", "intent", "response")}
+    seen, steps = set(), []
+    for step in result.get("trace") or []:
+        agent = step.get("agent", "?")
+        revision = agent in seen
+        seen.add(agent)
+        mode = agent_mode(agent, bool(step.get("used_llm")), sources.get(agent) if not revision else None)
+        steps.append({"agent": agent, "revision": revision, "mode": mode, "step": step})
+    return steps
+
 
 def pill(text, tone="neutral"):
     return f'<span class="pill {tone}">{escape(str(text))}</span>'
@@ -57,8 +72,6 @@ def score_bars(scores):
 def section(title, caption=None):
     st.html(f'<h2 class="section">{escape(title)}</h2>' + (f'<p class="caption">{escape(caption)}</p>' if caption else ""))
 
-
-# ---------- state and actions ----------
 
 def request_analysis():
     st.session_state.pending = True
@@ -84,15 +97,17 @@ def run_pending_analysis():
     st.session_state.analysed_text = text.strip()
 
 
-# ---------- page sections ----------
-
 def show_header():
-    st.html('<header class="masthead"><h1>EmoContext AI</h1>'
+    flow = "".join(f'<span class="flow-step {kind}"><b>{escape(name)}</b><small>{escape(role)}</small></span>'
+                   for name, role, kind in (("Emotion", "RoBERTa", "ml"), ("Sentiment", "RoBERTa + rule", "ml"),
+                                            ("Context", "LLM", "llm"), ("Intent", "LLM", "llm"),
+                                            ("Response", "LLM", "llm"), ("Critic", "rules + LLM review", "critic")))
+    st.html('<header class="masthead"><div class="masthead-text"><h1>EmoContext AI</h1>'
             '<p class="tagline">Multi-Agent Emotional Intelligence System</p>'
             '<p class="intro">A fine-tuned RoBERTa model reads the emotion, sentiment and sarcasm in a social '
             'media post. Four further agents, backed by a local LLM, interpret the context, identify the '
             "writer's intent, draft a reply and review the result. The model's prediction is never "
-            'overridden.</p></header>')
+            f'overridden.</p></div><div class="flow" aria-label="Agent workflow">{flow}</div></header>')
 
 
 def show_status(status):
@@ -106,12 +121,15 @@ def show_status(status):
             ("Mode", pill("Full multi-agent (LLM)", "ok") if status.llm_active
              else pill("Fallback (rule-based)", "warn") if status.api_online else pill("—", "neutral")),
         ]
-        st.html('<div class="status-grid">' + "".join(
-            f'<div class="status-cell"><span class="label">{escape(label)}</span>{value}</div>' for label, value in cells)
-            + f'</div><p class="caption">{escape(status.detail)}</p>')
+        cells_col, button_col = st.columns([7, 1], vertical_alignment="center")
+        with cells_col:
+            st.html('<div class="status-grid">' + "".join(
+                f'<div class="status-cell"><span class="label">{escape(label)}</span>{value}</div>' for label, value in cells)
+                + f'</div><p class="caption status-detail">{escape(status.detail)}</p>')
+        with button_col:
+            st.button("Refresh", key="refresh", width="stretch")
         if not status.api_online:
             st.code(START_API_COMMAND, language="bash")
-        st.button("Refresh status", key="refresh")
 
 
 def show_input(status):
@@ -149,9 +167,13 @@ def show_model_prediction(result):
     with col_sarcasm, st.container(border=True, key="card_sarcasm"):
         probability = float(emotion.get("sarcasm_probability", 0))
         verdict = "Flagged as sarcastic" if emotion.get("sarcasm_flagged") else "Not flagged as sarcastic"
+        width = min(max(probability, 0.0), 1.0) * 100
+        flagged = "flagged" if emotion.get("sarcasm_flagged") else ""
         st.html(f'<p class="label">Sarcasm probability</p><p class="big">{probability:.0%}</p>'
-                f'<p class="small">{verdict} by the model.</p>')
-        st.progress(min(max(probability, 0.0), 1.0))
+                f'<div class="meter" role="img" aria-label="Sarcasm probability {probability:.0%}, flag threshold '
+                f'{SARCASM_FLAG_THRESHOLD:.0%}"><span class="meter-fill {flagged}" style="width:{width:.1f}%"></span>'
+                f'<span class="meter-mark" style="left:{SARCASM_FLAG_THRESHOLD * 100:.0f}%"></span></div>'
+                f'<p class="small">{verdict} by the model (flag threshold {SARCASM_FLAG_THRESHOLD:.0%}).</p>')
         if emotion.get("sarcasm_rule_applied"):
             st.caption(f"The words alone read as {emotion.get('emotion_before_sarcasm')}; the sarcasm rule moved "
                        f"the emotion to {label}.")
@@ -174,19 +196,20 @@ def show_trace(result, status):
     if fell_back and status.llm_active:
         st.warning("The LLM was reported available, but these agents used their rule-based fallback "
                    f"for this post: {', '.join(fell_back)}. See the pipeline messages below.")
-    sources = {name: (result.get(name) or {}).get("source") for name in ("context", "intent", "response")}
-    seen = set()
-    rows = []
-    for number, step in enumerate(trace, 1):
-        agent = step.get("agent", "?")
-        revision = agent in seen
-        seen.add(agent)
-        mode = agent_mode(agent, bool(step.get("used_llm")), sources.get(agent) if not revision else None)
-        tone = "ok" if mode in ("LLM", "Rules + LLM review") else "warn" if mode == "Rule-based fallback" else "neutral"
+    steps = trace_modes(result)
+    nodes, rows = [], []
+    for number, item in enumerate(steps, 1):
+        agent, step, mode = item["agent"], item["step"], item["mode"]
+        title = AGENT_TITLES.get(agent, agent) + (" (revision)" if item["revision"] else "")
+        nodes.append(f'<li class="node {mode_tone(mode)}{" revision" if item["revision"] else ""}">'
+                     f'<span class="node-num">{number}</span><span class="node-name">{escape(title)}</span>'
+                     f'<span class="node-mode">{escape(mode)}</span></li>')
         rows.append(f'<div class="trace-row"><span class="step">{number}</span>'
-                    f'<span class="agent">{escape(AGENT_TITLES.get(agent, agent))}{" (revision)" if revision else ""}</span>'
-                    f'{pill(mode, tone)}<span class="time">{float(step.get("duration_ms", 0)) / 1000:.1f} s</span>'
+                    f'<span class="agent">{escape(title)}</span>'
+                    f'{pill(mode, mode_tone(mode))}<span class="time">{float(step.get("duration_ms", 0)) / 1000:.1f} s</span>'
                     f'<span class="summary">{escape(str(step.get("summary", "")))}</span></div>')
+    if nodes:
+        st.html(f'<ol class="pipeline">{"".join(nodes)}</ol>')
     st.html(f'<div class="trace">{"".join(rows) or "<p>No trace was returned.</p>"}</div>')
     with st.expander("Raw output of each agent (as returned by the API)"):
         for agent, title in AGENT_TITLES.items():
@@ -274,15 +297,18 @@ def show_critic(result):
                     f'<p class="small"><b>Revisions:</b> {revisions} · <b>Final outcome:</b> {escape(outcome)}</p>'
                     '<p class="label">Revision history</p>' + "".join(pass_html(item) for item in passes))
             return
-        checks = "".join(f'<li>{"✓" if passed else "✗"} {escape(name.replace("_", " "))}</li>'
-                         for name, passed in (critic.get("rule_checks") or {}).items())
+        rule_checks = critic.get("rule_checks") or {}
+        checks = "".join(f'<li class="{"check-ok" if passed else "check-fail"}"><span aria-hidden="true">{"✓" if passed else "✗"}</span>'
+                         f'{escape(name.replace("_", " "))}</li>' for name, passed in rule_checks.items())
+        passed_count = sum(bool(passed) for passed in rule_checks.values())
         issues = "".join(f"<li>{escape(str(issue))}</li>" for issue in critic.get("issues") or []) or "<li>None</li>"
         st.html(f'<p class="big">{"Approved" if critic.get("approved") else "Not approved"}</p>'
                 f'<p class="small"><b>Revisions:</b> {revisions} · <b>LLM review in the final pass:</b> '
                 f'{"yes" if critic.get("llm_reviewed") else "no"}</p>'
-                f'<div class="two-col"><div><p class="label">Rule checks</p><ul class="plain">{checks}</ul></div>'
-                f'<div><p class="label">Issues in the final review</p><ul class="plain">{issues}</ul></div></div>')
-        if revisions:   # an older API without history: report only what the trace records
+                f'<p class="label checks-title">Rule checks · {passed_count} of {len(rule_checks)} passed</p>'
+                f'<ul class="checks">{checks}</ul>'
+                f'<p class="label checks-title">Issues in the final review</p><ul class="plain">{issues}</ul>')
+        if revisions:
             first_pass = next((s.get("summary") for s in result.get("trace") or [] if s.get("agent") == "critic"), None)
             st.caption("The draft was sent back once. This API version keeps only the final review's details; the "
                        f"first review is recorded in the trace as: “{first_pass}”.")
@@ -310,15 +336,53 @@ def show_messages(result):
                 st.write(f"- {message}")
 
 
+def summary_tile(label, value_html, note=""):
+    return (f'<div class="tile"><span class="label">{escape(label)}</span>{value_html}'
+            + (f'<span class="small">{escape(note)}</span>' if note else "") + "</div>")
+
+
+def show_summary(result):
+    emotion, sentiment = result.get("emotion") or {}, result.get("sentiment") or {}
+    intent, critic = result.get("intent") or {}, result.get("critic") or {}
+    probability = float(emotion.get("sarcasm_probability", 0))
+    revisions = int(result.get("revision_count") or 0)
+    steps = trace_modes(result)
+    llm_steps = sum(item["mode"] in MODE_TONE and item["mode"] != "Rule-based fallback" for item in steps)
+    fallback_steps = sum(item["mode"] == "Rule-based fallback" for item in steps)
+    seconds = sum(float(item["step"].get("duration_ms", 0)) for item in steps) / 1000
+    approved = critic.get("approved")
+    tiles = [
+        summary_tile("Final emotion", emotion_chip(emotion.get("label", "unknown")), "RoBERTa, never overridden"),
+        summary_tile("Sentiment", f'<p class="tile-value">{escape(str(sentiment.get("label", "unknown")).title())}</p>'),
+        summary_tile("Sarcasm", f'<p class="tile-value">{probability:.0%}</p>',
+                     "flagged" if emotion.get("sarcasm_flagged") else "not flagged"),
+        summary_tile("Intent", f'<p class="tile-value">{escape(str(intent.get("intent", "unknown")).replace("_", " ").title())}</p>',
+                     f'urgency {intent.get("urgency", "—")}'),
+        summary_tile("Critic", pill("Approved" if approved else "Not approved", "ok" if approved else "bad"),
+                     f'{revisions} revision{"" if revisions == 1 else "s"}'),
+        summary_tile("Agent steps", f'<p class="tile-value">{len(steps)}</p>',
+                     f'{llm_steps} LLM · {fallback_steps} fallback · {len(steps) - llm_steps - fallback_steps} model/rules · '
+                     f'{seconds:.1f} s' if steps else "no trace"),
+    ]
+    st.html(f'<section class="summary" aria-label="Result summary">{"".join(tiles)}</section>')
+
+
 def show_result(result, status):
     st.html(f'<blockquote class="post">{escape(st.session_state.get("analysed_text", ""))}</blockquote>')
-    show_model_prediction(result)
-    show_trace(result, status)
-    show_context_and_intent(result, status)
-    show_response(result, status)
-    show_critic(result)
-    show_comparison(result)
-    show_messages(result)
+    show_summary(result)
+    prediction_tab, workflow_tab, response_tab, baseline_tab = st.tabs(
+        ["Model prediction", "Agent workflow", "Response & Critic", "Baseline & messages"])
+    with prediction_tab:
+        show_model_prediction(result)
+    with workflow_tab:
+        show_trace(result, status)
+        show_context_and_intent(result, status)
+    with response_tab:
+        show_response(result, status)
+        show_critic(result)
+    with baseline_tab:
+        show_comparison(result)
+        show_messages(result)
 
 
 def main():
