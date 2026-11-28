@@ -1,12 +1,22 @@
-# Emotion, Sentiment and Sarcasm Detection for Social Media Posts
+# EmoContext AI: a Multi-Agent Emotional Intelligence System
 
-A natural language processing project that reads a short social media post and answers three questions:
+A generative AI project that reads a short social media post, works out what the writer feels and means, and drafts
+an empathetic reply. Six agents share one state in a **LangGraph** workflow:
 
-1. **Which emotion does it express?** Anger, fear, joy, love, sadness, surprise or neutral.
-2. **Is it positive, negative or neutral?**
-3. **Could it be sarcastic?**
+1. **Emotion Agent** (fine-tuned RoBERTa): anger, fear, joy, love, sadness, surprise or neutral, plus a sarcasm probability.
+2. **Sentiment Agent** (RoBERTa + rule): positive, negative or neutral.
+3. **Context Agent** (local LLM, Gemma via Ollama): the implied meaning, whether the post is sarcastic, and the cues for it.
+4. **Intent Agent** (LLM): what the writer wants (vent, complain, seek help, celebrate, …), urgency and whether they may need support.
+5. **Response Agent** (LLM): a plain-language explanation and a suggested empathetic reply.
+6. **Critic Agent** (deterministic rule checks, plus an LLM review when needed): approves the response or sends it back for one revision.
 
-It comes with a Streamlit web app: paste a post, or pick one from the example wall, and see the reading along with how it was decided.
+The trained classifier stays the authority on the emotion label; the LLM agents interpret and explain but never
+override it. If the LLM is unavailable, every LLM agent falls back to a deterministic rule, so an analysis always finishes.
+A **FastAPI** backend serves the graph and a **Streamlit** dashboard shows every agent's output, the execution trace and
+the Critic's review.
+
+The sections after [Multi-agent GenAI system](#multi-agent-genai-system) describe the trained classifier that the
+Emotion and Sentiment agents are built on.
 
 | Post | Emotion | Sentiment | Sarcasm |
 |---|---|---|---|
@@ -19,6 +29,7 @@ The first post shows the core problem. It contains the word *love*, but the writ
 
 ## Contents
 
+- [Multi-agent GenAI system](#multi-agent-genai-system)
 - [Results](#results)
 - [How it works](#how-it-works)
 - [What the data exploration found](#what-the-data-exploration-found)
@@ -31,6 +42,45 @@ The first post shows the core problem. It contains the word *love*, but the writ
 - [Limitations](#limitations)
 - [Project layout](#project-layout)
 - [References](#references)
+
+## Multi-agent GenAI system
+
+```
+Streamlit dashboard ──HTTP──▶ FastAPI ──▶ LangGraph StateGraph (one shared AgentState)
+ (src/dashboard.py)          (src/api)    │
+                                          ├─ Emotion Agent    ─┐ fine-tuned RoBERTa (+ emoji vote, sarcasm rule)
+                                          ├─ Sentiment Agent  ─┘ rule from emotion, TF-IDF baseline for comparison
+                                          ├─ Context Agent    ─┐
+                                          ├─ Intent Agent      ├ one local Ollama client (gemma4), JSON-schema outputs
+                                          ├─ Response Agent    │ validated with pydantic; rule-based fallback if it fails
+                                          └─ Critic Agent     ─┘ rule checks first, LLM review only for uncertain cases
+                                               └─ not approved and no revision yet ──▶ back to Response Agent (max 1)
+```
+
+Design decisions:
+- **The classifier is the authority on labels.** The Context Agent may propose a different emotion; it is shown as an
+  alternative but never replaces RoBERTa's label (the evaluation below supports this).
+- **The Context Agent reads the post only**, not the classifier's output, so its sarcasm reading is an independent opinion.
+- **Faithfulness checks.** The Critic verifies deterministically that the explanation names the system's emotion and
+  sentiment, reports percentages and sarcasm levels correctly, and only quotes words that are in the post.
+- **Revision history.** Every draft and every Critic review is kept, so the dashboard can show what changed and why.
+- **Graceful degradation.** With Ollama stopped the whole graph still runs in about 30 ms per post, and the final
+  emotion is identical.
+
+### Evaluation
+
+Full details, sampling, statistics and limitations: [`eval/PHASE6_REPORT.md`](eval/PHASE6_REPORT.md).
+
+| Question | Data | Result |
+|---|---|---|
+| Does the LLM detect sarcasm better than RoBERTa? | 150 iSarcasmEval posts (public labels) | Context Agent F1 **0.85** vs RoBERTa 0.44 (McNemar p < 0.001) |
+| | 150 SemEval-2018 irony posts | 0.63 vs 0.60, not significant |
+| Should the LLM override the emotion label? | 280 public posts, 40 per emotion | No. RoBERTa macro-F1 **0.64** vs Context Agent 0.36 |
+| Does the Critic help? | 110-post evaluation set | 16 of 110 responses revised, all approved afterwards; the LLM review mostly rephrases |
+| Is it practical locally? | 110 posts, Gemma on | median 14.8 s per post, 3–5 LLM calls, 402/402 valid JSON replies, 0 fallbacks |
+
+Human rating of the generated replies was not performed. An AI-generated rating (ChatGPT) is reported separately in
+the evaluation report and is not treated as human evaluation.
 
 ## Results
 
@@ -189,18 +239,19 @@ Except for the first two, these graphs use a hand-built set of 500 ambiguous pos
 
 ### Requirements
 
-- Python 3.9 or later
+- Python 3.11
 - About 500 MB of disk space for the trained model
+- [Ollama](https://ollama.com) with the `gemma4:latest` model for the LLM agents (optional: without it the LLM agents use their rule-based fallbacks)
 - A GPU is optional for running the app, but strongly recommended for training
 
 ### Install
 
 ```bash
-git clone https://github.com/rohitgrg-ai/Sentiment-and-emotion-analysis-.git
-cd Sentiment-and-emotion-analysis-
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/rohitgrg-ai/Multi-agent-EmoContext-AI.git
+cd Multi-agent-EmoContext-AI
+python3.11 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 ### Add the trained model
@@ -220,15 +271,51 @@ models/emotion_sarcasm/
 
 To show the baseline comparison in the app, also put `tfidf_vectorizer.joblib`, `emotion_linear_svm.joblib` and `sentiment_linear_svm.joblib` in `models/`. Without them the app still works and hides that line.
 
-### Run the app
+### Run the multi-agent system
 
-Run it from the project folder:
+From the project folder, in three terminals:
+
+```bash
+ollama serve
+```
+
+```bash
+uvicorn --app-dir src api.main:app --port 8000
+```
+
+```bash
+streamlit run src/dashboard.py
+```
+
+Then open http://localhost:8501. The status bar shows whether the API, the model and the LLM are available. Without
+Ollama the dashboard still works and labels the LLM agents' output as rule-based fallback.
+
+The same graph runs from the terminal:
+
+```bash
+python src/cli.py "I just love it when my phone dies at 2%"
+```
+
+Add `--no-llm` to skip Ollama, or `--json` to print the whole shared state.
+
+API endpoints: `GET /health`, `POST /analyze` (classifier only) and `POST /agents/analyze` (all six agents), each taking `{"text": "..."}` where needed.
+Settings come from environment variables: `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT`, `EMOCONTEXT_LLM=none`
+(turn the LLM off) and `EMOCONTEXT_API_URL` (where the dashboard finds the API).
+
+### Run the tests
+
+```bash
+pytest
+```
+
+The default run is fast and needs neither the model nor Ollama. `pytest -m model` loads the trained model and
+`pytest -m llm` calls a running Ollama server.
+
+### Run the original single-model app
 
 ```bash
 python -m streamlit run src/app.py
 ```
-
-Then open the address Streamlit prints, usually http://localhost:8501.
 
 ## Rebuilding everything from scratch
 
@@ -331,6 +418,13 @@ Each experiment had pass rules written down before it ran. A change had to impro
 - Some sarcastic training labels come from the first model, so some are wrong. Irony labels stand in for sarcasm in the SemEval rows.
 - English only.
 
+Multi-agent system:
+- The LLM agents add about 15 s per post on a laptop; the rule-based fallback is instant but much less informative.
+- The Critic's LLM review mostly rephrases, and in 2 of 15 revisions it made the explanation worse.
+- A response explanation can still contradict the Context Agent's reading in a few cases.
+- The suggested replies have not been rated by people, so their quality for real users is unknown.
+- The intent and needs-support readings come from a general-purpose LLM, not a clinical tool.
+
 ### Possible next steps
 
 - Collect more tweets showing love and surprise.
@@ -341,7 +435,13 @@ Each experiment had pass rules written down before it ran. A change had to impro
 
 | Path | Purpose |
 |---|---|
-| `src/app.py`, `src/app_style.css` | Streamlit app and its styling |
+| `src/agents/` | The six agents, shared state and schemas, LLM client, prompts, faithfulness checks and the LangGraph graph |
+| `src/api/main.py` | FastAPI backend (`/health`, `/analyze`, `/agents/analyze`) |
+| `src/dashboard.py`, `src/dashboard.css`, `src/dashboard_client.py` | Multi-agent Streamlit dashboard and its HTTP client |
+| `src/cli.py` | Runs one post through the graph from the terminal |
+| `tests/` | Unit, agent, graph, API and dashboard tests (pytest) |
+| `eval/` | Evaluation scripts, datasets, annotation guidelines, results, figures and the Phase 6/7 reports |
+| `src/app.py`, `src/app_style.css` | Original single-model Streamlit app and its styling |
 | `src/model.py` | The model, emoji vote, sarcasm rule and prediction logic |
 | `src/train.py` | Training and test scoring |
 | `src/build_data.py` | Builds the comment, tweet and sarcasm datasets |
@@ -349,7 +449,7 @@ Each experiment had pass rules written down before it ran. A change had to impro
 | `src/balance_dataset.py` | Cleans and balances the baseline data |
 | `src/baseline.py` | TF-IDF + Linear SVM baseline |
 | `src/*.ipynb` | Early data exploration notebooks |
-| `report/` | Project report in Word and PDF, its graphs, and `make_figures.py` |
+| `report/` | Multi-agent lab report and the original classifier report (Word and PDF), graphs, and `make_figures.py` |
 | `results/` | Test scores in JSON |
 | `data/balancing_summary.json` | Counts from each step of cleaning the baseline data |
 | `.streamlit/config.toml` | App theme |
