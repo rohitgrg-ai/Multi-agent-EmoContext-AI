@@ -8,7 +8,6 @@ from baseline import load_keyword_model
 from model import Predictor
 
 INK, WHITE = "#15213b", "#ffffff"
-# Each emotion: main colour, text colour, gradient highlight, gradient shade. All text pairs meet WCAG AA.
 PALETTE = {
     "anger": ("#d62828", WHITE, "#c81e5b", "#8a1238"),
     "fear": ("#6a2cb8", WHITE, "#8b3fd1", "#2f1a78"),

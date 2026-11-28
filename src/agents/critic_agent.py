@@ -26,12 +26,9 @@ from model import EMOTION_SENTIMENT, SARCASM_THRESHOLD
 MAX_REVISIONS = 1
 MAX_EXPLANATION_CHARS = 800
 MAX_REPLY_CHARS = 400
-UNCERTAIN_SARCASM_FLOOR = 0.5      # 0.5 <= P(sarcasm) < SARCASM_THRESHOLD is the uncertain band
-LOW_TEXT_CONFIDENCE = 0.5          # same "weak guess" cut-off as the original app
+UNCERTAIN_SARCASM_FLOOR = 0.5
+LOW_TEXT_CONFIDENCE = 0.5
 
-# Checks on the Response Agent's draft. Only these can be fixed by a revision.
-# The faithfulness checks (agents/faithfulness.py) compare the explanation's factual claims
-# with the real model outputs, so a wrong number is caught without an LLM call.
 RESPONSE_CHECKS = ("explanation_present", "reply_present", "explanation_length_ok",
                    "reply_length_ok", "explanation_names_emotion") + faithfulness.CHECK_NAMES
 
@@ -84,7 +81,6 @@ def override_eligible(state: AgentState) -> bool:
     """Would the Context Agent's alternative pass every override condition? (Never applied.)"""
     emotion, context = state["emotion"], state["context"]
     alternative = context.proposed_emotion
-    # Emotions scored exactly 0 (e.g. after an emoji-only vote) are only in top3 by tie order.
     real_top3 = [name for name in emotion.top3 if emotion.scores[name] > 0]
     return (context.source == "llm" and alternative is not None and alternative != emotion.label
             and alternative in real_top3 and bool(context.cues)
@@ -102,7 +98,7 @@ def issues_from(checks: Dict[str, bool], state: AgentState) -> List[str]:
         "explanation_names_emotion": f"The explanation must name the emotion '{state['emotion'].label}'.",
     }
     issues = [messages[name] for name, passed in checks.items() if not passed and name in messages]
-    for name, problems in faithfulness_problems(state).items():   # specific, actionable messages
+    for name, problems in faithfulness_problems(state).items():
         if not checks.get(name, True):
             issues.extend(problems)
     return issues
@@ -126,7 +122,7 @@ def run(state: AgentState, llm) -> dict:
 
     llm_reviewed = False
     reasons = review_reasons(state) if response_ok else []
-    if reasons and can_revise:   # LLM review only on the first pass, and only for review cases
+    if reasons and can_revise:
         review = llm.ask_json(prompts.CRITIC_SYSTEM, prompts.critic_prompt(state), CriticReview)
         if review is not None:
             llm_reviewed = True

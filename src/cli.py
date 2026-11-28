@@ -54,7 +54,6 @@ def main() -> int:
         parser.error("the post is empty")
 
     with warnings.catch_warnings():
-        # The baseline .joblib files were saved with a newer scikit-learn (see docs/limitations).
         warnings.filterwarnings("ignore", message="Trying to unpickle estimator")
         emotion_baseline, sentiment_baseline = load_keyword_model(), load_sentiment_baseline()
     try:

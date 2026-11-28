@@ -15,10 +15,8 @@ from typing import Any, Dict, List, Optional, Tuple
 import httpx
 
 API_URL = os.getenv("EMOCONTEXT_API_URL", "http://127.0.0.1:8000").rstrip("/")
-MAX_TEXT_CHARS = 2000            # same limit the API enforces
+MAX_TEXT_CHARS = 2000
 HEALTH_TIMEOUT_SECONDS = 3.0
-# Measured with real Gemma: median 12 s, slowest 19 s per post. The extra margin covers
-# the first request after start-up, when Ollama still has to load the model.
 ANALYSIS_TIMEOUT_SECONDS = 180.0
 START_API_COMMAND = "uvicorn --app-dir src api.main:app --port 8000"
 LLM_AGENTS = ("context", "intent", "response")
@@ -30,13 +28,11 @@ AGENT_TITLES = {"emotion": "Emotion Agent", "sentiment": "Sentiment Agent", "con
 class SystemStatus:
     api_online: bool
     model_loaded: bool
-    llm_active: bool                  # Ollama was reachable when the API started
-    llm_label: str                    # e.g. "ollama · gemma4:latest" or "Not available"
-    overall: str                      # "Online", "Degraded", "LLM unavailable" or "Offline"
-    detail: str                       # one sentence for the viewer
+    llm_active: bool
+    llm_label: str
+    overall: str
+    detail: str
 
-
-# ---------- talking to the API ----------
 
 def fetch_health() -> Optional[Dict[str, Any]]:
     """The /health JSON, or None if the API cannot be reached."""
@@ -71,7 +67,6 @@ def read_response(response: httpx.Response) -> Tuple[Optional[Dict[str, Any]], O
         503: "The API is running but the trained model is not loaded, so posts cannot be analysed.",
         500: "The API hit an internal error while analysing this post. Please try again.",
     }
-    # Only fixed messages are shown: server error bodies are never displayed.
     return None, messages.get(response.status_code, f"The API answered with an unexpected status ({response.status_code}).")
 
 
@@ -84,8 +79,6 @@ def validate_text(text: str) -> Optional[str]:
         return f"The post is {len(stripped)} characters long; the limit is {MAX_TEXT_CHARS}."
     return None
 
-
-# ---------- turning API data into labels ----------
 
 def describe_status(health: Optional[Dict[str, Any]]) -> SystemStatus:
     if health is None:
@@ -147,7 +140,7 @@ def revision_passes(result: Dict[str, Any]) -> List[Dict[str, Any]]:
             "number": index + 1,
             "draft": draft,
             "review": review,
-            "sent_back": index < len(reviews) - 1,          # another pass followed this review
+            "sent_back": index < len(reviews) - 1,
             "is_final": index == len(reviews) - 1,
             "failed_checks": [name for name, passed in (review.get("rule_checks") or {}).items() if not passed],
         })

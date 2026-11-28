@@ -9,8 +9,6 @@ from agents.state import AgentState
 
 
 def fallback_report() -> IntentReport:
-    # Intent cannot be read from the classifier's labels alone, so the fallback says
-    # "unknown" honestly instead of guessing.
     return IntentReport(intent="unknown", urgency="low", needs_support=False,
                         reason="LLM unavailable; intent was not assessed.", source="fallback")
 

@@ -26,8 +26,6 @@ EMOTION_NAMES = {
     5: "surprise",
 }
 SENTIMENTS = ("negative", "neutral", "positive")
-# These suffixes were synthetically appended in the project data to encode
-# targets. Remove them before model training to prevent target leakage.
 SYNTHETIC_SUFFIX = re.compile(
     r"\s+(?:😢|😄|❤️|😡|😨|😲)\s+(?:🙂|😐|🙁)\s*$"
 )
@@ -159,7 +157,6 @@ def main() -> None:
         df.loc[augmented, "text"] = before.map(lambda value: SYNTHETIC_SUFFIX.sub("", value).strip())
         synthetic_removed = int((before != df.loc[augmented, "text"]).sum())
 
-    # Preserve a stable pointer to the input record for auditing.
     if "Unnamed: 0" in df.columns:
         df = df.rename(columns={"Unnamed: 0": "source_index"})
     elif "source_index" not in df.columns:
@@ -179,7 +176,6 @@ def main() -> None:
     conflict_row_count = int(text_targets.loc[conflicting_texts, "rows"].sum()) if conflict_group_count else 0
     df = df[~df["text"].isin(conflicting_texts)].copy()
 
-    # Collapse repeated copies when the exact same text has the same two labels.
     before_dedup = len(df)
     df = df.drop_duplicates(subset=["text", "label", "sentiment"], keep="first").copy()
     duplicate_rows_removed = before_dedup - len(df)
@@ -192,9 +188,6 @@ def main() -> None:
     if missing_emotions or missing_sentiments:
         raise ValueError(f"Missing emotion classes {missing_emotions} or sentiments {missing_sentiments} after cleanup.")
 
-    # Pure undersampling keeps one real row per selected example. A max-flow
-    # allocation balances both marginals simultaneously while respecting each
-    # observed emotion × sentiment cell's available row count.
     emotion_target = int(emotion_counts.min())
     joint_counts = pd.crosstab(df["sentiment"], df["label"])
     quotas = build_joint_quotas(joint_counts, emotion_target, emotion_labels, sentiment_labels)
@@ -208,7 +201,6 @@ def main() -> None:
     final["emotion"] = final["label"].map(EMOTION_NAMES)
     final = final[["source_index", "text", "label", "emotion", "sentiment"]]
 
-    # Refuse to write if class balancing invariants did not hold.
     emotion_final = final["label"].value_counts().sort_index()
     sentiment_final = final["sentiment"].value_counts().reindex(sentiment_labels)
     if emotion_final.nunique() != 1 or sentiment_final.nunique() != 1:

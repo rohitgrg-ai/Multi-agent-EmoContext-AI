@@ -22,13 +22,13 @@ def fake_prediction(scores, emotion=None, before_sarcasm=None, from_text=None,
         "emotion": emotion or top,
         "emotion_from_text": from_text or top,
         "emotion_before_sarcasm": before_sarcasm or top,
-        "emotion_scores": dict(zip(EMOTIONS, final)),          # numpy float32 values, like the real one
+        "emotion_scores": dict(zip(EMOTIONS, final)),
         "text_confidence": np.float32(text_confidence),
-        "sentiment": None,                                      # not read by the agents
+        "sentiment": None,
         "sentiment_scores": None,
         "sarcasm_probability": p_sarcastic,
         "sarcasm_flagged": p_sarcastic >= 0.90,
-        "emojis_used": list(emojis),                           # tuples, like the real one
+        "emojis_used": list(emojis),
     }
 
 
@@ -44,13 +44,11 @@ def test_emotion_labels_in_schema_match_model():
     assert list(typing.get_args(EmotionLabel)) == EMOTIONS
 
 
-# ---------- Emotion Agent ----------
-
 def test_emotion_result_is_json_serialisable_with_plain_floats():
     prediction = fake_prediction({"joy": 0.7, "love": 0.2, "neutral": 0.1}, emojis=[("😂", "joy")])
     result = emotion_agent.to_emotion_result(prediction)
     dumped = result.model_dump()
-    json.dumps(dumped)   # raises if a numpy value or tuple slipped through
+    json.dumps(dumped)
     assert all(type(value) is float for value in dumped["scores"].values())
     assert dumped["emojis_used"] == [{"char": "😂", "emotion": "joy"}]
 
@@ -89,8 +87,6 @@ def test_emotion_agent_survives_a_failing_baseline():
     assert "vectorizer missing" in update["errors"][0]
 
 
-# ---------- Sentiment Agent ----------
-
 def test_sentiment_follows_emotion_and_sums_scores():
     emotion = emotion_agent.to_emotion_result(fake_prediction({"joy": 0.6, "love": 0.2, "anger": 0.2}))
     result = sentiment_agent.to_sentiment_result(emotion)
@@ -101,7 +97,6 @@ def test_sentiment_follows_emotion_and_sums_scores():
 
 
 def test_sentiment_flags_label_that_disagrees_with_summed_scores():
-    # Joy is the single top emotion, but the negative emotions together outweigh it.
     emotion = emotion_agent.to_emotion_result(
         fake_prediction({"joy": 0.35, "anger": 0.25, "sadness": 0.2, "fear": 0.2}))
     result = sentiment_agent.to_sentiment_result(emotion)

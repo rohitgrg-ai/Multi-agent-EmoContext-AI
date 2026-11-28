@@ -19,8 +19,6 @@ def ready_state(context=None, intent=None, response=None, **prediction_args):
     return state
 
 
-# ---------- rules decide alone when there is no review case ----------
-
 def test_clear_case_is_approved_by_rules_without_calling_the_llm():
     client = FakeClient({"CriticReview": [REJECT]})
     update = critic_agent.run(ready_state(), client)
@@ -37,7 +35,7 @@ def test_failed_response_rule_sends_back_once_without_llm():
     assert update["revision_count"] == 1
     assert "final" not in update
     assert not update["critic"].rule_checks["explanation_names_emotion"]
-    assert client.calls == []   # rules failed, so no LLM review even though this is a review case
+    assert client.calls == []
 
 
 def test_second_failure_is_kept_not_sent_back_again():
@@ -54,15 +52,13 @@ def test_context_cue_not_in_post_is_reported_but_not_revised():
     update = critic_agent.run(state, NullClient())
     assert update["critic"].rule_checks["context_cues_in_post"] is False
     assert any("cues are not found" in issue for issue in update["critic"].issues)
-    assert "final" in update   # a revision of the response cannot fix the context
+    assert "final" in update
 
-
-# ---------- LLM review only for review cases ----------
 
 @pytest.mark.parametrize("prediction_args, intent", [
-    ({"p_sarcastic": 0.7}, None),                                   # sarcasm in the uncertain band
-    ({"text_confidence": 0.3}, None),                               # weak text confidence
-    ({}, dict(GOOD_INTENT, needs_support=True)),                    # writer may need support
+    ({"p_sarcastic": 0.7}, None),
+    ({"text_confidence": 0.3}, None),
+    ({}, dict(GOOD_INTENT, needs_support=True)),
 ])
 def test_review_cases_call_the_llm_once(prediction_args, intent):
     client = FakeClient({"CriticReview": [APPROVE]})
@@ -96,8 +92,6 @@ def test_unavailable_llm_review_falls_back_to_rules():
     assert update["critic"].approved is True and update["critic"].llm_reviewed is False
 
 
-# ---------- emotion override stays disabled ----------
-
 def test_eligible_alternative_is_reported_but_never_replaces_the_model_emotion():
     state = ready_state(context=dict(GOOD_CONTEXT, is_sarcastic=False, proposed_emotion="sadness"), p_sarcastic=0.7)
     update = critic_agent.run(state, FakeClient({"CriticReview": [APPROVE]}))
@@ -112,7 +106,6 @@ def test_alternative_outside_top3_is_not_eligible():
 
 
 def test_zero_score_emotions_do_not_count_as_top3():
-    # Emoji-only post: only joy has weight, so anger/fear are in top3 by tie order only.
     state = ready_state(context=dict(GOOD_CONTEXT, is_sarcastic=False, cues=["😂"], proposed_emotion="anger"),
                         scores={"joy": 1.0}, text_confidence=0.3, emojis=[("😂", "joy")])
     state["text"] = "😂😂"

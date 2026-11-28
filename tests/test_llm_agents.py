@@ -14,8 +14,6 @@ def with_context_and_intent(state, client):
     return state
 
 
-# ---------- Context Agent ----------
-
 def test_context_agent_uses_llm_reading(state):
     update = context_agent.run(state, FakeClient({"ContextReading": [GOOD_CONTEXT]}))
     report = update["context"]
@@ -25,14 +23,14 @@ def test_context_agent_uses_llm_reading(state):
 
 
 def test_context_agent_drops_alternative_that_matches_the_classifier(state):
-    agreeing = dict(GOOD_CONTEXT, proposed_emotion="anger")   # classifier also says anger
+    agreeing = dict(GOOD_CONTEXT, proposed_emotion="anger")
     assert context_agent.run(state, FakeClient({"ContextReading": [agreeing]}))["context"].proposed_emotion is None
 
 
 def test_context_agent_keeps_a_real_alternative_separately(state):
     update = context_agent.run(state, FakeClient({"ContextReading": [dict(GOOD_CONTEXT, proposed_emotion="sadness")]}))
     assert update["context"].proposed_emotion == "sadness"
-    assert state["emotion"].label == "anger"   # the classifier's result is untouched
+    assert state["emotion"].label == "anger"
 
 
 def test_context_agent_fallback_with_null_client_records_no_error():
@@ -41,7 +39,7 @@ def test_context_agent_fallback_with_null_client_records_no_error():
     report = update["context"]
     assert report.source == "fallback" and report.is_sarcastic is True
     assert report.cues == ["🙄"]
-    assert update["errors"] == []          # LLM disabled on purpose: not an error
+    assert update["errors"] == []
     assert update["trace"][0].used_llm is False
 
 
@@ -50,8 +48,6 @@ def test_context_agent_failed_llm_falls_back_and_records_error(state):
     assert update["context"].source == "fallback"
     assert "LLM failed" in update["errors"][0]
 
-
-# ---------- Intent Agent ----------
 
 def test_intent_agent_uses_llm_reading(state):
     state.update(context_agent.run(state, NullClient()))
@@ -64,8 +60,6 @@ def test_intent_agent_fallback_is_unknown_not_a_guess(state):
     report = intent_agent.run(state, NullClient())["intent"]
     assert (report.intent, report.needs_support, report.source) == ("unknown", False, "fallback")
 
-
-# ---------- Response Agent ----------
 
 def test_response_agent_uses_llm_draft(state):
     with_context_and_intent(state, NullClient())

@@ -68,7 +68,6 @@ def train(args, target):
     emotions, sarcasm = emotion_rows(args, "train"), sarcasm_rows(args, "train")
     texts = [normalise(text) for text in pd.concat([emotions["text"], sarcasm["text"]])]
     y_emotion = np.concatenate([emotions["emotion"].map(EMOTION_ID).values, np.full(len(sarcasm), IGNORE)])
-    # GoEmotions comments also teach the sarcasm output what ordinary text looks like.
     sincere = np.where(emotions["origin"].eq("natural"), 0, IGNORE)
     y_sarcasm = np.concatenate([sincere, sarcasm["sarcastic"].astype(int).values])
 

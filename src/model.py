@@ -18,7 +18,7 @@ EMOTION_SENTIMENT = {"anger": "negative", "fear": "negative", "sadness": "negati
 POSITIVE = [EMOTION_ID["joy"], EMOTION_ID["love"]]
 EXCLUDED_WHEN_SARCASTIC = POSITIVE + [EMOTION_ID["neutral"]]
 MAX_TOKENS = 64
-SARCASM_THRESHOLD = 0.90  # lowest threshold costing at most 0.005 validation emotion macro-F1
+SARCASM_THRESHOLD = 0.90
 EMOJI_WEIGHT = 0.25
 EMOJI_EMOTION = {char: emotion for emotion, chars in {
     "joy": "😄😀😁😃😊😂🤣😆🥳🎉😎😌🙂☺😸😹🤩😇😋👍🔥",
@@ -88,8 +88,6 @@ def apply_sarcasm_rule(scores, p_sarcastic):
     adjusted = scores.copy()
     adjusted[EXCLUDED_WHEN_SARCASTIC] = 0.0
     total = adjusted.sum()
-    # B1 fix: an emoji-only post voting only joy/love has no other emotion to switch to.
-    # Dividing by zero gave NaN and argmax silently returned "anger"; keep the scores instead.
     if total <= 0:
         return scores
     return adjusted / total

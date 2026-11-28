@@ -15,7 +15,6 @@ from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-# Must match model.EMOTIONS and model.EMOTION_SENTIMENT. A test checks this.
 EmotionLabel = Literal["anger", "fear", "joy", "love", "neutral", "sadness", "surprise"]
 SentimentLabel = Literal["negative", "neutral", "positive"]
 IntentLabel = Literal["vent", "complain", "seek_help", "celebrate", "inform", "joke", "ask", "other", "unknown"]
@@ -23,8 +22,6 @@ Urgency = Literal["low", "medium", "high"]
 Source = Literal["llm", "fallback"]
 AgentName = Literal["emotion", "sentiment", "context", "intent", "response", "critic"]
 
-
-# ---------- Machine-learning agents (no LLM) ----------
 
 class EmojiVote(BaseModel):
     char: str
@@ -34,28 +31,26 @@ class EmojiVote(BaseModel):
 class EmotionResult(BaseModel):
     """Output of the Emotion Agent: the trained RoBERTa pipeline, unchanged."""
     label: EmotionLabel
-    scores: Dict[str, float]               # final scores after emoji vote and sarcasm rule; sum to 1
+    scores: Dict[str, float]
     top3: List[EmotionLabel]
-    margin: float                          # top score minus second score
-    text_confidence: float                 # top score from the text alone, before emojis
+    margin: float
+    text_confidence: float
     emotion_from_text: EmotionLabel
     emotion_before_sarcasm: EmotionLabel
     sarcasm_probability: float
-    sarcasm_flagged: bool                  # sarcasm_probability >= model.SARCASM_THRESHOLD
-    sarcasm_rule_applied: bool             # the sarcasm rule changed the label
+    sarcasm_flagged: bool
+    sarcasm_rule_applied: bool
     emojis_used: List[EmojiVote]
-    baseline_label: Optional[str] = None   # TF-IDF + SVM emotion, for comparison only
+    baseline_label: Optional[str] = None
 
 
 class SentimentResult(BaseModel):
     """Output of the Sentiment Agent: sentiment follows the emotion, as in the original app."""
     label: SentimentLabel
-    scores: Dict[str, float]               # emotion scores summed per sentiment
-    consistent_with_scores: bool           # False when the label is not the highest summed score
-    baseline_label: Optional[SentimentLabel] = None   # TF-IDF + SVM sentiment, for comparison only
+    scores: Dict[str, float]
+    consistent_with_scores: bool
+    baseline_label: Optional[SentimentLabel] = None
 
-
-# ---------- LLM agents: what the LLM returns ----------
 
 class ContextReading(BaseModel):
     implied_meaning: str = Field(description="What the writer most likely means, in one sentence.")
@@ -83,8 +78,6 @@ class CriticReview(BaseModel):
     issues: List[str]
 
 
-# ---------- LLM agents: what is stored in the state ----------
-
 class ContextReport(ContextReading):
     source: Source
 
@@ -102,17 +95,15 @@ class CriticReport(BaseModel):
     issues: List[str]
     rule_checks: Dict[str, bool]
     llm_reviewed: bool
-    override_eligible: bool                # the Context alternative passed every override condition
+    override_eligible: bool
     alternative_emotion: Optional[EmotionLabel] = None
 
-
-# ---------- Final answer and trace ----------
 
 class FinalResult(BaseModel):
     emotion: EmotionLabel
     sentiment: SentimentLabel
-    emotion_source: Literal["model", "context_override"]   # "model" while overrides are disabled
-    alternative_emotion: Optional[EmotionLabel] = None    # shown separately, never replaces the model label
+    emotion_source: Literal["model", "context_override"]
+    alternative_emotion: Optional[EmotionLabel] = None
     intent: IntentLabel
     urgency: Urgency
     needs_support: bool

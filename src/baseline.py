@@ -72,7 +72,7 @@ def main():
         metrics[f"{task}_own_test"] = scores(test[task], models[task].predict(x_test))
 
     natural = pd.read_csv(args.data / "natural_emotion_test.csv")
-    natural = natural[natural["emotion"] != "neutral"]  # the baseline has no neutral class
+    natural = natural[natural["emotion"] != "neutral"]
     predicted = models["emotion"].predict(vectorizer.transform(natural["text"].map(clean_text)))
     metrics["emotion_natural_text"] = scores(natural["emotion"], predicted)
     args.results.parent.mkdir(parents=True, exist_ok=True)

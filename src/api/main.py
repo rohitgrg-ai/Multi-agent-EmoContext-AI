@@ -37,14 +37,11 @@ from agents.schemas import (ContextReport, CriticReport, EmotionResult, FinalRes
                             SentimentResult, TraceStep)
 
 MAX_TEXT_CHARS = 2000
-HEALTH_LLM_TIMEOUT_SECONDS = 1.0   # live Ollama check in /health
+HEALTH_LLM_TIMEOUT_SECONDS = 1.0
 logger = logging.getLogger("emocontext.api")
 
 
-# ---------- request and response bodies ----------
-
 class AnalyzeRequest(BaseModel):
-    # Surrounding spaces are stripped first, so "   " counts as empty and is rejected.
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_TEXT_CHARS)]
 
 
@@ -65,27 +62,23 @@ class AgentAnalyzeResponse(BaseModel):
     revision_count: int
     trace: List[TraceStep]
     errors: List[str]
-    # Added in P2 (additive): every Response and Critic pass in order. `response` and `critic`
-    # above are unchanged and still equal the last entry of these lists.
     response_history: List[ResponseDraft] = []
     critic_history: List[CriticReport] = []
 
 
 class LLMStatus(BaseModel):
-    provider: str              # "ollama" or "none"
+    provider: str
     model: Optional[str]
     available: bool
-    reason: str                # why the LLM is off, if it is
+    reason: str
 
 
 class HealthResponse(BaseModel):
-    status: str                # "ok", or "degraded" when the model is not loaded
+    status: str
     model_loaded: bool
     model_error: Optional[str]
     llm: LLMStatus
 
-
-# ---------- loaded services ----------
 
 @dataclass
 class Services:
@@ -102,13 +95,12 @@ def load_services() -> Services:
     from model import Predictor
 
     with warnings.catch_warnings():
-        # The baseline .joblib files were saved with a newer scikit-learn; outputs are unchanged.
         warnings.filterwarnings("ignore", message="Trying to unpickle estimator")
         emotion_baseline, sentiment_baseline = load_keyword_model(), load_sentiment_baseline()
     llm = get_llm_client()
     try:
         predictor = Predictor()
-    except OSError as error:   # model files missing or unreadable
+    except OSError as error:
         logger.error("trained model could not be loaded: %s", error.__class__.__name__)
         return Services(llm=llm, model_error="trained model not found in models/emotion_sarcasm")
     graph = build_graph(predictor, llm, emotion_baseline, sentiment_baseline)
@@ -135,8 +127,6 @@ def create_app(services: Optional[Services] = None) -> FastAPI:
     def health(request: Request) -> HealthResponse:
         current = request.app.state.services
         llm = current.llm or NullClient("LLM not configured")
-        # Ask Ollama now rather than trusting the start-up state, so the status follows
-        # Ollama being started or stopped while the API runs.
         available = llm.is_available(timeout=HEALTH_LLM_TIMEOUT_SECONDS) if hasattr(llm, "is_available") else False
         return HealthResponse(
             status="ok" if current.predictor is not None else "degraded",
@@ -156,7 +146,7 @@ def create_app(services: Optional[Services] = None) -> FastAPI:
             return AnalyzeResponse(emotion=state["emotion"], sentiment=sentiment["sentiment"],
                                    errors=state["errors"] + sentiment["errors"])
         except Exception as error:
-            logger.error("/analyze failed: %s", error.__class__.__name__)   # type only, never the text
+            logger.error("/analyze failed: %s", error.__class__.__name__)
             raise HTTPException(status_code=500, detail="analysis failed") from None
 
     @app.post("/agents/analyze", response_model=AgentAnalyzeResponse)

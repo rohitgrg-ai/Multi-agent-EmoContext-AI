@@ -19,7 +19,6 @@ from langgraph.graph import END, START, StateGraph
 from agents import context_agent, critic_agent, emotion_agent, intent_agent, response_agent, sentiment_agent
 from agents.state import AgentState
 
-# One revision means at most 8 node runs; this limit is only a safety net.
 RECURSION_LIMIT = 12
 
 

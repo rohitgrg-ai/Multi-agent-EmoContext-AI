@@ -53,7 +53,6 @@ class OllamaClient:
         self.model = model
         self.reason = ""
         self.last_error: Optional[str] = None
-        # `transport` lets tests replace the network with a fake one.
         self.http = httpx.Client(base_url=base_url, timeout=timeout, transport=transport)
 
     def is_available(self, timeout: float = 3.0) -> bool:
@@ -79,16 +78,10 @@ class OllamaClient:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": schema.model_json_schema(),
             "stream": False,
-            # gemma4 "thinks" before answering by default. Thinking tokens count against
-            # num_predict, so with thinking on most replies were cut off before the JSON
-            # (measured: 13 of 16 agent calls failed). A 14-post comparison found thinking
-            # gave the same sarcasm accuracy at 3-6x the latency, so it is turned off.
             "think": False,
-            "keep_alive": "10m",   # keep the model loaded between the agents' calls
+            "keep_alive": "10m",
             "options": {"temperature": 0, "num_predict": MAX_REPLY_TOKENS},
         }
-        # Two attempts, but only a bad reply is worth retrying. A timeout or a refused
-        # connection would just fail again, so those give up at once.
         for _ in range(2):
             try:
                 response = self.http.post("/api/chat", json=payload)
@@ -97,7 +90,7 @@ class OllamaClient:
             except httpx.HTTPError as error:
                 self.last_error = f"{error.__class__.__name__}: {error}"
                 return None
-            except (KeyError, TypeError, ValueError) as error:   # response body is not the expected shape
+            except (KeyError, TypeError, ValueError) as error:
                 self.last_error = f"unexpected Ollama response: {error}"
                 return None
             try:
@@ -119,5 +112,5 @@ def get_llm_client():
     client = OllamaClient(model=os.getenv("OLLAMA_MODEL", DEFAULT_MODEL),
                           base_url=os.getenv("OLLAMA_URL", DEFAULT_URL),
                           timeout=float(os.getenv("OLLAMA_TIMEOUT", DEFAULT_TIMEOUT_SECONDS)))
-    client.is_available()   # sets `reason` for logs if Ollama is down now; the client is kept either way
+    client.is_available()
     return client

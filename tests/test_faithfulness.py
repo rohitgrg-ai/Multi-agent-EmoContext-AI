@@ -22,8 +22,6 @@ EMAIL = dict(text="Thanks so much for replying to my email after three weeks, re
              scores={"love": 0.83, "anger": 0.12, "joy": 0.05}, p_sarcastic=0.75)
 
 
-# ---------- the seven hand-written cases from the investigation ----------
-
 @pytest.mark.parametrize("post, explanation, expected", [
     (MEETING, "The post was read with an emotion of love. The high sarcasm probability indicates the writer is ironic.",
      ["calls the sarcasm probability high, but it is 31%"]),
@@ -44,16 +42,14 @@ def test_handwritten_cases(post, explanation, expected):
         assert any(fragment in message for message in found), (fragment, found)
 
 
-# ---------- avoiding false positives ----------
-
 @pytest.mark.parametrize("explanation", [
-    "The writer's dog didn't survive and they're heartbroken; this reads as sadness.",   # apostrophes, contractions
-    "The writer’s grief is clear; the post reads as sadness.",                            # curly apostrophe
-    "The phrase \"passed away this morning\" shows sadness.",                              # quote from the post
-    "The word 'Dog' appears and the emotion is 'sadness'.",                               # case-insensitive, label quote
-    "Intent looks like 'vent', and the sentiment is negative.",                           # intent label quoted
-    "The model is 98% sure the post shows sadness.",                                      # exact model value
-    "Sadness scores 97%, close to certain.",                                              # within 1 point of 98%
+    "The writer's dog didn't survive and they're heartbroken; this reads as sadness.",
+    "The writer’s grief is clear; the post reads as sadness.",
+    "The phrase \"passed away this morning\" shows sadness.",
+    "The word 'Dog' appears and the emotion is 'sadness'.",
+    "Intent looks like 'vent', and the sentiment is negative.",
+    "The model is 98% sure the post shows sadness.",
+    "Sadness scores 97%, close to certain.",
 ])
 def test_no_false_alarm(explanation):
     assert problems(build_state(**DOG), explanation) == []
@@ -67,7 +63,7 @@ def test_words_only_reading_may_be_mentioned_alongside_final_label():
     state = build_state(text="Wow, I just LOVE waiting two hours for a bus", scores={"anger": 0.8, "sadness": 0.2},
                         before_sarcasm="joy", p_sarcastic=0.99)
     assert problems(state, "The words read as joy, but sarcasm moved the reading to anger.") == []
-    assert problems(state, "The post reads as joy.")   # without the final label it is a contradiction
+    assert problems(state, "The post reads as joy.")
 
 
 def test_wrong_sentiment_claim():
@@ -88,8 +84,6 @@ def test_rule_based_fallback_explanations_always_pass(post):
     assert problems(state, draft.explanation) == [], draft.explanation
 
 
-# ---------- the Critic uses the checks ----------
-
 def critic_state(explanation, **post):
     state = build_state(**(post or MEETING))
     state["context"] = ContextReport(**dict(GOOD_CONTEXT, is_sarcastic=False, cues=["Oh great"]), source="llm")
@@ -105,7 +99,7 @@ def test_critic_sends_back_wrong_number_without_an_llm_call():
     assert update["revision_count"] == 1 and "final" not in update
     assert update["critic"].rule_checks["explanation_sarcasm_level_matches"] is False
     assert any("it is 31%" in issue and "Describe it as low" in issue for issue in update["critic"].issues)
-    assert client.calls == []   # a factual error is caught by rules, not by the LLM
+    assert client.calls == []
 
 
 def test_critic_keeps_one_revision_limit_for_faithfulness_failures():
@@ -114,7 +108,7 @@ def test_critic_keeps_one_revision_limit_for_faithfulness_failures():
     update = critic_agent.run(state, NullClient())
     assert "revision_count" not in update
     assert update["critic"].approved is False
-    assert update["final"].emotion == "love"   # RoBERTa's label stays final
+    assert update["final"].emotion == "love"
 
 
 def test_faithful_explanation_passes_all_new_checks():

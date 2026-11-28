@@ -23,7 +23,7 @@ def fake_services(predictor=None):
 
 @pytest.fixture
 def client():
-    with TestClient(create_app(fake_services())) as test_client:   # `with` runs the lifespan
+    with TestClient(create_app(fake_services())) as test_client:
         yield test_client
 
 
@@ -39,8 +39,6 @@ class ExplodingPredictor:
         raise RuntimeError(f"internal failure while reading: {text}")
 
 
-# ---------- health ----------
-
 def test_health_reports_model_and_llm(client):
     body = client.get("/health").json()
     assert body["status"] == "ok" and body["model_loaded"] is True
@@ -53,8 +51,6 @@ def test_health_is_degraded_without_model(client_without_model):
     assert response.json()["status"] == "degraded"
     assert response.json()["model_error"] == "trained model not found"
 
-
-# ---------- successful requests ----------
 
 def test_analyze_returns_ml_only_result(client):
     response = client.post("/analyze", json={"text": POST})
@@ -73,15 +69,13 @@ def test_agents_analyze_runs_all_six_agents(client):
     body = response.json()
     assert [step["agent"] for step in body["trace"]] == ["emotion", "sentiment", "context", "intent", "response", "critic"]
     assert body["final"]["emotion"] == "anger" and body["final"]["emotion_source"] == "model"
-    assert body["context"]["source"] == "fallback"   # NullClient: deterministic fallback
+    assert body["context"]["source"] == "fallback"
     assert body["revision_count"] == 0 and body["errors"] == []
 
 
 def test_text_is_stripped_before_analysis(client):
     assert client.post("/analyze", json={"text": "   " + POST + "\n"}).status_code == 200
 
-
-# ---------- invalid input ----------
 
 @pytest.mark.parametrize("payload", [
     {"text": ""}, {"text": "   \n\t "}, {"text": "x" * (MAX_TEXT_CHARS + 1)}, {}, {"text": None}, {"post": POST},
@@ -94,8 +88,6 @@ def test_invalid_input_is_rejected_with_422(client, path, payload):
 def test_text_at_the_length_limit_is_accepted(client):
     assert client.post("/analyze", json={"text": "x" * MAX_TEXT_CHARS}).status_code == 200
 
-
-# ---------- missing model and unexpected errors ----------
 
 @pytest.mark.parametrize("path", ["/analyze", "/agents/analyze"])
 def test_missing_model_returns_503(client_without_model, path):
@@ -112,8 +104,8 @@ def test_unexpected_error_returns_500_without_leaking_or_logging_text(path, capl
             response = test_client.post(path, json={"text": secret})
     assert response.status_code == 500
     assert secret not in response.text
-    assert "RuntimeError" in caplog.text           # the error type is logged...
-    assert secret not in caplog.text               # ...but never the user's text
+    assert "RuntimeError" in caplog.text
+    assert secret not in caplog.text
 
 
 def test_successful_request_does_not_log_text(client, caplog):
@@ -122,8 +114,6 @@ def test_successful_request_does_not_log_text(client, caplog):
         client.post("/agents/analyze", json={"text": secret})
     assert secret not in caplog.text
 
-
-# ---------- real model ----------
 
 @pytest.mark.model
 def test_real_lifespan_loads_model_and_matches_predictor(monkeypatch):
@@ -139,8 +129,6 @@ def test_real_lifespan_loads_model_and_matches_predictor(monkeypatch):
     assert ml_only["emotion"]["label"] == full["final"]["emotion"] == expected["emotion"]
     assert ml_only["sentiment"]["label"] == full["final"]["sentiment"] == expected["sentiment"]
 
-
-# ---------- revision history (P2, additive fields) ----------
 
 FIELDS_BEFORE_P2 = {"final", "emotion", "sentiment", "context", "intent", "response", "critic", "revision_count", "trace", "errors"}
 
@@ -169,8 +157,6 @@ def test_api_serialises_both_passes_of_a_revision():
     assert body["response"] == body["response_history"][-1] and body["critic"] == body["critic_history"][-1]
     assert body["revision_count"] == 1 and body["final"]["emotion"] == "anger"
 
-
-# ---------- live Ollama status (P4) ----------
 
 class SwitchableOllama:
     """A fake Ollama server that can be switched up, down, made to hang, or lose the model."""
@@ -236,12 +222,10 @@ def test_analysis_recovers_when_ollama_comes_back_without_restart():
         offline_seconds = time.perf_counter() - started
         fake.state = "up"
         online = api.post("/agents/analyze", json={"text": POST}).json()
-    # Ollama down: every LLM agent falls back fast, failures are recorded, nothing crashes
     assert [s["agent"] for s in offline["trace"]] == ["emotion", "sentiment", "context", "intent", "response", "critic"]
     assert {offline[k]["source"] for k in ("context", "intent", "response")} == {"fallback"}
     assert len(offline["errors"]) == 3 and all("ConnectError" in e for e in offline["errors"])
     assert offline["final"]["emotion"] == "anger" and offline_seconds < 2.0
-    # Ollama back: the same running API now uses it
     assert {online[k]["source"] for k in ("context", "intent", "response")} == {"llm"}
     assert online["errors"] == [] and online["final"]["emotion"] == "anger"
 

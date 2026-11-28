@@ -8,7 +8,7 @@ from agents.llm import NullClient
 
 POST = "I just love it when my phone dies at 2%"
 CLEAR = build_prediction({"anger": 0.8, "sadness": 0.15, "joy": 0.05}, before_sarcasm="joy", p_sarcastic=0.99)
-UNCERTAIN = build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7)        # a Critic review case
+UNCERTAIN = build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7)
 REVISED = {"explanation": "The post reads as anger; the praise is clearly not meant.",
            "suggested_reply": "That sounds frustrating. Hope it charges fast!"}
 NO_EMOTION_NAMED = {"explanation": "This is a post about a phone.", "suggested_reply": "Oh no."}
@@ -47,17 +47,13 @@ def test_rejection_then_successful_revision():
                                     "ResponseText": [GOOD_RESPONSE, REVISED], "CriticReview": [REJECT]})
     first_draft, revised_draft = state["response_history"]
     first_review, second_review = state["critic_history"]
-    # Pass 1: initial draft rejected by the LLM review, with its reasons kept
     assert first_draft.explanation == GOOD_RESPONSE["explanation"]
     assert first_review.approved is False and first_review.llm_reviewed is True
     assert first_review.issues == ["The reply is too casual."]
-    # The feedback the Response Agent received is exactly the first review's issues
     revision_prompt = [user for name, user in client.calls if name == "ResponseText"][1]
     assert "The reply is too casual." in revision_prompt
-    # Pass 2: revised draft approved by rules (no LLM review on the second pass)
     assert revised_draft.explanation == REVISED["explanation"]
     assert second_review.approved is True and second_review.llm_reviewed is False
-    # The latest-pass fields and the final answer come from pass 2
     assert state["response"] == revised_draft and state["critic"] == second_review
     assert state["final"].explanation == REVISED["explanation"]
     assert state["final"].emotion == "anger"
@@ -71,7 +67,7 @@ def test_rejection_twice_keeps_both_failed_reviews():
     assert first_review.approved is False and second_review.approved is False
     assert first_review.rule_checks["explanation_names_emotion"] is False
     assert any("must name the emotion 'anger'" in issue for issue in first_review.issues)
-    assert state["revision_count"] == 1 and "final" in state       # the one-revision limit still holds
+    assert state["revision_count"] == 1 and "final" in state
     assert state["final"].emotion == "anger"
     assert_no_duplicates(state)
 

@@ -38,7 +38,7 @@ def run(state: AgentState, sentiment_baseline: Optional[Callable[[str], str]] = 
     if sentiment_baseline is not None:
         try:
             baseline_label = sentiment_baseline(state["text"])
-        except Exception as error:   # comparison only; never let it stop the pipeline
+        except Exception as error:
             errors.append(f"sentiment baseline failed: {error}")
 
     result = to_sentiment_result(state["emotion"], baseline_label)

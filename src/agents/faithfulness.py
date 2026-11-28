@@ -23,8 +23,8 @@ from agents.schemas import EmotionResult, SentimentResult
 EMOTIONS = ("anger", "fear", "joy", "love", "neutral", "sadness", "surprise")
 SENTIMENTS = ("negative", "neutral", "positive")
 INTENTS = ("vent", "complain", "seek_help", "celebrate", "inform", "joke", "ask", "other", "unknown")
-PERCENT_TOLERANCE = 1          # percentage points; explanations round to whole percentages
-SARCASM_BAND = 0.5             # "high" needs at least 50%, "low" needs below 50%
+PERCENT_TOLERANCE = 1
+SARCASM_BAND = 0.5
 
 CHECK_NAMES = ("explanation_percentages_match", "explanation_sarcasm_level_matches",
                "explanation_emotion_matches", "explanation_sentiment_matches", "explanation_quotes_in_post")
@@ -41,7 +41,6 @@ READ_AS = re.compile(
     r"\b(?:read|reads|classified|labelled|labeled|predicted|identified)\s+(?:(?:this|the)\s+(?:post|text|message)\s+)?"
     r"(?:as\s+)?(?:an?\s+)?(?:expressing\s+|showing\s+)?(?:an?\s+)?(?:emotion\s+of\s+)?['\"“‘]?(" + "|".join(EMOTIONS) + r")\b", re.I)
 SENTIMENT_IS = re.compile(r"\bsentiment\s+(?:is|was|of)\s+(?:a\s+)?['\"“‘]?(" + "|".join(SENTIMENTS) + r")\b", re.I)
-# "..." and “...” always quote; '...' and ‘...’ only at word boundaries, so dog's / writer's / don't are not quotes.
 QUOTED = re.compile(r"[\"“]([^\"”]{2,})[\"”]|(?:(?<=[\s(])|^)['‘]([^'‘’]{2,}?)['’](?=[\s.,!?;:)]|$)")
 
 
@@ -82,7 +81,6 @@ def sarcasm_level_problems(emotion: EmotionResult, explanation: str) -> List[str
 def emotion_problems(emotion: EmotionResult, explanation: str) -> List[str]:
     allowed = {emotion.label}
     if emotion.label in explanation.lower():
-        # Mentioning the words-only reading is a fact as long as the final label is also named.
         allowed |= {emotion.emotion_from_text, emotion.emotion_before_sarcasm}
     return [f"The explanation says the post reads as {found.lower()}, but the model's emotion is {emotion.label}. "
             f"Name {emotion.label} as the reading."

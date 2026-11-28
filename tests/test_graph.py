@@ -28,21 +28,21 @@ def test_full_graph_with_fake_llm_uses_three_calls_for_a_clear_case():
                          "ResponseText": [GOOD_RESPONSE], "CriticReview": [{"approved": True, "issues": []}]})
     state = analyse(build_graph(FakePredictor(SARCASTIC), client), POST)
     assert [step.agent for step in state["trace"]] == AGENT_ORDER
-    assert len(client.calls) == 3   # no review case, so the Critic decides by rules alone
+    assert len(client.calls) == 3
     assert state["final"].explanation == GOOD_RESPONSE["explanation"]
     assert state["final"].emotion == "anger"
 
 
 def test_critic_rejection_causes_exactly_one_revision():
-    uncertain = build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7)   # review case
+    uncertain = build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7)
     client = FakeClient({"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
                          "ResponseText": [GOOD_RESPONSE], "CriticReview": [{"approved": False, "issues": ["too casual"]}]})
     state = analyse(build_graph(FakePredictor(uncertain), client), POST)
     assert [step.agent for step in state["trace"]] == AGENT_ORDER + ["response", "critic"]
     assert state["revision_count"] == 1
     assert client.count("ResponseText") == 2
-    assert client.count("CriticReview") == 1   # the second Critic pass uses rules only
-    assert len(client.calls) == 5              # the documented maximum
+    assert client.count("CriticReview") == 1
+    assert len(client.calls) == 5
     assert state["final"].emotion == "anger"
 
 

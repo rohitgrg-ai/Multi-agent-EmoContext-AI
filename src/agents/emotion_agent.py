@@ -16,7 +16,6 @@ from agents.state import AgentState
 
 def to_emotion_result(prediction: dict, baseline_label: Optional[str] = None) -> EmotionResult:
     scores = {name: float(score) for name, score in prediction["emotion_scores"].items()}
-    # sorted() is stable, so ties keep the model's label order, the same tie-break as numpy argmax.
     ranked = sorted(scores, key=scores.get, reverse=True)
     return EmotionResult(
         label=prediction["emotion"],
@@ -38,14 +37,14 @@ def run(state: AgentState, predictor, emotion_baseline: Optional[Callable[[str],
     """LangGraph node. `predictor` is a loaded model.Predictor; the baseline is optional."""
     started = time.perf_counter()
     text = state["text"]
-    prediction = predictor.predict(text)   # a model failure is a real error, so it is not caught here
+    prediction = predictor.predict(text)
 
     errors = []
     baseline_label = None
     if emotion_baseline is not None:
         try:
             baseline_label = emotion_baseline(text)
-        except Exception as error:   # the baseline is only for comparison; never let it stop the pipeline
+        except Exception as error:
             errors.append(f"emotion baseline failed: {error}")
 
     result = to_emotion_result(prediction, baseline_label)

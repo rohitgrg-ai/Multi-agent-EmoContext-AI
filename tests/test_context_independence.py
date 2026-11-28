@@ -12,7 +12,6 @@ from agents import context_agent, prompts
 from agents.graph import analyse, build_graph
 from agents.llm import NullClient
 
-# SHA-256 prefixes recorded before P3 (commit f9e0b85). These prompts must not change.
 PINNED = {"SHARED_RULES": "fa99e3b11d47727e", "INTENT_SYSTEM": "5178799592a67702",
           "RESPONSE_SYSTEM": "bccf7c9925add701", "CRITIC_SYSTEM": "5b691d147f9c256e"}
 CLASSIFIER_WORDS = ("Classifier emotion", "top three", "Sarcasm probability", "flagged", "Sentiment:", "Emojis recognised",

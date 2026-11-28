@@ -16,19 +16,16 @@ from agents.schemas import (ContextReport, CriticReport, EmotionResult, FinalRes
 
 
 class AgentState(TypedDict, total=False):
-    text: str                          # input post, set once at the start
-    emotion: EmotionResult             # written by the Emotion Agent
-    sentiment: SentimentResult         # written by the Sentiment Agent
-    context: ContextReport             # written by the Context Agent
-    intent: IntentReport               # written by the Intent Agent
-    response: ResponseDraft            # written by the Response Agent
-    critic: CriticReport               # written by the Critic Agent
-    final: FinalResult                 # written by the Critic Agent
-    revision_count: int                # how many times the Critic sent the response back (max 1)
+    text: str
+    emotion: EmotionResult
+    sentiment: SentimentResult
+    context: ContextReport
+    intent: IntentReport
+    response: ResponseDraft
+    critic: CriticReport
+    final: FinalResult
+    revision_count: int
     trace: Annotated[List[TraceStep], operator.add]
     errors: Annotated[List[str], operator.add]
-    # Every pass is kept, in order. `response` and `critic` above hold only the latest pass;
-    # these lists also keep the first draft and the first review when a revision happens.
-    # The revision feedback is critic_history[0].issues: that is what the Response Agent was given.
-    response_history: Annotated[List[ResponseDraft], operator.add]   # one entry per Response Agent run
-    critic_history: Annotated[List[CriticReport], operator.add]      # one entry per Critic Agent run
+    response_history: Annotated[List[ResponseDraft], operator.add]
+    critic_history: Annotated[List[CriticReport], operator.add]

@@ -106,7 +106,7 @@ def test_get_llm_client_keeps_ollama_client_when_ollama_is_down(monkeypatch):
     """P4: the client is kept (not swapped for NullClient) so Ollama can start later without an API restart;
     calls fail fast and return None, which makes each agent use its fallback."""
     monkeypatch.setenv("EMOCONTEXT_LLM", "ollama")
-    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:9")   # nothing listens on port 9
+    monkeypatch.setenv("OLLAMA_URL", "http://127.0.0.1:9")
     client = get_llm_client()
     assert isinstance(client, OllamaClient)
     assert "not reachable" in client.reason

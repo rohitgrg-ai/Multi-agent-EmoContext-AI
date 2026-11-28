@@ -11,7 +11,6 @@ from agents import emotion_agent, sentiment_agent
 
 pytestmark = pytest.mark.model
 
-# From the README results table: (post, emotion, sentiment, sarcasm probability shown as a percentage).
 README_EXAMPLES = [
     ("I just love it when my phone dies at 2%", "anger", "negative", 0.99),
     ("I got the job!!!", "joy", "positive", 0.02),
@@ -33,7 +32,7 @@ def test_readme_examples_unchanged(predictor, text, emotion, sentiment, sarcasm)
     prediction = predictor.predict(text)
     assert prediction["emotion"] == emotion
     assert prediction["sentiment"] == sentiment
-    assert prediction["sarcasm_probability"] == pytest.approx(sarcasm, abs=0.01)   # README rounds to whole %
+    assert prediction["sarcasm_probability"] == pytest.approx(sarcasm, abs=0.01)
 
 
 @pytest.mark.parametrize("text", [row[0] for row in README_EXAMPLES] + ["Great, another Monday 🙄", "😂😂😂"])

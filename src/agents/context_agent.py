@@ -21,7 +21,7 @@ def fallback_report(state: AgentState) -> ContextReport:
         meaning = "The post looks sarcastic, so it probably means the opposite of its literal words."
     else:
         meaning = f"The post reads as {emotion.label}, taken at face value."
-    emoji_cues = list(dict.fromkeys(vote.char for vote in emotion.emojis_used))   # unique, in order
+    emoji_cues = list(dict.fromkeys(vote.char for vote in emotion.emojis_used))
     return ContextReport(implied_meaning=meaning, is_sarcastic=emotion.sarcasm_flagged, cues=emoji_cues,
                          proposed_emotion=None, reason="LLM unavailable; based only on the classifier's "
                          "sarcasm score and emojis.", source="fallback")
@@ -38,7 +38,7 @@ def run(state: AgentState, llm) -> dict:
     else:
         report = ContextReport(**reading.model_dump(), source="llm")
         if report.proposed_emotion == state["emotion"].label:
-            report.proposed_emotion = None   # agreeing with the classifier is not an alternative
+            report.proposed_emotion = None
 
     summary = f"{'sarcastic' if report.is_sarcastic else 'literal'}; {len(report.cues)} cue(s)"
     if report.source == "llm":
