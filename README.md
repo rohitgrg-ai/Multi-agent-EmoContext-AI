@@ -12,8 +12,8 @@ an empathetic reply. Six agents share one state in a **LangGraph** workflow:
 
 The trained classifier stays the authority on the emotion label; the LLM agents interpret and explain but never
 override it. If the LLM is unavailable, every LLM agent falls back to a deterministic rule, so an analysis always finishes.
-A **FastAPI** backend serves the graph and a **Streamlit** dashboard shows every agent's output, the execution trace and
-the Critic's review.
+A **FastAPI** backend serves the graph and a **Streamlit** dashboard shows the key results (emotion, sentiment, sarcasm,
+intent, needs support), the suggested reply with the Critic's verdict, and the six-agent workflow in a collapsed section.
 
 The sections after [Multi-agent GenAI system](#multi-agent-genai-system) describe the trained classifier that the
 Emotion and Sentiment agents are built on.
@@ -63,7 +63,8 @@ Design decisions:
 - **The Context Agent reads the post only**, not the classifier's output, so its sarcasm reading is an independent opinion.
 - **Faithfulness checks.** The Critic verifies deterministically that the explanation names the system's emotion and
   sentiment, reports percentages and sarcasm levels correctly, and only quotes words that are in the post.
-- **Revision history.** Every draft and every Critic review is kept, so the dashboard can show what changed and why.
+- **Revision history.** Every draft and every Critic review is kept in the API response (`response_history`,
+  `critic_history`), so it is possible to see what changed and why.
 - **Graceful degradation.** With Ollama stopped the whole graph still runs in about 30 ms per post, and the final
   emotion is identical.
 
