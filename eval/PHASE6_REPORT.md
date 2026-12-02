@@ -77,8 +77,8 @@ same format as before.
 **Verification of `pipeline_eval.json`:** 110/110 Ollama-on and 110/110 Ollama-off records; no missing or duplicate
 IDs; both lists in dataset order; 402/402 LLM calls succeeded (0 infrastructure failures, 0 invalid JSON); 0 entries in
 `state.errors`; every record has all seven state sections; tiers 48 human-reviewed / 62 assistant-drafted; dataset MD5
-matches the frozen value. Logs: `eval/results/pipeline_run.log`, `eval/results/ollama_serve.log`;
-checkpoints: `eval/results/pipeline_eval_checkpoint/`.
+matches the frozen value. The run logs and per-post checkpoints are archived outside the final project;
+every checkpointed record is also in `eval/results/pipeline_eval.json`.
 
 ## 4. T1 results — sarcasm and irony (public labels)
 
@@ -516,8 +516,6 @@ T2 contains the ambiguous posts and most of the revised ones, so this mirrors th
 |---|---|
 | `eval/results/public_eval.json` | T1 raw results (580) |
 | `eval/results/pipeline_eval.json` | T2/T3 raw results (110 + 110) |
-| `eval/results/pipeline_eval_checkpoint/` | per-post checkpoints, `environment.json`, `sessions.json` |
-| `eval/results/pipeline_run.log`, `eval/results/ollama_serve.log` | run logs |
 | `eval/results/phase6_scores.json` | all scores in this report |
 | `eval/results/emotion_error_coding.csv`, `emotion_error_summary.json` | assistant-coded taxonomy analysis |
 | `eval/results/figures/*.png` | 4 charts |

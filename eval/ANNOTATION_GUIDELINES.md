@@ -1,7 +1,7 @@
 # Annotation guidelines and label recommendations (revision 3)
 
 **Status: proposal for human review.** Nothing has been applied. `eval/eval_dataset.csv` is unchanged. The
-decision sheet `eval/DECISION_SHEET.md` separates final decisions from changes still awaiting a human decision.
+working decision sheet that separated final decisions from pending ones is archived outside the final project.
 Recommendations use the post text and these rules only. RoBERTa and Gemma predictions were **not** used.
 
 Label from the post alone. When the rules do not settle a label, use `uncertain` (sarcasm, needs_support) or
