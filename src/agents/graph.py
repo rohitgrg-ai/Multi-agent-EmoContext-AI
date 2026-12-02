@@ -5,8 +5,9 @@
     critic -> response   when the Critic sent the draft back (at most once)
 
 The agents run one after another. A local Ollama server normally generates one reply at a
-time, so running agents in parallel would not make it faster, and the Intent Agent reads
-the Context Agent's output.
+time, so running agents in parallel would not make it faster. The Context and Intent Agents
+share one LLM call: the Context Agent makes it and the Intent Agent reads the intent part
+from the shared state, so a post needs 2 LLM calls (up to 4 with a Critic review and revision).
 
 The graph is built once (loading the model is the slow part) and reused for every post.
 """

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, FakePredictor, build_prediction
+from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, FakePredictor, build_prediction, context_intent
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
 
@@ -41,8 +41,7 @@ def api_result(llm, prediction=SARCASTIC, text="I just love it when my phone die
     return response.json()
 
 
-GEMMA_RESULT = api_result(FakeClient({"ContextReading": [dict(GOOD_CONTEXT, proposed_emotion="sadness")],
-                                      "IntentReading": [GOOD_INTENT], "ResponseText": [GOOD_RESPONSE]}))
+GEMMA_RESULT = api_result(FakeClient({"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, proposed_emotion="sadness"), GOOD_INTENT)], "ResponseText": [GOOD_RESPONSE]}))
 FALLBACK_RESULT = api_result(NullClient())
 
 
@@ -243,7 +242,7 @@ REVISED_DRAFT = {"explanation": "The post reads as anger; the praise is not mean
 
 
 def revised_result(responses=(GOOD_RESPONSE, REVISED_DRAFT)):
-    return api_result(FakeClient({"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    return api_result(FakeClient({"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                                   "ResponseText": list(responses),
                                   "CriticReview": [{"approved": False, "issues": ["too casual"]}]}),
                       prediction=build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7))

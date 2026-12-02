@@ -1,7 +1,7 @@
 """Context, Intent and Response agents: LLM success, malformed/failed LLM, and NullClient fallback."""
 import json
 
-from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, build_state
+from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, build_state, context_intent
 
 from agents import context_agent, intent_agent, response_agent
 from agents.llm import NullClient
@@ -15,7 +15,7 @@ def with_context_and_intent(state, client):
 
 
 def test_context_agent_uses_llm_reading(state):
-    update = context_agent.run(state, FakeClient({"ContextReading": [GOOD_CONTEXT]}))
+    update = context_agent.run(state, FakeClient({"ContextIntentReading": [context_intent(GOOD_CONTEXT)]}))
     report = update["context"]
     assert report.source == "llm" and report.is_sarcastic and report.cues == ["love it", "2%"]
     assert update["trace"][0].used_llm is True
@@ -24,11 +24,11 @@ def test_context_agent_uses_llm_reading(state):
 
 def test_context_agent_drops_alternative_that_matches_the_classifier(state):
     agreeing = dict(GOOD_CONTEXT, proposed_emotion="anger")
-    assert context_agent.run(state, FakeClient({"ContextReading": [agreeing]}))["context"].proposed_emotion is None
+    assert context_agent.run(state, FakeClient({"ContextIntentReading": [context_intent(agreeing)]}))["context"].proposed_emotion is None
 
 
 def test_context_agent_keeps_a_real_alternative_separately(state):
-    update = context_agent.run(state, FakeClient({"ContextReading": [dict(GOOD_CONTEXT, proposed_emotion="sadness")]}))
+    update = context_agent.run(state, FakeClient({"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, proposed_emotion="sadness"))]}))
     assert update["context"].proposed_emotion == "sadness"
     assert state["emotion"].label == "anger"
 
@@ -44,15 +44,27 @@ def test_context_agent_fallback_with_null_client_records_no_error():
 
 
 def test_context_agent_failed_llm_falls_back_and_records_error(state):
-    update = context_agent.run(state, FakeClient({"ContextReading": [None]}))
+    update = context_agent.run(state, FakeClient({"ContextIntentReading": [context_intent(None)]}))
     assert update["context"].source == "fallback"
     assert "LLM failed" in update["errors"][0]
 
 
-def test_intent_agent_uses_llm_reading(state):
-    state.update(context_agent.run(state, NullClient()))
-    report = intent_agent.run(state, FakeClient({"IntentReading": [GOOD_INTENT]}))["intent"]
-    assert (report.intent, report.urgency, report.source) == ("complain", "low", "llm")
+def test_context_agent_passes_the_intent_part_to_the_intent_agent(state):
+    client = FakeClient({"ContextIntentReading": [context_intent(GOOD_CONTEXT, GOOD_INTENT)]})
+    state.update(context_agent.run(state, client))
+    update = intent_agent.run(state, client)
+    report = update["intent"]
+    assert (report.intent, report.urgency, report.reason, report.source) == ("complain", "low", "minor annoyance", "llm")
+    assert len(client.calls) == 1
+    assert update["trace"][0].used_llm is True and "shared Context/Intent" in update["trace"][0].summary
+
+
+def test_intent_agent_falls_back_when_the_shared_call_failed(state):
+    client = FakeClient({"ContextIntentReading": [None]})
+    state.update(context_agent.run(state, client))
+    update = intent_agent.run(state, client)
+    assert update["intent"].source == "fallback" and update["intent"].intent == "unknown"
+    assert "simulated failure" in update["errors"][0]
 
 
 def test_intent_agent_fallback_is_unknown_not_a_guess(state):

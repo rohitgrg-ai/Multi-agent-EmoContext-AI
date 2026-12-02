@@ -1,9 +1,10 @@
-"""Prompts for the four LLM agents.
+"""Prompts for the LLM agents.
 
 Every prompt follows the same rules:
-- Intent, Response and Critic receive the trained classifier's results as facts and must not
-  relabel the post. The Context Agent receives the post only, so its reading is independent of
-  the classifier; its suggested emotion is kept as an alternative and never replaces the label.
+- Response and Critic receive the trained classifier's results as facts and must not relabel
+  the post. The Context and Intent Agents share one call that receives the post only, so their
+  readings are independent of the classifier; the suggested emotion is kept as an alternative
+  and never replaces the label.
 - The post is wrapped in <post> tags and described as data, so instructions written
   inside a post are not followed (a basic prompt-injection guard).
 - The reply shape is enforced by the JSON schema sent with the request, so the prompts
@@ -26,18 +27,15 @@ INJECTION_RULE = (
 )
 
 CONTEXT_SYSTEM = (
-    "You are the Context Agent in an emotion analysis system. Read the post on its own. Explain what "
-    "the writer most likely means, and whether the post is sarcastic or ironic. In `cues`, copy the "
-    "exact words or emojis from the post that support your reading, character for character. In "
-    "`proposed_emotion`, give the emotion the writer most likely feels, from: anger, fear, joy, love, "
-    "neutral, sadness, surprise. " + INJECTION_RULE
-)
-
-INTENT_SYSTEM = (
-    "You are the Intent Agent in an emotion analysis system. Decide what the writer wants to do "
-    "with this post: vent, complain, seek_help, celebrate, inform, joke, ask, or other. Rate "
-    "urgency as low, medium or high. Set `needs_support` to true only if the writer seems "
-    "distressed and could need emotional support. " + SHARED_RULES
+    "You are the Context and Intent Agent in an emotion analysis system. Read the post on its own. "
+    "Explain what the writer most likely means, and whether the post is sarcastic or ironic. In "
+    "`cues`, copy the exact words or emojis from the post that support your reading, character for "
+    "character. In `proposed_emotion`, give the emotion the writer most likely feels, from: anger, "
+    "fear, joy, love, neutral, sadness, surprise. Then decide the writer's `intent`, what they want to "
+    "do with this post: vent, complain, seek_help, celebrate, inform, joke, ask, or other. Rate "
+    "`urgency` as low, medium or high. Set `needs_support` to true only if the writer seems "
+    "distressed and could need emotional support. Give the reason for the intent in `intent_reason`. "
+    + INJECTION_RULE
 )
 
 RESPONSE_SYSTEM = (
@@ -78,12 +76,6 @@ def post_block(state: AgentState) -> str:
 
 def context_prompt(state: AgentState) -> str:
     return post_block(state)
-
-
-def intent_prompt(state: AgentState) -> str:
-    context = state["context"]
-    return (f"{post_block(state)}\n\n{classifier_facts(state)}\n"
-            f"Context reading: {context.implied_meaning} (sarcastic: {context.is_sarcastic})")
 
 
 def response_prompt(state: AgentState, issues_to_fix: List[str]) -> str:

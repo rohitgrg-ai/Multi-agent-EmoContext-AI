@@ -3,7 +3,7 @@ the model-marked test starts the real lifespan with the trained model (LLM disab
 import logging
 
 import pytest
-from conftest import FakePredictor, build_prediction
+from conftest import FakePredictor, build_prediction, context_intent
 from fastapi.testclient import TestClient
 
 from agents.graph import build_graph
@@ -148,7 +148,7 @@ def test_api_serialises_both_passes_of_a_revision():
     from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient
     revised = {"explanation": "The post reads as anger.", "suggested_reply": "That sounds frustrating."}
     predictor = FakePredictor(build_prediction({"anger": 0.6, "sadness": 0.4}, p_sarcastic=0.7))
-    llm = FakeClient({"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    llm = FakeClient({"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                       "ResponseText": [GOOD_RESPONSE, revised], "CriticReview": [{"approved": False, "issues": ["too casual"]}]})
     with TestClient(create_app(Services(predictor=predictor, graph=build_graph(predictor, llm), llm=llm))) as api:
         body = api.post("/agents/analyze", json={"text": POST}).json()
@@ -174,12 +174,12 @@ class SwitchableOllama:
             self.tag_calls += 1
             names = [] if self.state == "no-model" else ["gemma4:latest"]
             return _httpx.Response(200, json={"models": [{"name": n} for n in names]})
-        reply = {"ContextReading": GOOD_CONTEXT_JSON, "IntentReading": GOOD_INTENT_JSON}.get(
+        reply = {"ContextIntentReading": context_intent()}.get(
             _json.loads(request.content)["format"].get("title"), GOOD_RESPONSE_JSON)
         return _httpx.Response(200, json={"message": {"content": _json.dumps(reply)}})
 
 
-from conftest import GOOD_CONTEXT as GOOD_CONTEXT_JSON, GOOD_INTENT as GOOD_INTENT_JSON, GOOD_RESPONSE as GOOD_RESPONSE_JSON  # noqa: E402
+from conftest import GOOD_RESPONSE as GOOD_RESPONSE_JSON  # noqa: E402
 
 
 def live_app(fake):

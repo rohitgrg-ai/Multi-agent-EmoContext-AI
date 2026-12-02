@@ -61,6 +61,14 @@ GOOD_RESPONSE = {"explanation": "The post reads as anger: the praise is sarcasti
                  "suggested_reply": "Ugh, that is so annoying. Time for a new battery?"}
 
 
+def context_intent(context=GOOD_CONTEXT, intent=GOOD_INTENT):
+    """One ContextIntentReading reply built from a context and an intent reading; None means the call fails."""
+    if context is None or intent is None:
+        return None
+    return {**context, "intent": intent["intent"], "urgency": intent["urgency"],
+            "needs_support": intent["needs_support"], "intent_reason": intent["reason"]}
+
+
 def build_state(text="I just love it when my phone dies at 2%", **prediction_args):
     """State after the Emotion and Sentiment agents, from a fake prediction."""
     prediction_args.setdefault("scores", {"anger": 0.8, "sadness": 0.15, "joy": 0.05})

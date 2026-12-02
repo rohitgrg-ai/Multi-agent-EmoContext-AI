@@ -1,7 +1,7 @@
 """Revision history (P2): every Response and Critic pass is kept, in order, without duplicates."""
 import json
 
-from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, FakePredictor, build_prediction
+from conftest import GOOD_CONTEXT, GOOD_INTENT, GOOD_RESPONSE, FakeClient, FakePredictor, build_prediction, context_intent
 
 from agents.graph import analyse, build_graph, state_to_dict
 from agents.llm import NullClient
@@ -28,7 +28,7 @@ def assert_no_duplicates(state):
 
 
 def test_one_pass_records_exactly_one_entry_each():
-    state, _ = run(CLEAR, {"ContextReading": [GOOD_CONTEXT], "IntentReading": [GOOD_INTENT], "ResponseText": [GOOD_RESPONSE]})
+    state, _ = run(CLEAR, {"ContextIntentReading": [context_intent(GOOD_CONTEXT, GOOD_INTENT)], "ResponseText": [GOOD_RESPONSE]})
     assert state["revision_count"] == 0
     assert state["response_history"] == [state["response"]]
     assert state["critic_history"] == [state["critic"]]
@@ -43,7 +43,7 @@ def test_null_client_one_pass():
 
 
 def test_rejection_then_successful_revision():
-    state, client = run(UNCERTAIN, {"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    state, client = run(UNCERTAIN, {"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                                     "ResponseText": [GOOD_RESPONSE, REVISED], "CriticReview": [REJECT]})
     first_draft, revised_draft = state["response_history"]
     first_review, second_review = state["critic_history"]
@@ -61,7 +61,7 @@ def test_rejection_then_successful_revision():
 
 
 def test_rejection_twice_keeps_both_failed_reviews():
-    state, _ = run(UNCERTAIN, {"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    state, _ = run(UNCERTAIN, {"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                                "ResponseText": [NO_EMOTION_NAMED]})
     first_review, second_review = state["critic_history"]
     assert first_review.approved is False and second_review.approved is False
@@ -73,7 +73,7 @@ def test_rejection_twice_keeps_both_failed_reviews():
 
 
 def test_history_is_chronological():
-    state, _ = run(UNCERTAIN, {"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    state, _ = run(UNCERTAIN, {"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                                "ResponseText": [GOOD_RESPONSE, REVISED], "CriticReview": [REJECT]})
     agents = [step.agent for step in state["trace"]]
     assert agents[-4:] == ["response", "critic", "response", "critic"]
@@ -86,7 +86,7 @@ def test_faithfulness_rejection_is_recorded_in_history():
     meeting = build_prediction({"love": 0.56, "joy": 0.2, "anger": 0.12, "sadness": 0.12}, p_sarcastic=0.31, text_confidence=0.56)
     wrong = {"explanation": "The post reads as love. The high sarcasm probability shows irony.", "suggested_reply": "Ugh."}
     fixed = {"explanation": "The post reads as love, with a low sarcasm probability (31%).", "suggested_reply": "Ugh."}
-    state, client = run(meeting, {"ContextReading": [GOOD_CONTEXT], "IntentReading": [GOOD_INTENT],
+    state, client = run(meeting, {"ContextIntentReading": [context_intent(GOOD_CONTEXT, GOOD_INTENT)],
                                   "ResponseText": [wrong, fixed]})
     first_review = state["critic_history"][0]
     assert first_review.rule_checks["explanation_sarcasm_level_matches"] is False
@@ -96,7 +96,7 @@ def test_faithfulness_rejection_is_recorded_in_history():
 
 
 def test_history_serialises_to_json():
-    state, _ = run(UNCERTAIN, {"ContextReading": [dict(GOOD_CONTEXT, is_sarcastic=False)], "IntentReading": [GOOD_INTENT],
+    state, _ = run(UNCERTAIN, {"ContextIntentReading": [context_intent(dict(GOOD_CONTEXT, is_sarcastic=False), GOOD_INTENT)],
                                "ResponseText": [GOOD_RESPONSE, REVISED], "CriticReview": [REJECT]})
     data = json.loads(json.dumps(state_to_dict(state)))
     assert [d["explanation"] for d in data["response_history"]] == [GOOD_RESPONSE["explanation"], REVISED["explanation"]]

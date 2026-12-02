@@ -1,0 +1,532 @@
+{
+ "before_separate_calls": {
+  "latency_median_s": 14.81945952049955,
+  "latency_mean_s": 15.416304568154485,
+  "latency_p95_s": 22.810564041999896,
+  "llm_calls_mean": 3.6545454545454548,
+  "llm_calls_distribution": {
+   "3": 53,
+   "4": 42,
+   "5": 15
+  },
+  "per_call_median_s": {
+   "ContextReading": 5.131421375000173,
+   "IntentReading": 3.5213970625,
+   "ResponseText": 4.552147500000274,
+   "CriticReview": 2.730564666999726
+  },
+  "json_ok": "402/402",
+  "fallback_agents": {
+   "context": 0,
+   "intent": 0,
+   "response": 0
+  },
+  "revised_posts": 16,
+  "critic": {
+   "posts": 110,
+   "revised": 16,
+   "revision_rate": 0.14545454545454545,
+   "triggered_by": {
+    "LLM review": 15,
+    "rules": 1
+   },
+   "checks_fixed": {
+    "explanation_sarcasm_level_matches": 1
+   },
+   "checks_introduced": {},
+   "checks_unchanged": {},
+   "approved_after_revision": 16,
+   "details": [
+    {
+     "id": "GP03",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading which states the writer genuinely enjoys spending time with their grandmother.",
+      "The draft explanation contradicts the classifier's emotion by suggesting the writer is not genuinely happy."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "NE12",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading by suggesting the tone might be ironic when the context reading states sarcasm is False."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "OS06",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation mentions a clapping emoji which is not present in the post."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS01",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing on sarcasm rather than the stated emotion.",
+      "The draft reply ignores the classifier's emotion and instead apologizes for a delay that was not the writer's fault."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS02",
+     "trigger": "rules",
+     "pass1_failed": [
+      "explanation_sarcasm_level_matches"
+     ],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The explanation calls the sarcasm probability high, but it is 31%. Describe it as low or state the exact value; any sarcasm reading comes from the Context Agent, not the classifier."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS08",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the post is read as expressing joy, while the context reading suggests sarcasm."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS09",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the post is read as expressing 'love' when the context suggests sarcasm."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS13",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation incorrectly states the emotion as joy when the context reading and sarcasm probability strongly suggest sarcasm."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS14",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing too much on the sarcasm and ignoring the assigned 'love' emotion.",
+      "The draft reply is appropriate and does not contradict the classifier's emotion or sentiment."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM01",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing on sarcasm rather than the stated emotion."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM02",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the post was read as expressing sadness when the classifier's top emotion is sadness, but the explanation implies the words suggest excitement.",
+      "The draft explanation incorrectly interprets the high sarcasm probability as meaning the writer meant the opposite of what they typed, which is a conclusion, not a fact."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM03",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the post was read as expressing love when the context suggests sarcasm."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM05",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's low sarcasm probability by stating the context suggests the intent was to vent about a disappointing experience."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM07",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the post is read as expressing 'love' when the context suggests resignation."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM08",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading regarding sarcasm."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM12",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing on sarcasm when the classifier assigned 100% love."
+     ],
+     "final_approved": true
+    }
+   ],
+   "llm_reviews": 56
+  },
+  "human-reviewed": {
+   "final_equals_roberta": "48/48",
+   "emotion_final_accuracy": 0.5454545454545454,
+   "intent_accuracy": 0.4594594594594595,
+   "intent_n": 37,
+   "sarcasm_context": {
+    "n": 38,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 24
+   },
+   "support": {
+    "n": 44,
+    "precision": 0.2,
+    "recall": 1.0,
+    "f1": 0.33333333333333337,
+    "fpr": 0.19047619047619047,
+    "accuracy": 0.8181818181818182,
+    "tp": 2,
+    "fp": 8,
+    "fn": 0,
+    "tn": 34
+   }
+  },
+  "assistant-drafted": {
+   "final_equals_roberta": "62/62",
+   "emotion_final_accuracy": 0.8225806451612904,
+   "intent_accuracy": 0.8870967741935484,
+   "intent_n": 62,
+   "sarcasm_context": {
+    "n": 62,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "tn": 44
+   },
+   "support": {
+    "n": 62,
+    "precision": 0.7222222222222222,
+    "recall": 1.0,
+    "f1": 0.8387096774193548,
+    "fpr": 0.10204081632653061,
+    "accuracy": 0.9193548387096774,
+    "tp": 13,
+    "fp": 5,
+    "fn": 0,
+    "tn": 44
+   }
+  }
+ },
+ "after_merged_call": {
+  "latency_median_s": 12.81246881199695,
+  "latency_mean_s": 14.000237846536434,
+  "latency_p95_s": 21.06294458299817,
+  "llm_calls_mean": 2.5727272727272728,
+  "llm_calls_distribution": {
+   "2": 58,
+   "3": 41,
+   "4": 11
+  },
+  "per_call_median_s": {
+   "ContextIntentReading": 7.537504479500058,
+   "ResponseText": 4.480128458999388,
+   "CriticReview": 2.8641318544978276
+  },
+  "json_ok": "283/283",
+  "fallback_agents": {
+   "context": 0,
+   "intent": 0,
+   "response": 0
+  },
+  "revised_posts": 13,
+  "critic": {
+   "posts": 110,
+   "revised": 13,
+   "revision_rate": 0.11818181818181818,
+   "triggered_by": {
+    "LLM review": 11,
+    "rules": 2
+   },
+   "checks_fixed": {
+    "explanation_sarcasm_level_matches": 2
+   },
+   "checks_introduced": {},
+   "checks_unchanged": {},
+   "approved_after_revision": 13,
+   "details": [
+    {
+     "id": "GP03",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading which states the writer genuinely enjoys spending time with their grandmother.",
+      "The draft explanation incorrectly attributes the emotion to sarcasm when the context reading suggests the emotion is genuine."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "OS06",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation mentions a clapping emoji which is not present in the post."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS01",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing on sarcasm rather than the stated emotion.",
+      "The draft reply is inappropriate because it assumes the writer is the one who was delayed, whereas the post indicates the writer was waiting for a reply."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS02",
+     "trigger": "rules",
+     "pass1_failed": [
+      "explanation_sarcasm_level_matches"
+     ],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The explanation calls the sarcasm probability high, but it is 31%. Describe it as low or state the exact value; any sarcasm reading comes from the Context Agent, not the classifier."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS03",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by stating the writer is actually feeling frustrated when the classifier's top emotion is joy."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS13",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing too much on the sarcasm probability rather than acknowledging the classifier's assigned emotion."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "SS14",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation incorrectly states the post is read as expressing 'love' when the context reading and high sarcasm probability suggest otherwise."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM01",
+     "trigger": "rules",
+     "pass1_failed": [
+      "explanation_sarcasm_level_matches"
+     ],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The explanation calls the sarcasm probability high, but it is 32%. Describe it as low or state the exact value; any sarcasm reading comes from the Context Agent, not the classifier."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM02",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading which states the writer is genuinely looking forward to the reunion.",
+      "The draft explanation contradicts the classifier's emotion by suggesting the writer is not looking forward to the reunion when the context reading suggests otherwise."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM03",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing on sarcasm when the classifier's emotion is final.",
+      "The draft reply is too leading and might escalate the situation rather than being a neutral response."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM04",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's emotion by focusing heavily on sarcasm when the classifier assigned neutral."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM05",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the classifier's low sarcasm probability by stating the context reading suggests the intent was to complain."
+     ],
+     "final_approved": true
+    },
+    {
+     "id": "AM08",
+     "trigger": "LLM review",
+     "pass1_failed": [],
+     "pass2_failed": [],
+     "pass1_issues": [
+      "The draft explanation contradicts the context reading regarding sarcasm."
+     ],
+     "final_approved": true
+    }
+   ],
+   "llm_reviews": 50
+  },
+  "human-reviewed": {
+   "final_equals_roberta": "48/48",
+   "emotion_final_accuracy": 0.5454545454545454,
+   "intent_accuracy": 0.2972972972972973,
+   "intent_n": 37,
+   "sarcasm_context": {
+    "n": 38,
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "f1": 0.962962962962963,
+    "fpr": 0.0,
+    "accuracy": 0.9736842105263158,
+    "tp": 13,
+    "fp": 0,
+    "fn": 1,
+    "tn": 24
+   },
+   "support": {
+    "n": 44,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "fpr": 0.023809523809523808,
+    "accuracy": 0.9772727272727273,
+    "tp": 2,
+    "fp": 1,
+    "fn": 0,
+    "tn": 41
+   }
+  },
+  "assistant-drafted": {
+   "final_equals_roberta": "62/62",
+   "emotion_final_accuracy": 0.8225806451612904,
+   "intent_accuracy": 0.8709677419354839,
+   "intent_n": 62,
+   "sarcasm_context": {
+    "n": 62,
+    "precision": 1.0,
+    "recall": 0.9444444444444444,
+    "f1": 0.9714285714285714,
+    "fpr": 0.0,
+    "accuracy": 0.9838709677419355,
+    "tp": 17,
+    "fp": 0,
+    "fn": 1,
+    "tn": 44
+   },
+   "support": {
+    "n": 62,
+    "precision": 0.7647058823529411,
+    "recall": 1.0,
+    "f1": 0.8666666666666666,
+    "fpr": 0.08163265306122448,
+    "accuracy": 0.9354838709677419,
+    "tp": 13,
+    "fp": 4,
+    "fn": 0,
+    "tn": 45
+   }
+  }
+ },
+ "intent_label_changes": {
+  "n": 110,
+  "changed": 17,
+  "ids": [
+   "AM02",
+   "AM03",
+   "AM05",
+   "AM12",
+   "AM13",
+   "GN06",
+   "GN07",
+   "GN11",
+   "GP03",
+   "NE02",
+   "OS07",
+   "SN01",
+   "SN03",
+   "SN08",
+   "SS01",
+   "SS06",
+   "SS15"
+  ]
+ }
+}

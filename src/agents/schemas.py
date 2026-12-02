@@ -68,6 +68,22 @@ class IntentReading(BaseModel):
     reason: str
 
 
+class ContextIntentReading(ContextReading):
+    """One LLM reply shared by the Context and Intent Agents. The context fields come first, so the
+    model decides the intent after writing its reading of the post."""
+    intent: IntentLabel
+    urgency: Urgency
+    needs_support: bool = Field(description="True if the writer seems distressed and may need support.")
+    intent_reason: str = Field(description="Why the writer has this intent, in one sentence.")
+
+    def context_reading(self) -> ContextReading:
+        return ContextReading(**{name: getattr(self, name) for name in ContextReading.model_fields})
+
+    def intent_reading(self) -> IntentReading:
+        return IntentReading(intent=self.intent, urgency=self.urgency, needs_support=self.needs_support,
+                             reason=self.intent_reason)
+
+
 class ResponseText(BaseModel):
     explanation: str = Field(description="Plain-language explanation of how the post was read.")
     suggested_reply: str = Field(description="A short, kind reply someone could send to the writer.")
