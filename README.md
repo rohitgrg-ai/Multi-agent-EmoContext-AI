@@ -288,7 +288,7 @@ uvicorn --app-dir src api.main:app --port 8000
 streamlit run src/dashboard.py
 ```
 
-Then open http://localhost:8501. The status bar shows whether the API, the model and the LLM are available. Without
+Then open http://localhost:8502. The status bar shows whether the API, the model and the LLM are available. Without
 Ollama the dashboard still works and labels the LLM agents' output as rule-based fallback.
 
 The same graph runs from the terminal:

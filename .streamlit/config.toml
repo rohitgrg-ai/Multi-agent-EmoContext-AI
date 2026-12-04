@@ -4,3 +4,6 @@ primaryColor = "#15213b"
 backgroundColor = "#f5f7fb"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#15213b"
+
+[server]
+port = 8502
